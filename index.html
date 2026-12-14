@@ -11,6 +11,13 @@
 <meta property="og:title" content="Lucian Lonsdale">
 <meta property="og:description" content="Accounting at Baylor University, going into audit at BDO. Resume, projects, writing and contact.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://luclo5.github.io/PersonalSite/">
+<meta property="og:image" content="https://luclo5.github.io/PersonalSite/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="What should we know about Lucian? A prompt box answering: Everything...">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://luclo5.github.io/PersonalSite/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 321 270'%3E%3Crect width='321' height='270' rx='25' fill='%2350B1FD'/%3E%3Crect x='78' y='10' width='164' height='170' rx='20' fill='%23F1F1F1'/%3E%3Cpath transform='translate(0 29)' d='M0 25C0 11.2 11.2 0 25 0H136.1C143 0 149.7 2.9 154.4 8L178.1 33.5C182.8 38.6 189.5 41.5 196.4 41.5H296C309.8 41.5 321 52.7 321 66.5V216C321 229.8 309.8 241 296 241H25C11.2 241 0 229.8 0 216V25Z' fill='%233a9ae8'/%3E%3C/svg%3E">
 <script>
   // Apply the saved or system appearance before first paint.
@@ -520,7 +527,14 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
 }
 .doc .lede { font-size: 15.5px; line-height: 1.5; color: var(--label-2); margin-bottom: 30px; max-width: 56ch; }
 .doc h2 { font-size: 15px; font-weight: 600; letter-spacing: -.008em; margin: 34px 0 10px; }
-.doc .lede + h2 { margin-top: 0; }
+.doc .lede + h2, .doc .dl + h2 { margin-top: 0; }
+.doc .lede:has(+ .dl) { margin-bottom: 14px; }
+.doc .dl { margin-bottom: 30px; }
+.doc .dl a {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 15px;
+  font-size: 13px; font-weight: 600; color: var(--pb-on-ink); background: var(--pb-on);
+}
+.doc .dl a:hover { text-decoration: none; opacity: .86; }
 .doc p { font-size: 14.5px; line-height: 1.62; margin-bottom: 12px; max-width: 64ch; }
 .doc .fine { font-size: 12px; line-height: 1.5; color: var(--label-2); margin-top: 10px; }
 .group {
@@ -729,6 +743,7 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
   <article class="doc">
     <h1>Resume</h1>
     <p class="lede">Accounting at Baylor University, on the CPA track, with two years inside a custom home builder before starting in audit.</p>
+    <p class="dl"><a href="Lucian-Lonsdale-Resume.pdf" download>Download PDF</a></p>
 
     <h2>Education</h2>
     <div class="group">
@@ -2105,13 +2120,13 @@ var Prompt = {
     clearTimeout(this.resumeT);
     this.resumeT = setTimeout(function () {
       if (!(Stage.shown && !self.ta.value && document.activeElement !== self.ta && !self.flyingT)) return;
-      /* the first time only: a second after it finishes typing, it sends itself */
+      /* the first time only: a quarter second after it finishes typing, it sends itself */
       var first = !self.autoSent;
       self.autoSent = true;
       self.type(EVERYTHING, first ? function () {
         self.autoT = setTimeout(function () {
           if (Stage.shown && self.ta.value === EVERYTHING && document.activeElement !== self.ta) self.submit();
-        }, 1000);
+        }, 250);
       } : null);
     }, 480);
   },
