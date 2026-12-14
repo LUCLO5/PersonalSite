@@ -149,7 +149,7 @@
   --fold-inset: inset 0 0 6px 2px rgb(255 255 255 / .37);
   --flap: #292929;
   --flap-op: .25;
-  --flap-stroke: #979797;
+  --flap-stroke: rgb(255 255 255 / .34);
   --flap-filter: url(#flapInDark);
   --mini-front: #0a0a0a;
   --mini-edge: rgb(255 255 255 / .45);
@@ -329,7 +329,8 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
    Folder (Rare UI). Three cards behind a frosted flap; the
    springs live in app.js.
    ========================================================= */
-.rf { position: relative; width: calc(321px * var(--s, .4)); height: calc(270px * var(--s, .4)); flex: none; }
+/* the flap outline is drawn at full size and scaled down; widen it so it lands near 1px on screen */
+.rf { --flap-sw: calc(1.15 / var(--s, .4)); position: relative; width: calc(321px * var(--s, .4)); height: calc(270px * var(--s, .4)); flex: none; }
 .rf-in {
   position: absolute; left: 50%; top: 50%; width: 321px; height: 270px;
   transform: translate(-50%, -50%) scale(var(--s, .4));
@@ -681,7 +682,7 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
     <symbol id="rflap" viewBox="0 0 321 241" overflow="visible">
       <g style="filter: var(--flap-filter)">
         <path d="M0 25C0 11.1929 11.1929 0 25 0H136.084C143.044 0 149.689 2.90139 154.42 8.00608L178.08 33.5343C182.811 38.639 189.456 41.5404 196.416 41.5404H296C309.807 41.5404 321 52.7333 321 66.5404V216C321 229.807 309.807 241 296 241H25C11.1929 241 0 229.807 0 216V25Z" style="fill: var(--flap); fill-opacity: var(--flap-op)"/>
-        <path d="M25 0.5H136.084C142.905 0.5 149.417 3.3431 154.054 8.3457L177.713 33.874C182.539 39.0808 189.317 42.04 196.416 42.04H296C309.531 42.04 320.5 53.0092 320.5 66.54V216C320.5 229.531 309.531 240.5 296 240.5H25C11.469 240.5 0.5 229.531 0.5 216V25C0.5 11.469 11.469 0.5 25 0.5Z" fill="none" style="stroke: var(--flap-stroke)"/>
+        <path d="M25 0.5H136.084C142.905 0.5 149.417 3.3431 154.054 8.3457L177.713 33.874C182.539 39.0808 189.317 42.04 196.416 42.04H296C309.531 42.04 320.5 53.0092 320.5 66.54V216C320.5 229.531 309.531 240.5 296 240.5H25C11.469 240.5 0.5 229.531 0.5 216V25C0.5 11.469 11.469 0.5 25 0.5Z" fill="none" style="stroke: var(--flap-stroke); stroke-width: var(--flap-sw, 1)"/>
       </g>
     </symbol>
     <symbol id="rmini" viewBox="0 0 321 270">
