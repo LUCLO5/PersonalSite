@@ -557,6 +557,19 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
 .entry .t { font-size: 14px; font-weight: 600; }
 .entry .s { font-size: 12.5px; color: var(--label-2); margin-top: 2px; }
 .entry p { font-size: 13.5px; line-height: 1.58; margin: 8px 0 0; }
+.gh { display: block; padding: 14px 16px 12px; margin-bottom: 30px; color: var(--label); }
+.gh:hover { text-decoration: none; }
+.gh-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; font-size: 13px; }
+.gh-top b { font-weight: 600; }
+.gh-top span { color: var(--label-2); font-size: 12px; }
+.gh svg { width: 100%; height: auto; overflow: visible; }
+.gh text { font: 500 11px var(--font); fill: var(--label-2); }
+.gh .c { rx: 2px; stroke: rgb(128 128 128 / .12); stroke-width: .5px; transition: fill .3s ease; }
+[data-theme="light"] .gh { --g0: #ebedf0; --g1: #9be9a8; --g2: #40c463; --g3: #30a14e; --g4: #216e39; }
+[data-theme="dark"] .gh { --g0: #161b22; --g1: #0e4429; --g2: #006d32; --g3: #26a641; --g4: #39d353; }
+.gh-legend { display: flex; justify-content: flex-end; align-items: center; gap: 3px; margin-top: 8px; font-size: 11px; color: var(--label-2); }
+.gh-legend i { width: 10px; height: 10px; border-radius: 2px; }
+.gh-legend em { font-style: normal; margin: 0 4px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .chips .chip { font-size: 12.5px; line-height: 1; padding: 7px 10px; border-radius: 8px; background: var(--card-glass); box-shadow: inset 0 0 0 .5px var(--card-edge); color: var(--label); }
 
@@ -784,6 +797,7 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
   <article class="doc">
     <h1>Projects</h1>
     <p class="lede">Software I've built and published on GitHub.</p>
+    <a class="gh group" href="https://github.com/LUCLO5" target="_blank" rel="noopener" data-user="LUCLO5" aria-label="GitHub contributions for LUCLO5"></a>
 
     <h2>Mosaic</h2>
     <p>An open-source research terminal. It puts prices, options, news sentiment, insider and congressional trades, prediction-market odds and satellite imagery for one ticker on one screen, then tests whether a signal actually beat the market.</p>
@@ -802,7 +816,14 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
       <div class="row"><span class="k">Site</span><a class="v" href="https://luclo5.github.io/yield/" target="_blank" rel="noopener">luclo5.github.io/yield</a></div>
       <div class="row"><span class="k">Source</span><a class="v" href="https://github.com/LUCLO5/yield" target="_blank" rel="noopener">github.com/LUCLO5/yield</a></div>
     </div>
-    <p class="fine">Research tools, not financial advice.</p>
+    <h2>Telegram FlipBoard</h2>
+    <p>A retro split-flap display you control from Telegram. Send the bot a message and it flips onto the board letter by letter, with a mechanical click, on every browser or TV that has the page open. Screens stay in sync and reconnect on their own.</p>
+    <div class="group">
+      <div class="row"><span class="k">How it works</span><span class="v">Telegram bot to a Node.js server, then out over WebSockets to every connected screen</span></div>
+      <div class="row"><span class="k">Built with</span><span class="v">Node.js, Express, WebSockets, Web Audio API</span></div>
+      <div class="row"><span class="k">Source</span><a class="v" href="https://github.com/LUCLO5/telegram-flipboard" target="_blank" rel="noopener">github.com/LUCLO5/telegram-flipboard</a></div>
+    </div>
+    <p class="fine">Mosaic and Yield are research tools, not financial advice.</p>
   </article>
 </template>
 
@@ -1007,6 +1028,64 @@ var Haptic = (function () {
     } catch (e) {}
   };
 })();
+
+/* =========================================================
+   GitHub contributions, live. The counts come from a public
+   mirror of the profile graph (github-contributions-api); the
+   last copy is kept so the graph draws at once on the next visit.
+   ========================================================= */
+var GH_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var Contrib = {
+  data: null,
+  mount: function (el) {
+    var self = this, user = el.dataset.user, key = 'll.gh.' + user;
+    if (!this.data) { try { this.data = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {} }
+    this.draw(el, this.data);
+    if (this.fresh) return;
+    fetch('https://github-contributions-api.jogruber.de/v4/' + encodeURIComponent(user) + '?y=last')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (!d || !d.contributions) return;
+        self.data = { total: d.total && d.total.lastYear, days: d.contributions.map(function (c) { return [c.date, c.count, c.level]; }) };
+        self.fresh = true;
+        try { localStorage.setItem(key, JSON.stringify(self.data)); } catch (e) {}
+        if (el.isConnected) self.draw(el, self.data);
+      })
+      .catch(function () { if (!self.data && el.isConnected) el.querySelector('.gh-top span').textContent = 'Open on GitHub'; });
+  },
+  draw: function (el, data) {
+    var days = data && data.days;
+    if (!days) {
+      /* a blank year while the counts load, so nothing jumps */
+      days = [];
+      var end = new Date(), d0 = new Date(end); d0.setDate(d0.getDate() - 364);
+      for (var t = new Date(d0); t <= end; t.setDate(t.getDate() + 1)) days.push([t.toISOString().slice(0, 10), 0, 0]);
+    }
+    var P = 13, C = 10, L = 34, T = 18;
+    var first = new Date(days[0][0] + 'T00:00:00'), off = first.getDay();
+    var weeks = Math.ceil((days.length + off) / 7);
+    var cells = '', months = '', lastCol = -9, prevMonth = -1;
+    days.forEach(function (d, i) {
+      var k = i + off, col = Math.floor(k / 7), row = k % 7;
+      var dt = new Date(d[0] + 'T00:00:00');
+      /* a month is labelled over the first week column that starts inside it */
+      if ((row === 0 || i === 0) && dt.getMonth() !== prevMonth) {
+        prevMonth = dt.getMonth();
+        if (col - lastCol >= 3) { months += '<text x="' + (L + col * P) + '" y="11">' + GH_MONTHS[dt.getMonth()] + '</text>'; lastCol = col; }
+      }
+      var label = (d[1] ? d[1] : 'No') + ' contribution' + (d[1] === 1 ? '' : 's') + ' on ' + GH_MONTHS[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFullYear();
+      cells += '<rect class="c" x="' + (L + col * P) + '" y="' + (T + row * P) + '" width="' + C + '" height="' + C + '" style="fill:var(--g' + d[2] + ')"><title>' + label + '</title></rect>';
+    });
+    var w = L + weeks * P, hgt = T + 7 * P;
+    var total = data && data.total != null ? data.total + ' contributions in the last year' : 'Contributions in the last year';
+    el.innerHTML =
+      '<div class="gh-top"><b>' + esc(total) + '</b><span>github.com/' + esc(el.dataset.user) + '</span></div>' +
+      '<svg viewBox="0 0 ' + w + ' ' + hgt + '" role="img" aria-label="' + esc(total) + '">' + months +
+        '<text x="0" y="' + (T + 1 * P + 9) + '">Mon</text><text x="0" y="' + (T + 3 * P + 9) + '">Wed</text><text x="0" y="' + (T + 5 * P + 9) + '">Fri</text>' +
+        cells + '</svg>' +
+      '<div class="gh-legend">Less<em></em><i style="background:var(--g0)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><i style="background:var(--g4)"></i><em></em>More</div>';
+  }
+};
 
 /* =========================================================
    Springs. One rAF loop drives every spring on the page.
@@ -1806,6 +1885,7 @@ Finder.prototype = {
     } else {
       c.appendChild(document.getElementById('t-' + this.route).content.cloneNode(true));
       $$('.ac', c).forEach(function (n) { Counter.mount(n); });
+      $$('.gh', c).forEach(function (n) { Contrib.mount(n); });
     }
     var first = c.firstElementChild;
     if (first && motionOK() && first.animate) first.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
