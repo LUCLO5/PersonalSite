@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucian Lonsdale</title>
+<meta name="description" content="Lucian Lonsdale. Accounting at Baylor University, incoming BDO audit intern. Resume, trading, research, writing and contact.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Lucian Lonsdale">
+<meta property="og:description" content="Accounting at Baylor University. Resume, trading, research, writing and contact.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 96'%3E%3Cpath d='M8 14a6 6 0 0 1 6-6h30c3 0 4.5 1 6.5 3.5l3 3.5H106a6 6 0 0 1 6 6v62a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z' fill='%2359A9E8'/%3E%3Crect x='8' y='26' width='104' height='62' rx='6' fill='%2378C2F6'/%3E%3C/svg%3E">
+<script>
+  // Apply the saved or system appearance before first paint.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('appearance'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<style>
+  /* ---------- Appearance tokens (macOS system colors) ---------- */
+  :root {
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+    --boot-bg: #ffffff;
+    --boot-track: rgba(0, 0, 0, .12);
+    --boot-fill: #1d1d1f;
+    --wall: radial-gradient(1100px 700px at 18% 8%, #f6f8fc 0%, rgba(246, 248, 252, 0) 70%),
+            radial-gradient(900px 700px at 88% 92%, #cfdcee 0%, rgba(207, 220, 238, 0) 70%),
+            linear-gradient(165deg, #e9edf4 0%, #dbe3ef 100%);
+    --menubar: rgba(246, 246, 248, .72);
+    --menubar-edge: rgba(0, 0, 0, .08);
+    --label: #1d1d1f;
+    --label-2: #6e6e73;
+    --label-3: #8e8e93;
+    --accent: #007aff;
+    --win: #ffffff;
+    --side: rgba(236, 236, 240, .78);
+    --side-sel: rgba(0, 0, 0, .075);
+    --win-edge: rgba(0, 0, 0, .16);
+    --win-shadow: 0 24px 70px rgba(16, 24, 40, .24), 0 6px 18px rgba(16, 24, 40, .10);
+    --sep: rgba(60, 60, 67, .16);
+    --group: #f5f5f7;
+    --fill: rgba(120, 120, 128, .12);
+    --hover: rgba(0, 0, 0, .05);
+    --icon-sel: rgba(0, 0, 0, .10);
+    --folder-back: #5aa9e6;
+    --folder-front-1: #8dcdf8;
+    --folder-front-2: #6cbbf3;
+    --folder-line: rgba(255, 255, 255, .55);
+    --desk-label: #1d1d1f;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --boot-bg: #000000;
+    --boot-track: rgba(255, 255, 255, .18);
+    --boot-fill: #f5f5f7;
+    --wall: radial-gradient(1100px 700px at 18% 8%, #2a3140 0%, rgba(42, 49, 64, 0) 70%),
+            radial-gradient(900px 700px at 88% 92%, #1a2a44 0%, rgba(26, 42, 68, 0) 70%),
+            linear-gradient(165deg, #171a21 0%, #0d0f14 100%);
+    --menubar: rgba(30, 30, 32, .62);
+    --menubar-edge: rgba(255, 255, 255, .08);
+    --label: #f5f5f7;
+    --label-2: #a1a1a6;
+    --label-3: #7c7c80;
+    --accent: #0a84ff;
+    --win: #1e1e1e;
+    --side: rgba(44, 44, 48, .74);
+    --side-sel: rgba(255, 255, 255, .10);
+    --win-edge: rgba(255, 255, 255, .14);
+    --win-shadow: 0 24px 70px rgba(0, 0, 0, .55), 0 6px 18px rgba(0, 0, 0, .35);
+    --sep: rgba(84, 84, 88, .55);
+    --group: #2a2a2c;
+    --fill: rgba(120, 120, 128, .24);
+    --hover: rgba(255, 255, 255, .06);
+    --icon-sel: rgba(255, 255, 255, .12);
+    --folder-back: #2c74b8;
+    --folder-front-1: #4a9ce0;
+    --folder-front-2: #3887d0;
+    --folder-line: rgba(255, 255, 255, .28);
+    --desk-label: #f5f5f7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font);
+    color: var(--label);
+    background: var(--boot-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus { outline: none; }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; border-radius: 6px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- Boot screen ---------- */
+  #boot {
+    position: fixed; inset: 0; z-index: 50;
+    background: var(--boot-bg);
+    display: grid; place-items: center;
+    transition: opacity .45s ease;
+  }
+  #boot.gone { opacity: 0; pointer-events: none; }
+  .boot-track {
+    width: 168px; height: 5px; border-radius: 3px;
+    background: var(--boot-track); overflow: hidden;
+    transform: translateY(12vh);
+  }
+  .boot-fill {
+    width: 100%; height: 100%; border-radius: 3px;
+    background: var(--boot-fill);
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: boot 1.9s linear forwards;
+  }
+  @keyframes boot {
+    0%   { transform: scaleX(0);   animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+    28%  { transform: scaleX(.34); animation-timing-function: linear; }
+    44%  { transform: scaleX(.42); animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+    78%  { transform: scaleX(.86); animation-timing-function: ease-out; }
+    100% { transform: scaleX(1); }
+  }
+
+  /* ---------- Desktop ---------- */
+  #desktop {
+    position: fixed; inset: 0;
+    background: var(--wall);
+    background-attachment: fixed;
+  }
+  .menubar {
+    position: absolute; top: 0; left: 0; right: 0; height: 30px; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 10px 0 16px;
+    padding-top: env(safe-area-inset-top);
+    box-sizing: content-box;
+    background: var(--menubar);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+    border-bottom: .5px solid var(--menubar-edge);
+    font-size: 13px;
+  }
+  .menubar .owner { font-weight: 700; letter-spacing: -.01em; }
+  .menubar .right { display: flex; align-items: center; gap: 6px; }
+  .menubar .clock { color: var(--label); padding: 0 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mb-btn {
+    height: 24px; min-width: 30px; padding: 0 6px; border-radius: 5px;
+    display: inline-grid; place-items: center; color: var(--label);
+  }
+  .mb-btn:hover { background: var(--hover); }
+  .mb-btn svg { width: 15px; height: 15px; }
+  [data-theme="light"] .icon-sun { display: none; }
+  [data-theme="dark"] .icon-moon { display: none; }
+
+  /* Desktop folder */
+  .desk-icon {
+    position: absolute; left: 50%; top: 46%;
+    transform: translate(-50%, -50%);
+    width: 176px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 0; border-radius: 8px;
+  }
+  .desk-icon .art {
+    width: 104px; height: 88px; padding: 6px 8px; border-radius: 8px;
+    transition: background-color .12s ease;
+  }
+  .desk-icon .art svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .14)); }
+  .desk-icon .name {
+    font-size: 13px; font-weight: 500; line-height: 1.25; text-align: center;
+    color: var(--desk-label);
+    padding: 1px 6px; border-radius: 4px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+    transition: background-color .12s ease, color .12s ease;
+  }
+  .desk-icon.selected .art { background: var(--icon-sel); }
+  .desk-icon.selected .name { background: var(--accent); color: #fff; text-shadow: none; }
+  .desk-icon:focus-visible { outline: none; }
+  .desk-icon:focus-visible .name { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+
+  /* ---------- Finder window ---------- */
+  .window {
+    position: fixed; z-index: 20;
+    width: min(980px, calc(100vw - 48px));
+    height: min(660px, calc(100vh - 92px));
+    display: grid; grid-template-columns: 216px 1fr;
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 0 0 .5px var(--win-edge), var(--win-shadow);
+    visibility: hidden;
+  }
+  .window.open { visibility: visible; }
+  .window.max {
+    left: 8px !important; top: 38px !important;
+    width: calc(100vw - 16px); height: calc(100vh - 46px);
+  }
+  .lights {
+    position: absolute; top: 19px; left: 19px; z-index: 3;
+    display: flex; gap: 8px;
+  }
+  .light {
+    width: 12px; height: 12px; border-radius: 50%;
+    display: grid; place-items: center;
+    box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18);
+    position: relative;
+  }
+  .light::after { content: ""; position: absolute; inset: -8px; } /* larger hit area */
+  .light svg { width: 8px; height: 8px; opacity: 0; color: rgba(0, 0, 0, .55); }
+  .lights:hover .light svg, .light:focus-visible svg { opacity: 1; }
+  .light.close { background: #ff5f57; }
+  .light.min { background: #febc2e; }
+  .light.zoom { background: #28c840; }
+  .window.inactive .light { background: var(--fill); }
+
+  .sidebar {
+    background: var(--side);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    backdrop-filter: blur(40px) saturate(180%);
+    border-right: .5px solid var(--sep);
+    padding: 58px 10px 12px;
+    overflow-y: auto;
+  }
+  .sidebar .heading { font-size: 11px; font-weight: 600; color: var(--label-3); padding: 0 10px 6px; }
+  .side-item {
+    width: 100%; height: 30px; padding: 0 10px; border-radius: 6px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; text-align: left; color: var(--label);
+  }
+  .side-item svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
+  .side-item:hover { background: var(--hover); }
+  .side-item[aria-current="page"] { background: var(--side-sel); }
+  .side-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .main { background: var(--win); display: flex; flex-direction: column; min-width: 0; }
+  .toolbar {
+    height: 52px; flex: none;
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 16px;
+    border-bottom: .5px solid var(--sep);
+    user-select: none; -webkit-user-select: none;
+  }
+  .tb-btn {
+    width: 30px; height: 28px; border-radius: 6px;
+    display: grid; place-items: center; color: var(--label-2);
+  }
+  .tb-btn:hover:not(:disabled) { background: var(--hover); color: var(--label); }
+  .tb-btn:disabled { opacity: .35; cursor: default; }
+  .tb-btn svg { width: 14px; height: 14px; }
+  .tb-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .content { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+  .content:focus, .content:focus-visible { outline: none; }
+  .statusbar {
+    height: 26px; flex: none;
+    display: flex; align-items: center; gap: 4px;
+    padding: 0 14px;
+    border-top: .5px solid var(--sep);
+    font-size: 11px; color: var(--label-2);
+    white-space: nowrap; overflow: hidden;
+  }
+  .statusbar button { font-size: 11px; color: var(--label-2); border-radius: 4px; padding: 1px 4px; }
+  .statusbar button:hover { color: var(--label); background: var(--hover); }
+  .statusbar .crumb-sep { color: var(--label-3); }
+  .statusbar .count { margin-left: auto; padding-left: 16px; }
+
+  /* Icon grid (folder root) */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 10px 6px;
+    padding: 22px 20px;
+  }
+  .item {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 8px 4px 10px; border-radius: 8px;
+  }
+  .item .art { width: 76px; height: 62px; }
+  .item .art svg { width: 100%; height: 100%; display: block; }
+  .item .name { font-size: 13px; line-height: 1.25; text-align: center; padding: 1px 6px; border-radius: 4px; }
+  .item:hover { background: var(--hover); }
+  .item:active .name { background: var(--accent); color: #fff; }
+
+  /* Document view (inside a folder) */
+  .doc {
+    max-width: 680px;
+    padding: 30px 32px 56px;
+  }
+  .doc h1 {
+    font-family: var(--font-display);
+    font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -.022em;
+    margin-bottom: 6px;
+  }
+  .doc .lede { font-size: 15px; line-height: 1.5; color: var(--label-2); margin-bottom: 26px; max-width: 60ch; }
+  .doc h2 {
+    font-size: 17px; font-weight: 600; letter-spacing: -.01em;
+    margin: 30px 0 10px;
+  }
+  .doc h2:first-of-type { margin-top: 0; }
+  .doc p { font-size: 15px; line-height: 1.58; margin-bottom: 12px; max-width: 64ch; }
+  .doc .fine { font-size: 12px; line-height: 1.5; color: var(--label-2); margin-top: 10px; }
+
+  .group {
+    background: var(--group);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+    padding: 11px 14px;
+    font-size: 15px; line-height: 1.35;
+    position: relative;
+  }
+  .row + .row::before {
+    content: ""; position: absolute; top: 0; left: 14px; right: 0;
+    border-top: .5px solid var(--sep);
+  }
+  .row .k { color: var(--label); flex: none; }
+  .row .v { color: var(--label-2); text-align: right; }
+  .row a.v { color: var(--accent); }
+  .entry { padding: 13px 14px; position: relative; }
+  .entry + .entry::before {
+    content: ""; position: absolute; top: 0; left: 14px; right: 0;
+    border-top: .5px solid var(--sep);
+  }
+  .entry .t { font-size: 15px; font-weight: 600; }
+  .entry .s { font-size: 13px; color: var(--label-2); margin-top: 2px; }
+  .entry p { font-size: 14px; line-height: 1.55; margin: 8px 0 0; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .chip {
+    font-size: 13px; line-height: 1; padding: 7px 11px;
+    border-radius: 999px; background: var(--fill); color: var(--label);
+  }
+
+  /* ---------- Intro pointer ---------- */
+  #pointer {
+    position: fixed; left: 0; top: 0; z-index: 60;
+    width: 22px; height: 30px;
+    pointer-events: none; opacity: 0;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .35));
+    will-change: transform;
+  }
+  #pointer svg { width: 100%; height: 100%; display: block; transform-origin: 2px 2px; }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 720px) {
+    .menubar .clock .date { display: none; }
+    .window, .window.max {
+      left: 6px !important; top: calc(36px + env(safe-area-inset-top)) !important;
+      width: calc(100vw - 12px);
+      height: calc(100% - 42px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      grid-template-columns: 1fr;
+    }
+    .sidebar { display: none; }
+    .lights { top: 20px; left: 16px; }
+    .toolbar { padding-left: 84px; height: 52px; }
+    .light.zoom { display: none; }
+    .doc { padding: 24px 18px 48px; }
+    .doc h1 { font-size: 28px; }
+    .grid { grid-template-columns: repeat(3, 1fr); padding: 18px 10px; }
+    .row { flex-direction: column; gap: 2px; }
+    .row .v { text-align: left; }
+    .tb-btn { width: 44px; height: 44px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .boot-fill { animation-timing-function: linear !important; }
+    #boot { transition-duration: .2s; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Inline symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="folderFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color: var(--folder-front-1)"/>
+      <stop offset="1" style="stop-color: var(--folder-front-2)"/>
+    </linearGradient>
+    <symbol id="folder" viewBox="0 0 120 96">
+      <path d="M8 14a6 6 0 0 1 6-6h30c3 0 4.5 1 6.5 3.5l3 3.5H106a6 6 0 0 1 6 6v62a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" style="fill: var(--folder-back)"/>
+      <rect x="8" y="27" width="104" height="61" rx="6" fill="url(#folderFront)"/>
+      <path d="M14 27.6h92" style="stroke: var(--folder-line)" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="glyph-folder" viewBox="0 0 16 16">
+      <path d="M1.75 4.25A1.5 1.5 0 0 1 3.25 2.75h3.1c.4 0 .78.16 1.06.44l.94.94h4.4a1.5 1.5 0 0 1 1.5 1.5v6.62a1.5 1.5 0 0 1-1.5 1.5H3.25a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M1.9 6.4h12.2" stroke="currentColor" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="glyph-home" viewBox="0 0 16 16">
+      <path d="M2.5 7.2 8 2.6l5.5 4.6v6a1 1 0 0 1-1 1H9.6V10H6.4v4.2H3.5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="boot" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-busy="true">
+  <div class="boot-track"><div class="boot-fill"></div></div>
+</div>
+
+<div id="desktop">
+  <header class="menubar">
+    <span class="owner">Lucian Lonsdale</span>
+    <div class="right">
+      <button class="mb-btn" id="themeBtn" type="button" aria-label="Switch appearance">
+        <svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 10.2A5.9 5.9 0 0 1 5.8 2.4a5.9 5.9 0 1 0 7.8 7.8z" fill="currentColor"/></svg>
+        <svg class="icon-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.1" fill="currentColor"/><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1"/></g></svg>
+      </button>
+      <span class="clock" id="clock" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <button class="desk-icon" id="rootFolder" type="button" aria-label="Open Lucian William Richard Lonsdale">
+    <span class="art"><svg aria-hidden="true"><use href="#folder"/></svg></span>
+    <span class="name">Lucian William Richard Lonsdale</span>
+  </button>
+
+  <section class="window" id="win" aria-label="Lucian William Richard Lonsdale" aria-hidden="true">
+    <div class="lights">
+      <button class="light close" id="btnClose" type="button" aria-label="Close window">
+        <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.6 1.6l4.8 4.8M6.4 1.6 1.6 6.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="light min" id="btnMin" type="button" aria-label="Minimize window">
+        <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.4 4h5.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="light zoom" id="btnZoom" type="button" aria-label="Zoom window">
+        <svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 2h3L2 5zM6 6H3l3-3z" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar" aria-label="Folders">
+      <div class="heading">Folders</div>
+      <div id="sideList"></div>
+    </nav>
+
+    <div class="main">
+      <div class="toolbar" id="toolbar">
+        <button class="tb-btn" id="btnBack" type="button" aria-label="Back">
+          <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2.5 4.5 7 9 11.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <h2 class="tb-title" id="title">Lucian William Richard Lonsdale</h2>
+      </div>
+      <main class="content" id="content" tabindex="-1"></main>
+      <div class="statusbar" id="status"></div>
+    </div>
+  </section>
+
+  <div id="pointer" aria-hidden="true">
+    <svg viewBox="0 0 22 30"><path d="M2 2v21.5l5.3-5.1 3.6 8.3 3.6-1.5-3.5-8.2h7.4z" fill="#000" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </div>
+</div>
+
+<!-- ===================== Folder contents ===================== -->
+
+<template id="t-resume">
+  <article class="doc">
+    <h1>Resume</h1>
+    <p class="lede">Accounting at Baylor University, on the CPA track, with two years inside a custom home builder before starting in audit.</p>
+
+    <h2>Education</h2>
+    <div class="group">
+      <div class="row"><span class="k">School</span><span class="v">Baylor University, Waco, TX</span></div>
+      <div class="row"><span class="k">Major</span><span class="v">Accounting</span></div>
+      <div class="row"><span class="k">BBA</span><span class="v">Expected December 2026</span></div>
+      <div class="row"><span class="k">Master of Accountancy</span><span class="v">Expected August 2027</span></div>
+      <div class="row"><span class="k">Track</span><span class="v">CPA licensure</span></div>
+      <div class="row"><span class="k">Honors</span><span class="v">Dean's List, six semesters; Baylor Distinction Award</span></div>
+    </div>
+
+    <h2>Experience</h2>
+    <div class="group">
+      <div class="entry">
+        <div class="t">BDO USA</div>
+        <div class="s">Audit Intern, Dallas, TX. January to March 2027 (incoming)</div>
+      </div>
+      <div class="entry">
+        <div class="t">Vaughn Construction Co.</div>
+        <div class="s">Business Systems and Operations, Waco, TX</div>
+        <p>Built cost estimation models, PM internship programs, SOPs, and Notion-based operational systems for a custom homebuilder. Previously supervised warranty work and coordinated subcontractors against job costs in BuilderTrend.</p>
+      </div>
+      <div class="entry">
+        <div class="t">Volunteer Income Tax Assistance</div>
+        <div class="s">IRS VITA</div>
+        <p>Prepared and reviewed 20+ individual returns, generating $30,000+ in client tax savings.</p>
+      </div>
+    </div>
+
+    <h2>Skills</h2>
+    <div class="chips">
+      <span class="chip">Excel</span><span class="chip">Alteryx</span><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Notion</span><span class="chip">Python</span><span class="chip">Financial modeling</span><span class="chip">Options</span><span class="chip">Technical analysis</span><span class="chip">SOPs and process design</span>
+    </div>
+  </article>
+</template>
+
+<template id="t-trading">
+  <article class="doc">
+    <h1>Trading</h1>
+    <p class="lede">Swing trades and options, currently on hiatus while I rebuild how I manage risk.</p>
+
+    <h2>Status</h2>
+    <div class="group">
+      <div class="row"><span class="k">Current</span><span class="v">On hiatus</span></div>
+      <div class="row"><span class="k">Outlook</span><span class="v">Build capital over the next couple of years and grow trading into a solid source of income</span></div>
+    </div>
+
+    <h2>Strategy</h2>
+    <div class="group">
+      <div class="row"><span class="k">Style</span><span class="v">Covered calls, directional swings, leverage</span></div>
+      <div class="row"><span class="k">Edge</span><span class="v">Pattern recognition and media insight</span></div>
+      <div class="row"><span class="k">Platforms</span><span class="v">Robinhood and Liquid</span></div>
+    </div>
+
+    <h2>Philosophy</h2>
+    <p>I hold trades for a few days to a few weeks. I don't day trade. I'll take a position when the chart looks right and the news around the stock supports it, sometimes with leverage.</p>
+    <p>For options I lean toward contracts with a lot of vega, so if volatility picks up I make money on that even if the stock hasn't moved much yet. I also sell premium against what I'm holding. That money gets put back into the next trade, and over time that's what grows the account.</p>
+
+    <h2>Record</h2>
+    <p>This approach gave me about two and a half years of 100% portfolio growth. Then I ran more leverage than I should have and the account was liquidated. The ideas were good; the risk management wasn't. That's the reason for the hiatus. Before I get back in I'm learning risk management properly: how much to size, how much leverage, and where I'm out, decided before the trade and not during it.</p>
+
+    <h2>Focus areas</h2>
+    <div class="chips">
+      <span class="chip">Swing trading</span><span class="chip">High-vega options</span><span class="chip">Covered calls</span><span class="chip">Premium selling</span><span class="chip">Leveraged ETFs</span><span class="chip">Technical analysis</span><span class="chip">Options Greeks</span><span class="chip">Risk management</span>
+    </div>
+  </article>
+</template>
+
+<template id="t-research">
+  <article class="doc">
+    <h1>Research</h1>
+    <p class="lede">Human biology and pharmacology, approached as a system: what the levers are and how to pull them intentionally.</p>
+
+    <h2>Background</h2>
+    <p>Over the past couple of years I developed a deep interest in human biology and pharmacology — not from a clinical angle, but from a systems perspective. Understanding how the body works at a mechanistic level, what the levers are, and how to pull them intentionally.</p>
+
+    <h2>Pharmacology and performance</h2>
+    <p>Most of what people call performance comes down to a few things: how well you sleep, how fast you recover, where your hormones are at, and how much inflammation you're carrying around. Pharmacology is interesting to me because it acts on those directly. Better sleep means a better next day. Faster recovery means you can train more. Being more awake means more useful hours.</p>
+    <p>What I find most interesting is the trade-offs. Something can work and still not be worth it once you count the side effects, the tolerance, and what happens when you stop. I treat it the way I'd treat any system: understand the mechanism first, measure one variable at a time, and be honest about what the data says.</p>
+
+    <h2>Case study</h2>
+    <p>I'm interested in building a comparative case study of CEOs and business owners who leverage modern compounds and research — peptides, nootropics, biohacking protocols — and measuring how their companies have grown relative to peers who haven't. The hypothesis: the edge compounds at the top.</p>
+
+    <h2>Why</h2>
+    <p>Take two identical companies. Same product, same market, same headcount. The only difference is that the people running group A sleep better, recover faster, and have more good hours in a day because they use modern medicine and the tools that come with it, and group B doesn't. Over a quarter you probably can't tell them apart. Over five years I think you can, and I want to know by how much.</p>
+    <p>If the gap is real, it raises a few questions. Should a company have someone in house for this the same way it has someone for IT or legal? Could it be offered as a coaching program instead? And what would it actually cost compared to what it returns? Those are the questions the case study is meant to answer.</p>
+
+    <h2>Areas of study</h2>
+    <div class="chips">
+      <span class="chip">Peptide therapy</span><span class="chip">Endocrine systems</span><span class="chip">Sleep architecture</span><span class="chip">Gut-brain axis</span><span class="chip">Inflammation pathways</span><span class="chip">Recovery and tissue repair</span><span class="chip">Cognitive performance</span>
+    </div>
+    <p>Questions? <a href="mailto:lonsdalelucian5.1@gmail.com">lonsdalelucian5.1@gmail.com</a></p>
+  </article>
+</template>
+
+<template id="t-writing">
+  <article class="doc">
+    <h1>Writing</h1>
+    <p class="lede">Essays on Substack.</p>
+
+    <div class="group">
+      <div class="row"><span class="k">Substack</span><a class="v" href="https://lucianlonsdale.substack.com/" target="_blank" rel="noopener">lucianlonsdale.substack.com</a></div>
+    </div>
+    <p>I take what I'm learning in school, in what I'm reading, and in my own life, and look for where it connects to how people live now. The goal is to draw a parallel nobody has drawn yet, and to lay it out clearly enough that you can take something useful from it.</p>
+  </article>
+</template>
+
+<template id="t-support">
+  <article class="doc">
+    <h1>Support</h1>
+    <p class="lede">Things I actually use. If you sign up through one of these links, it helps me out at no extra cost to you.</p>
+
+    <div class="group">
+      <div class="row"><span class="k">Whoop</span><a class="v" href="https://join.whoop.com/us/en/9719302C/" target="_blank" rel="noopener">join.whoop.com</a></div>
+      <div class="row"><span class="k">Robinhood</span><a class="v" href="https://join.robinhood.com/lucianl-c66f9a" target="_blank" rel="noopener">join.robinhood.com</a></div>
+      <div class="row"><span class="k">Liquid</span><a class="v" href="https://liquid.trade/r/LUC" target="_blank" rel="noopener">liquid.trade</a></div>
+      <div class="row"><span class="k">Disguised Alpha</span><a class="v" href="https://disguisedalpha.com/?coupon=luc" target="_blank" rel="noopener">disguisedalpha.com, code luc</a></div>
+    </div>
+    <p class="fine">Disclaimer: Nothing here is medical advice. I'm not a doctor, and peptides and related compounds carry real risks. Talk to a licensed healthcare provider before using any of them.</p>
+
+    <h2>Coaching</h2>
+    <p>I also offer one-on-one coaching. Email me to set it up.</p>
+    <div class="group">
+      <div class="row"><span class="k">Email</span><a class="v" href="mailto:lonsdalelucian5.1@gmail.com?subject=Coaching">lonsdalelucian5.1@gmail.com</a></div>
+    </div>
+  </article>
+</template>
+
+<template id="t-contact">
+  <article class="doc">
+    <h1>Contact</h1>
+    <p class="lede">Happy to talk about accounting, markets, construction, or building systems.</p>
+
+    <div class="group">
+      <div class="row"><span class="k">Email</span><a class="v" href="mailto:lonsdalelucian5.1@gmail.com">lonsdalelucian5.1@gmail.com</a></div>
+      <div class="row"><span class="k">LinkedIn</span><a class="v" href="https://www.linkedin.com/in/luc-lonsdale-741273298" target="_blank" rel="noopener">linkedin.com/in/luc-lonsdale</a></div>
+      <div class="row"><span class="k">GitHub</span><a class="v" href="https://github.com/LUCLO5" target="_blank" rel="noopener">github.com/LUCLO5</a></div>
+      <div class="row"><span class="k">Substack</span><a class="v" href="https://lucianlonsdale.substack.com/" target="_blank" rel="noopener">lucianlonsdale.substack.com</a></div>
+      <div class="row"><span class="k">Location</span><span class="v">Waco, TX and Phoenix, AZ</span></div>
+    </div>
+  </article>
+</template>
+
+<script>
+(function () {
+  'use strict';
+
+  var ROOT_NAME = 'Lucian William Richard Lonsdale';
+  var FOLDERS = [
+    { id: 'resume',   name: 'Resume' },
+    { id: 'trading',  name: 'Trading' },
+    { id: 'research', name: 'Research' },
+    { id: 'writing',  name: 'Writing' },
+    { id: 'support',  name: 'Support' },
+    { id: 'contact',  name: 'Contact' }
+  ];
+  var byId = {};
+  FOLDERS.forEach(function (f) { byId[f.id] = f; });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var boot = $('boot'), win = $('win'), content = $('content'), title = $('title');
+  var rootFolder = $('rootFolder'), pointer = $('pointer'), status = $('status');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isOpen = false, current = null;
+
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function finished(anim) { return anim && anim.finished ? anim.finished.catch(function () {}) : Promise.resolve(); }
+
+  /* ---------- Appearance ---------- */
+  function setTheme(t, save) {
+    root.setAttribute('data-theme', t);
+    $('themeBtn').setAttribute('aria-label', t === 'dark' ? 'Switch to light appearance' : 'Switch to dark appearance');
+    if (save) { try { localStorage.setItem('appearance', t); } catch (e) {} }
+  }
+  setTheme(root.getAttribute('data-theme') || 'light', false);
+  $('themeBtn').addEventListener('click', function () {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  });
+  try {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      var saved = null;
+      try { saved = localStorage.getItem('appearance'); } catch (err) {}
+      if (!saved) setTheme(e.matches ? 'dark' : 'light', false);
+    });
+  } catch (e) {}
+
+  /* ---------- Menu bar clock ---------- */
+  function tick() {
+    var d = new Date();
+    var date = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '');
+    var time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    $('clock').innerHTML = '<span class="date">' + date + '&nbsp;&nbsp;</span>' + time;
+  }
+  tick(); setInterval(tick, 15000);
+
+  /* ---------- Sidebar ---------- */
+  var sideList = $('sideList');
+  function sideButton(id, name, glyph) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'side-item'; b.dataset.route = id;
+    b.innerHTML = '<svg aria-hidden="true"><use href="#' + glyph + '"/></svg><span></span>';
+    b.lastChild.textContent = name;
+    b.addEventListener('click', function () { go(id); });
+    sideList.appendChild(b);
+  }
+  sideButton('', 'Lucian Lonsdale', 'glyph-home');
+  FOLDERS.forEach(function (f) { sideButton(f.id, f.name, 'glyph-folder'); });
+
+  /* ---------- Rendering ---------- */
+  function routeFromHash() {
+    var h = (location.hash || '').replace(/^#\/?/, '').toLowerCase();
+    return byId[h] ? h : '';
+  }
+
+  function render(route) {
+    current = route;
+    content.innerHTML = '';
+    if (!route) {
+      var grid = document.createElement('div');
+      grid.className = 'grid';
+      grid.setAttribute('role', 'list');
+      FOLDERS.forEach(function (f) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'item'; b.setAttribute('role', 'listitem');
+        b.innerHTML = '<span class="art"><svg aria-hidden="true"><use href="#folder"/></svg></span><span class="name"></span>';
+        b.querySelector('.name').textContent = f.name;
+        b.setAttribute('aria-label', 'Open ' + f.name);
+        b.addEventListener('click', function () { go(f.id); });
+        grid.appendChild(b);
+      });
+      content.appendChild(grid);
+      title.textContent = ROOT_NAME;
+      status.innerHTML = '';
+      var here = document.createElement('span'); here.textContent = ROOT_NAME;
+      var count = document.createElement('span'); count.className = 'count'; count.textContent = FOLDERS.length + ' items';
+      status.appendChild(here); status.appendChild(count);
+    } else {
+      content.appendChild($('t-' + route).content.cloneNode(true));
+      title.textContent = byId[route].name;
+      status.innerHTML = '';
+      var up = document.createElement('button'); up.type = 'button'; up.textContent = ROOT_NAME;
+      up.addEventListener('click', function () { go(''); });
+      var sep = document.createElement('span'); sep.className = 'crumb-sep'; sep.textContent = '›';
+      var leaf = document.createElement('span'); leaf.textContent = byId[route].name;
+      status.appendChild(up); status.appendChild(sep); status.appendChild(leaf);
+    }
+    content.scrollTop = 0;
+    $('btnBack').disabled = !route;
+    Array.prototype.forEach.call(sideList.children, function (b) {
+      if (b.dataset.route === route) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    document.title = route ? byId[route].name + ' – Lucian Lonsdale' : 'Lucian Lonsdale';
+  }
+
+  function go(route) {
+    var target = route ? '#/' + route : ' ';
+    if (route === current) return;
+    if (route) history.pushState(null, '', target);
+    else history.pushState(null, '', location.pathname + location.search);
+    render(route);
+    content.focus({ preventScroll: true });
+  }
+
+  window.addEventListener('popstate', function () {
+    var r = routeFromHash();
+    if (!isOpen) openWindow(r, true); else render(r);
+  });
+
+  $('btnBack').addEventListener('click', function () { go(''); });
+
+  /* ---------- Window open / close ---------- */
+  function placeWindow() {
+    if (window.innerWidth <= 720) { win.style.left = ''; win.style.top = ''; return; }
+    var w = win.offsetWidth, h = win.offsetHeight;
+    var left = Math.round((window.innerWidth - w) / 2);
+    var top = Math.max(46, Math.round((window.innerHeight - h) / 2 + 12));
+    win.style.left = left + 'px'; win.style.top = top + 'px';
+  }
+
+  function originFromFolder() {
+    var f = rootFolder.querySelector('.art').getBoundingClientRect();
+    var w = win.getBoundingClientRect();
+    return (f.left + f.width / 2 - w.left) + 'px ' + (f.top + f.height / 2 - w.top) + 'px';
+  }
+
+  function openWindow(route, animate) {
+    render(route);
+    if (!isOpen) placeWindow();
+    win.classList.add('open');
+    win.setAttribute('aria-hidden', 'false');
+    isOpen = true;
+    rootFolder.classList.remove('selected');
+    if (animate && !reduceMotion && win.animate) {
+      win.style.transformOrigin = originFromFolder();
+      return finished(win.animate([
+        { transform: 'scale(.06)', opacity: 0 },
+        { transform: 'scale(1)', opacity: 1 }
+      ], { duration: 420, easing: 'cubic-bezier(.2, .85, .25, 1)' }));
+    }
+    return Promise.resolve();
+  }
+
+  function closeWindow() {
+    if (!isOpen) return;
+    isOpen = false;
+    history.replaceState(null, '', location.pathname + location.search);
+    var done = function () {
+      win.classList.remove('open', 'max');
+      win.setAttribute('aria-hidden', 'true');
+      rootFolder.focus({ preventScroll: true });
+    };
+    if (!reduceMotion && win.animate) {
+      win.style.transformOrigin = originFromFolder();
+      finished(win.animate([
+        { transform: 'scale(1)', opacity: 1 },
+        { transform: 'scale(.06)', opacity: 0 }
+      ], { duration: 280, easing: 'cubic-bezier(.4, 0, .8, .4)' })).then(done);
+    } else done();
+  }
+
+  $('btnClose').addEventListener('click', closeWindow);
+  $('btnMin').addEventListener('click', closeWindow);
+  $('btnZoom').addEventListener('click', function () { win.classList.toggle('max'); });
+
+  rootFolder.addEventListener('click', function () {
+    if (intro.running) return;
+    rootFolder.classList.add('selected');
+    if (!isOpen) openWindow('', true);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (intro.running) { intro.skip(); return; }
+    if (!isOpen) return;
+    if (current) go(''); else closeWindow();
+  });
+
+  window.addEventListener('resize', function () {
+    if (!isOpen || win.classList.contains('max')) return;
+    var r = win.getBoundingClientRect();
+    var left = Math.min(Math.max(8, r.left), Math.max(8, window.innerWidth - r.width - 8));
+    var top = Math.min(Math.max(38, r.top), Math.max(38, window.innerHeight - 60));
+    if (window.innerWidth > 720) { win.style.left = left + 'px'; win.style.top = top + 'px'; }
+    else placeWindow();
+  });
+
+  /* Drag the window by its toolbar, like a Finder window */
+  (function () {
+    var bar = $('toolbar'), sx, sy, ox, oy, dragging = false;
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0 || e.target.closest('button') || window.innerWidth <= 720 || win.classList.contains('max')) return;
+      dragging = true; sx = e.clientX; sy = e.clientY;
+      var r = win.getBoundingClientRect(); ox = r.left; oy = r.top;
+      bar.setPointerCapture(e.pointerId);
+    });
+    bar.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var nx = ox + e.clientX - sx, ny = Math.max(32, oy + e.clientY - sy);
+      win.style.left = nx + 'px'; win.style.top = ny + 'px';
+    });
+    var end = function () { dragging = false; };
+    bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+    bar.addEventListener('dblclick', function (e) { if (!e.target.closest('button')) win.classList.toggle('max'); });
+  })();
+
+  /* ---------- Intro: boot bar, then the pointer opens the folder ---------- */
+  var intro = {
+    running: false,
+    skipped: false,
+    skip: function () {
+      if (!this.running) return;
+      this.skipped = true;
+      this.finish();
+    },
+    finish: function () {
+      this.running = false;
+      boot.classList.add('gone');
+      boot.setAttribute('aria-busy', 'false');
+      pointer.style.opacity = '0';
+      if (!isOpen) openWindow(routeFromHash(), false);
+    }
+  };
+
+  function movePointer(x, y, duration) {
+    if (!pointer.animate) {
+      pointer.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      return Promise.resolve();
+    }
+    var from = pointer.style.transform || 'translate(0,0)';
+    var to = 'translate(' + x + 'px,' + y + 'px)';
+    var a = pointer.animate([{ transform: from }, { transform: to }],
+      { duration: duration, easing: 'cubic-bezier(.55, .05, .2, 1)', fill: 'forwards' });
+    pointer.style.transform = to;
+    return finished(a);
+  }
+
+  function press() {
+    var svg = pointer.firstElementChild;
+    if (!svg.animate) return wait(120);
+    return finished(svg.animate(
+      [{ transform: 'scale(1)' }, { transform: 'scale(.84)' }, { transform: 'scale(1)' }],
+      { duration: 130, easing: 'ease-out' }));
+  }
+
+  async function runIntro() {
+    intro.running = true;
+    await wait(2000);                               // boot bar
+    if (intro.skipped) return;
+    boot.classList.add('gone');
+    boot.setAttribute('aria-busy', 'false');
+
+    if (reduceMotion) { intro.finish(); return; }
+
+    await wait(380);
+    if (intro.skipped) return;
+    var art = rootFolder.querySelector('.art').getBoundingClientRect();
+    var tx = art.left + art.width * 0.55, ty = art.top + art.height * 0.55;
+    var sx = window.innerWidth * 0.84, sy = window.innerHeight * 0.86;
+    pointer.style.transform = 'translate(' + sx + 'px,' + sy + 'px)';
+    pointer.style.transition = 'opacity .15s ease';
+    pointer.style.opacity = '1';
+
+    await movePointer(tx, ty, 520);                 // rapid move to the folder
+    if (intro.skipped) return;
+    await wait(90);
+    await press();                                   // first click selects
+    if (intro.skipped) return;
+    rootFolder.classList.add('selected');
+    await wait(40);
+    await press();                                   // second click opens
+    if (intro.skipped) return;
+    intro.running = false;
+    var opening = openWindow('', true);
+    await wait(260);
+    pointer.style.transition = 'opacity .35s ease';
+    pointer.style.opacity = '0';
+    await opening;
+    content.focus({ preventScroll: true });
+  }
+
+  /* Deep links (e.g. /#/resume) skip the intro and open straight to that folder */
+  if (routeFromHash()) {
+    boot.classList.add('gone');
+    boot.setAttribute('aria-busy', 'false');
+    openWindow(routeFromHash(), false);
+  } else {
+    runIntro();
+  }
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e4b8fc5b0f924088b68cae0627c7a61f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
