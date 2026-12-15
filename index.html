@@ -2367,5 +2367,12 @@ else Prompt.resume();
 
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e4b8fc5b0f924088b68cae0627c7a61f"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Vercel Web Analytics: the script only exists on the Vercel deployment, so GitHub Pages skips it -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  if (!/github\.io$/.test(location.hostname)) {
+    var vs = document.createElement('script'); vs.defer = true; vs.src = '/_vercel/insights/script.js'; document.head.appendChild(vs);
+  }
+</script>
 </body>
 </html>
