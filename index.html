@@ -612,6 +612,9 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   background: var(--gha-av); box-shadow: 0 0 0 2px var(--gha-ring); overflow: hidden;
 }
 .gha-av img { width: 100%; height: 100%; object-fit: cover; }
+.gha-av svg { width: 100%; height: 100%; display: block; color: var(--label); }
+.gha-l2 { font-size: 13px; font-weight: 600; color: var(--label); text-transform: none; letter-spacing: -.01em; }
+.gha-l2 sup { font-size: 8px; font-weight: 600; margin-left: .5px; vertical-align: 5px; line-height: 0; }
 .gha-btn {
   display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
   background: transparent; color: var(--label-3); cursor: pointer;
@@ -1124,6 +1127,17 @@ var Haptic = (function () {
    ========================================================= */
 var GH_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 var GH_OPACITY = [0, 0.3, 0.52, 0.76, 1];
+var GH_ICONS = {
+  /* the desktop folder, in miniature: blue back, two papers, a glass flap */
+  personalsite: '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 9.5a1.5 1.5 0 0 1 1.5-1.5h4l1.6 1.6h7.4a1.5 1.5 0 0 1 1.5 1.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 6 19z" fill="#50B1FD"/><rect x="8.6" y="10.4" width="10.8" height="7" rx=".8" fill="#fff" opacity=".95" transform="rotate(-4 14 14)"/><rect x="8.8" y="11.2" width="10.4" height="7" rx=".8" fill="#f2f6fa"/><path d="M6 13.2a1.3 1.3 0 0 1 1.3-1.3h13.4a1.3 1.3 0 0 1 1.3 1.3V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 6 19z" fill="#3a9ae8" fill-opacity=".62" stroke="#a9dcff" stroke-width=".6"/><path d="M7.4 12.6h13.2" stroke="#fff" stroke-opacity=".75" stroke-width=".6" stroke-linecap="round"/></svg>',
+  'luclo5.github.io': '<b class="gha-l2">L<sup>2</sup></b>',
+  /* a bell curve with the mean marked */
+  quanttrainer: '<svg viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="ghaQ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--gha-on)" stop-opacity=".55"/><stop offset="1" stop-color="var(--gha-on)" stop-opacity="0"/></linearGradient></defs><path d="M4.0 19.7 L5.0 19.5 L6.0 19.0 L7.0 18.2 L8.0 17.0 L9.0 15.4 L10.0 13.5 L11.0 11.5 L12.0 9.7 L13.0 8.5 L14.0 8.0 L15.0 8.5 L16.0 9.7 L17.0 11.5 L18.0 13.5 L19.0 15.4 L20.0 17.0 L21.0 18.2 L22.0 19.0 L23.0 19.5 L24.0 19.7 V20.5 H4 Z" fill="url(#ghaQ)"/><path d="M4.0 19.7 L5.0 19.5 L6.0 19.0 L7.0 18.2 L8.0 17.0 L9.0 15.4 L10.0 13.5 L11.0 11.5 L12.0 9.7 L13.0 8.5 L14.0 8.0 L15.0 8.5 L16.0 9.7 L17.0 11.5 L18.0 13.5 L19.0 15.4 L20.0 17.0 L21.0 18.2 L22.0 19.0 L23.0 19.5 L24.0 19.7" fill="none" stroke="var(--gha-on)" stroke-width="1.3" stroke-linejoin="round"/><path d="M14 8.6V20.5" stroke="currentColor" stroke-opacity=".5" stroke-width=".7" stroke-dasharray="1.2 1.2"/><path d="M3.5 20.5h21" stroke="currentColor" stroke-opacity=".45" stroke-width=".7"/></svg>'
+};
+function ghAvatar(full) {
+  var name = full.split('/')[1] || full, icon = GH_ICONS[name.toLowerCase()];
+  return '<span class="gha-av' + (icon ? ' has-icon' : '') + '">' + (icon || esc(name.charAt(0))) + '</span>';
+}
 var Contrib = {
   data: null, fresh: false, tip: null,
   mount: function (el) {
@@ -1178,12 +1192,12 @@ var Contrib = {
       '<div class="gha-grid" role="img" aria-label="' + esc(heading) + '"><div class="gha-months"></div><div class="gha-cols"></div></div>' +
       (repos.length ?
         '<div class="gha-panel"><div class="gha-bar"><span>Top contributions in:</span><div class="gha-right"><div class="gha-stack">' +
-          repos.map(function (r) { return '<span class="gha-av">' + esc(r.full.split('/')[1].charAt(0)) + '</span>'; }).join('') +
+          repos.map(function (r) { return ghAvatar(r.full); }).join('') +
           '</div><button type="button" class="gha-btn" aria-expanded="' + open + '" aria-label="Show top repositories">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 10-4 4-4-4"/></svg>' +
           '</button></div></div><ul class="gha-list">' +
           repos.map(function (r, i) {
-            return '<li style="--i:' + i + '"><a href="https://github.com/' + esc(r.full) + '" target="_blank" rel="noopener" tabindex="' + (open ? 0 : -1) + '"><span class="gha-av">' + esc(r.full.split('/')[1].charAt(0)) + '</span><span class="gha-nm">' + esc(r.full.split('/')[1]) + '</span>' + (r.count != null ? '<em>' + r.count + '</em>' : '') + '</a></li>';
+            return '<li style="--i:' + i + '"><a href="https://github.com/' + esc(r.full) + '" target="_blank" rel="noopener" tabindex="' + (open ? 0 : -1) + '">' + ghAvatar(r.full) + '<span class="gha-nm">' + esc(r.full.split('/')[1]) + '</span>' + (r.count != null ? '<em>' + r.count + '</em>' : '') + '</a></li>';
           }).join('') + '</ul></div>' : '');
     el.style.paddingBottom = repos.length ? '' : '16px';
     var weeks = [];
