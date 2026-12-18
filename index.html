@@ -557,19 +557,74 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
 .entry .t { font-size: 14px; font-weight: 600; }
 .entry .s { font-size: 12.5px; color: var(--label-2); margin-top: 2px; }
 .entry p { font-size: 13.5px; line-height: 1.58; margin: 8px 0 0; }
-.gh { display: block; padding: 14px 16px 12px; margin-bottom: 30px; color: var(--label); }
-.gh:hover { text-decoration: none; }
-.gh-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; font-size: 13px; }
-.gh-top b { font-weight: 600; }
-.gh-top span { color: var(--label-2); font-size: 12px; }
-.gh svg { width: 100%; height: auto; overflow: visible; }
-.gh text { font: 500 11px var(--font); fill: var(--label-2); }
-.gh .c { rx: 2px; stroke: rgb(128 128 128 / .12); stroke-width: .5px; transition: fill .3s ease; }
-[data-theme="light"] .gh { --g0: #ebedf0; --g1: #9be9a8; --g2: #40c463; --g3: #30a14e; --g4: #216e39; }
-[data-theme="dark"] .gh { --g0: #161b22; --g1: #0e4429; --g2: #006d32; --g3: #26a641; --g4: #39d353; }
-.gh-legend { display: flex; justify-content: flex-end; align-items: center; gap: 3px; margin-top: 8px; font-size: 11px; color: var(--label-2); }
-.gh-legend i { width: 10px; height: 10px; border-radius: 2px; }
-.gh-legend em { font-style: normal; margin: 0 4px; }
+/* GitHub activity (Rare UI): heatmap card with a top-repos panel */
+.gha {
+  position: relative; overflow: hidden; margin-bottom: 30px; padding: 16px 16px 76px;
+  border-radius: 24px; background: var(--card-glass);
+  box-shadow: inset 0 0 0 .5px var(--card-edge), inset 0 1px 0 var(--glass-lo);
+  --gha-on: #39d353;
+}
+[data-theme="light"] .gha { --gha-off: rgb(0 0 0 / .07); --gha-on: #2ea043; --gha-av: #e5e5ea; --gha-ring: #f6f6f7; }
+[data-theme="dark"] .gha { --gha-off: rgb(255 255 255 / .08); --gha-av: #3a3a3c; --gha-ring: #2a2a2d; }
+.gha-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 6px 14px; }
+.gha-head b { font-size: 15px; font-weight: 500; color: var(--label); }
+.gha-head a { font-size: 12px; color: var(--label-2); white-space: nowrap; }
+@media (max-width: 520px) { .gha-head a { display: none; } }
+.gha-grid { position: relative; }
+.gha-months, .gha-cols { display: flex; justify-content: center; gap: 3px; }
+.gha-months { margin-bottom: 4px; }
+.gha-months span { position: relative; flex: none; width: 11px; height: 12px; }
+.gha-months span i { position: absolute; left: 0; top: 0; font: 500 10px/1 var(--font); font-style: normal; color: var(--label-3); white-space: nowrap; }
+.gha-cols { overflow: hidden; }
+.gha-wk { display: flex; flex-direction: column; gap: 3px; }
+.gha-c { flex: none; width: 11px; height: 11px; border-radius: 3px; background: var(--gha-off); position: relative; }
+.gha-c::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--gha-on); opacity: var(--o, 0); }
+.gha.in .gha-c { animation: ghaCell .2s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--w) * 12ms); }
+.gha.in .gha-months { animation: ghaLbl .45s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--sweep, 0s); }
+@keyframes ghaCell { from { opacity: 0; transform: scale(.4); } }
+@keyframes ghaLbl { from { opacity: 0; filter: blur(6px); } }
+.gha-tip {
+  position: fixed; z-index: 9999; pointer-events: none; white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 8px)); padding: 4px 8px; border-radius: 8px;
+  font: 500 11px var(--font); background: var(--label); color: var(--bg, #fff);
+  box-shadow: 0 4px 12px rgb(0 0 0 / .18); transition: opacity .14s ease;
+}
+[data-theme="dark"] .gha-tip { color: #000; }
+[data-theme="light"] .gha-tip { color: #fff; }
+.gha-panel {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; overflow: hidden; border-radius: 18px;
+  background: var(--glass-bg); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow: inset 0 0 0 .5px var(--glass-edge), inset 0 1px 0 var(--glass-hi);
+}
+.gha-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; height: 52px; box-sizing: border-box; }
+.gha-bar > span { font-size: 14px; color: var(--label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gha-right { display: flex; align-items: center; gap: 12px; }
+.gha-stack { display: flex; transition: opacity .2s ease, transform .3s cubic-bezier(.22,1,.36,1); }
+.gha-stack .gha-av + .gha-av { margin-left: -8px; }
+.gha.open .gha-stack { opacity: 0; transform: scale(.8); pointer-events: none; }
+.gha-av {
+  display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%;
+  font-size: 11px; font-weight: 500; text-transform: uppercase; color: var(--label-2);
+  background: var(--gha-av); box-shadow: 0 0 0 2px var(--gha-ring); overflow: hidden;
+}
+.gha-av img { width: 100%; height: 100%; object-fit: cover; }
+.gha-btn {
+  display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--label-3); cursor: pointer;
+}
+.gha-btn svg { width: 28px; height: 28px; transition: transform .45s cubic-bezier(.34,1.45,.64,1); }
+.gha.open .gha-btn svg { transform: rotate(180deg); }
+.gha-list { list-style: none; margin: 0; padding: 0 2px 4px; }
+.gha-list li { opacity: 0; transform: translate(16px, 16px); transition: opacity .3s ease, transform .5s cubic-bezier(.34,1.3,.64,1); }
+.gha.open .gha-list li { opacity: 1; transform: none; transition-delay: calc(.08s + var(--i) * .04s); }
+.gha-list a { display: flex; align-items: center; gap: 12px; margin: 0 8px; padding: 8px; border-radius: 12px; color: var(--label); font-size: 14px; }
+.gha-list a:hover { text-decoration: none; background: var(--fill-2); }
+.gha-list a .gha-nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gha-list a em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--label-2); }
+@media (prefers-reduced-motion: reduce) {
+  .gha.in .gha-c, .gha.in .gha-months { animation: none; }
+  .gha-list li, .gha-stack, .gha-btn svg { transition: none; }
+}
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .chips .chip { font-size: 12.5px; line-height: 1; padding: 7px 10px; border-radius: 8px; background: var(--card-glass); box-shadow: inset 0 0 0 .5px var(--card-edge); color: var(--label); }
 
@@ -658,7 +713,7 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
 <body>
 
 <!--
-  The folder, animated counter and prompt box are ported from Rare UI (https://rareui.com).
+  The folder, animated counter, prompt box and GitHub activity card are ported from Rare UI (https://rareui.com).
   Copyright (c) 2026 Swami Malode. MIT + Commons Clause License Condition v1.0 + Attribution.
   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
   associated documentation files (the "Software"), to deal in the Software without restriction,
@@ -742,7 +797,7 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
           </button>
         </div>
       </form>
-      <a class="credit" href="https://rareui.com" target="_blank" rel="noopener">Folder, counter and prompt box from Rare UI</a>
+      <a class="credit" href="https://rareui.com" target="_blank" rel="noopener">Folder, counter, prompt box and GitHub card from Rare UI</a>
     </section>
   </div>
   <div id="winLayer"></div>
@@ -797,7 +852,7 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
   <article class="doc">
     <h1>Projects</h1>
     <p class="lede">Software I've built and published on GitHub.</p>
-    <a class="gh group" href="https://github.com/LUCLO5" target="_blank" rel="noopener" data-user="LUCLO5" aria-label="GitHub contributions for LUCLO5"></a>
+    <div class="gha" data-user="LUCLO5"></div>
 
     <h2>Mosaic</h2>
     <p>An open-source research terminal. It puts prices, options, news sentiment, insider and congressional trades, prediction-market odds and satellite imagery for one ticker on one screen, then tests whether a signal actually beat the market.</p>
@@ -1030,60 +1085,146 @@ var Haptic = (function () {
 })();
 
 /* =========================================================
-   GitHub contributions, live. The counts come from a public
-   mirror of the profile graph (github-contributions-api); the
-   last copy is kept so the graph draws at once on the next visit.
+   GitHub activity, after Rare UI's github-activity component.
+   Counts come from a public mirror of the profile graph
+   (github-contributions-api); top repos from GitHub's public
+   events. The last copy is kept so the card draws at once.
    ========================================================= */
 var GH_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var GH_OPACITY = [0, 0.3, 0.52, 0.76, 1];
 var Contrib = {
-  data: null,
+  data: null, fresh: false, tip: null,
   mount: function (el) {
-    var self = this, user = el.dataset.user, key = 'll.gh.' + user;
+    var self = this, user = el.dataset.user, key = 'll.gha.' + user;
     if (!this.data) { try { this.data = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {} }
-    this.draw(el, this.data);
+    this.build(el, this.data, true);
     if (this.fresh) return;
-    fetch('https://github-contributions-api.jogruber.de/v4/' + encodeURIComponent(user) + '?y=last')
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) {
-        if (!d || !d.contributions) return;
-        self.data = { total: d.total && d.total.lastYear, days: d.contributions.map(function (c) { return [c.date, c.count, c.level]; }) };
-        self.fresh = true;
-        try { localStorage.setItem(key, JSON.stringify(self.data)); } catch (e) {}
-        if (el.isConnected) self.draw(el, self.data);
-      })
-      .catch(function () { if (!self.data && el.isConnected) el.querySelector('.gh-top span').textContent = 'Open on GitHub'; });
+    var cal = fetch('https://github-contributions-api.jogruber.de/v4/' + encodeURIComponent(user) + '?y=last')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    var ev = fetch('https://api.github.com/users/' + encodeURIComponent(user) + '/events/public?per_page=100')
+      .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    Promise.all([cal, ev]).then(function (res) {
+      var d = res[0];
+      if (!d || !d.contributions || !d.contributions.length) return;
+      var days = d.contributions;
+      /* columns are weeks, so the first day has to be a Sunday */
+      var s0 = days.findIndex(function (x) { return new Date(x.date + 'T00:00:00Z').getUTCDay() === 0; });
+      days = days.slice(s0 < 0 ? 0 : s0);
+      var counts = {};
+      (Array.isArray(res[1]) ? res[1] : []).forEach(function (e) {
+        if (e.type !== 'PushEvent' || !e.repo) return;
+        var n = (e.payload && e.payload.commits && e.payload.commits.length) || 1;
+        counts[e.repo.name] = (counts[e.repo.name] || 0) + n;
+      });
+      var repos = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 3)
+        .map(function (full) { return { full: full, count: counts[full] }; });
+      if (!repos.length && self.data && self.data.repos) repos = self.data.repos;
+      self.data = { days: days.map(function (x) { return [x.date, x.count, Math.min(4, Math.max(0, x.level))]; }), repos: repos };
+      self.fresh = true;
+      try { localStorage.setItem(key, JSON.stringify(self.data)); } catch (e) {}
+      if (el.isConnected) self.build(el, self.data, false);
+    }).catch(function () {});
   },
-  draw: function (el, data) {
+  build: function (el, data, first) {
+    var self = this, user = el.dataset.user;
     var days = data && data.days;
     if (!days) {
-      /* a blank year while the counts load, so nothing jumps */
+      /* an empty year while the counts load, so nothing jumps */
       days = [];
-      var end = new Date(), d0 = new Date(end); d0.setDate(d0.getDate() - 364);
-      for (var t = new Date(d0); t <= end; t.setDate(t.getDate() + 1)) days.push([t.toISOString().slice(0, 10), 0, 0]);
+      var end = new Date(), t = new Date(end); t.setDate(t.getDate() - 370);
+      while (t.getDay() !== 0) t.setDate(t.getDate() + 1);
+      for (; t <= end; t.setDate(t.getDate() + 1)) days.push([t.toISOString().slice(0, 10), 0, 0]);
     }
-    var P = 13, C = 10, L = 34, T = 18;
-    var first = new Date(days[0][0] + 'T00:00:00'), off = first.getDay();
-    var weeks = Math.ceil((days.length + off) / 7);
-    var cells = '', months = '', lastCol = -9, prevMonth = -1;
-    days.forEach(function (d, i) {
-      var k = i + off, col = Math.floor(k / 7), row = k % 7;
-      var dt = new Date(d[0] + 'T00:00:00');
-      /* a month is labelled over the first week column that starts inside it */
-      if ((row === 0 || i === 0) && dt.getMonth() !== prevMonth) {
-        prevMonth = dt.getMonth();
-        if (col - lastCol >= 3) { months += '<text x="' + (L + col * P) + '" y="11">' + GH_MONTHS[dt.getMonth()] + '</text>'; lastCol = col; }
-      }
-      var label = (d[1] ? d[1] : 'No') + ' contribution' + (d[1] === 1 ? '' : 's') + ' on ' + GH_MONTHS[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFullYear();
-      cells += '<rect class="c" x="' + (L + col * P) + '" y="' + (T + row * P) + '" width="' + C + '" height="' + C + '" style="fill:var(--g' + d[2] + ')"><title>' + label + '</title></rect>';
-    });
-    var w = L + weeks * P, hgt = T + 7 * P;
-    var total = data && data.total != null ? data.total + ' contributions in the last year' : 'Contributions in the last year';
+    var repos = (data && data.repos) || [];
+    var total = 0; days.forEach(function (d) { total += d[1]; });
+    var heading = data ? total + ' contribution' + (total === 1 ? '' : 's') + ' in the last year' : 'Contributions in the last year';
+    var open = el.classList.contains('open');
     el.innerHTML =
-      '<div class="gh-top"><b>' + esc(total) + '</b><span>github.com/' + esc(el.dataset.user) + '</span></div>' +
-      '<svg viewBox="0 0 ' + w + ' ' + hgt + '" role="img" aria-label="' + esc(total) + '">' + months +
-        '<text x="0" y="' + (T + 1 * P + 9) + '">Mon</text><text x="0" y="' + (T + 3 * P + 9) + '">Wed</text><text x="0" y="' + (T + 5 * P + 9) + '">Fri</text>' +
-        cells + '</svg>' +
-      '<div class="gh-legend">Less<em></em><i style="background:var(--g0)"></i><i style="background:var(--g1)"></i><i style="background:var(--g2)"></i><i style="background:var(--g3)"></i><i style="background:var(--g4)"></i><em></em>More</div>';
+      '<div class="gha-head"><b>' + esc(heading) + '</b><a href="https://github.com/' + esc(user) + '" target="_blank" rel="noopener">github.com/' + esc(user) + '</a></div>' +
+      '<div class="gha-grid" role="img" aria-label="' + esc(heading) + '"><div class="gha-months"></div><div class="gha-cols"></div></div>' +
+      (repos.length ?
+        '<div class="gha-panel"><div class="gha-bar"><span>Top contributions in:</span><div class="gha-right"><div class="gha-stack">' +
+          repos.map(function (r) { return '<span class="gha-av">' + esc(r.full.split('/')[1].charAt(0)) + '</span>'; }).join('') +
+          '</div><button type="button" class="gha-btn" aria-expanded="' + open + '" aria-label="Show top repositories">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 10-4 4-4-4"/></svg>' +
+          '</button></div></div><ul class="gha-list">' +
+          repos.map(function (r, i) {
+            return '<li style="--i:' + i + '"><a href="https://github.com/' + esc(r.full) + '" target="_blank" rel="noopener" tabindex="' + (open ? 0 : -1) + '"><span class="gha-av">' + esc(r.full.split('/')[1].charAt(0)) + '</span><span class="gha-nm">' + esc(r.full.split('/')[1]) + '</span><em>' + r.count + '</em></a></li>';
+          }).join('') + '</ul></div>' : '');
+    el.style.paddingBottom = repos.length ? '' : '16px';
+    var weeks = [];
+    for (var i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
+    this.weeks = weeks;
+    this.fit(el, first);
+    if (!el._gha) {
+      el._gha = true;
+      if (window.ResizeObserver) {
+        var lastW = 0;
+        new ResizeObserver(function () {
+          var w = el.clientWidth; if (w === lastW) return; lastW = w;
+          if (el.isConnected) { self.fit(el, false); self.place(el, true); }
+        }).observe(el);
+      }
+      el.addEventListener('pointerover', function (e) { var c = e.target.closest && e.target.closest('.gha-c'); if (c) self.show(c); });
+      el.addEventListener('pointerleave', function () { self.hide(); });
+      el.addEventListener('click', function (e) { if (e.target.closest('.gha-btn')) self.toggle(el); });
+    }
+    this.place(el, true);
+  },
+  fit: function (el, animate) {
+    var cols = el.querySelector('.gha-cols'), months = el.querySelector('.gha-months');
+    if (!cols) return;
+    var weeks = this.weeks;
+    var fitN = Math.max(1, Math.floor((cols.clientWidth + 3) / 14));
+    var vis = weeks.slice(-Math.min(weeks.length, fitN));
+    var html = '', mh = '';
+    vis.forEach(function (wk, w) {
+      html += '<div class="gha-wk">' + wk.map(function (d) {
+        return '<div class="gha-c" style="--w:' + w + ';--o:' + GH_OPACITY[d[2]] + '" data-d="' + d[0] + '" data-n="' + d[1] + '"></div>';
+      }).join('') + '</div>';
+    });
+    /* a month is labelled over its first week, if it runs 3+ weeks */
+    var lbl = vis.map(function () { return ''; }), start = 0, mo = function (k) { return vis[k] && vis[k][0][0].slice(5, 7); };
+    for (var k = 1; k <= vis.length; k++) {
+      if (k < vis.length && mo(k) === mo(start)) continue;
+      if (k - start >= 3) lbl[start] = GH_MONTHS[Number(mo(start)) - 1];
+      start = k;
+    }
+    lbl.forEach(function (m) { mh += '<span>' + (m ? '<i>' + m + '</i>' : '') + '</span>'; });
+    cols.innerHTML = html; months.innerHTML = mh;
+    el.style.setProperty('--sweep', ((vis.length - 1) * 0.012 + 0.2) + 's');
+    if (animate) { el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }
+  },
+  show: function (c) {
+    var n = +c.dataset.n, dt = new Date(c.dataset.d + 'T00:00:00');
+    var t = this.tip || (this.tip = document.body.appendChild(document.createElement('div')));
+    t.className = 'gha-tip';
+    t.textContent = n + ' contribution' + (n === 1 ? '' : 's') + ' on ' + GH_MONTHS[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFullYear();
+    var r = c.getBoundingClientRect(), half = t.offsetWidth / 2;
+    t.style.left = clamp(r.left + r.width / 2, 8 + half, innerWidth - 8 - half) + 'px';
+    t.style.top = r.top + 'px';
+    t.style.opacity = 1;
+  },
+  hide: function () { if (this.tip) this.tip.style.opacity = 0; },
+  /* the panel rides a spring from the bottom bar up to the top of the card */
+  place: function (el, jump) {
+    var p = el.querySelector('.gha-panel'); if (!p) return;
+    var open = el.classList.contains('open');
+    var closedTop = el.clientHeight - 12 - 52;
+    var target = open ? 12 : closedTop;
+    if (!el._sp || jump) {
+      el._sp = new Spring([target], springOf(0.5, 0.2), function (x) { var q = el.querySelector('.gha-panel'); if (q) q.style.top = x[0] + 'px'; });
+      el._sp.dead = function () { return !el.isConnected; };
+    } else el._sp.to([target]);
+  },
+  toggle: function (el) {
+    el.classList.toggle('open');
+    var open = el.classList.contains('open');
+    var b = el.querySelector('.gha-btn');
+    b.setAttribute('aria-expanded', open);
+    b.setAttribute('aria-label', open ? 'Hide top repositories' : 'Show top repositories');
+    $$('.gha-list a', el).forEach(function (a) { a.tabIndex = open ? 0 : -1; });
+    this.place(el, false);
   }
 };
 
@@ -1885,7 +2026,7 @@ Finder.prototype = {
     } else {
       c.appendChild(document.getElementById('t-' + this.route).content.cloneNode(true));
       $$('.ac', c).forEach(function (n) { Counter.mount(n); });
-      $$('.gh', c).forEach(function (n) { Contrib.mount(n); });
+      $$('.gha', c).forEach(function (n) { Contrib.mount(n); });
     }
     var first = c.firstElementChild;
     if (first && motionOK() && first.animate) first.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
