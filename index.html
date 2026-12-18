@@ -555,6 +555,10 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
 .row a.v { color: var(--accent); }
 .entry { padding: 13px 16px; position: relative; }
 .entry .t { font-size: 14px; font-weight: 600; }
+a.entry { display: block; color: var(--label); transition: background .15s ease; }
+a.entry:hover { text-decoration: none; background: var(--fill-2); }
+a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 400; }
+.entry p.q { margin: 0 0 4px; font-size: 14px; line-height: 1.5; }
 .entry .s { font-size: 12.5px; color: var(--label-2); margin-top: 2px; }
 .entry p { font-size: 13.5px; line-height: 1.58; margin: 8px 0 0; }
 /* GitHub activity (Rare UI): heatmap card with a top-repos panel */
@@ -952,6 +956,32 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
       <div class="row"><span class="k">Substack</span><a class="v" href="https://lucianlonsdale.substack.com/" target="_blank" rel="noopener">lucianlonsdale.substack.com</a></div>
     </div>
     <p>I take what I'm learning in school, in what I'm reading, and in my own life, and look for where it connects to how people live now. The goal is to draw a parallel nobody has drawn yet, and to lay it out clearly enough that you can take something useful from it.</p>
+
+    <h2>My Favorite Works</h2>
+    <div class="group">
+      <a class="entry" href="https://lucianlonsdale.substack.com/p/the-moral-economics-of-a-five-dollar" target="_blank" rel="noopener">
+        <div class="t">The Moral Economics of a Five Dollar Chicken</div>
+        <div class="s">What You Give Away to Get Ahead. November 14, 2026</div>
+        <p>Costco loses money on its $4.99 rotisserie chicken to sell memberships. People run the same play with small moral concessions to get ahead, and each one makes the next easier.</p>
+      </a>
+      <a class="entry" href="https://lucianlonsdale.substack.com/p/is-there-a-moral-line-before-the" target="_blank" rel="noopener">
+        <div class="t">Is There a Moral Line Before the Legal Line?</div>
+        <div class="s">One professor called me unethical. Another answered with a single word. November 15, 2026</div>
+        <p>A question about aggressive write-offs, two professors, two answers, and whether something can be legal, fully on the record, and still wrong.</p>
+      </a>
+    </div>
+
+    <h2>Notes</h2>
+    <div class="group">
+      <a class="entry" href="https://substack.com/@lucianlonsdale/note/c-388150583" target="_blank" rel="noopener">
+        <p class="q">&ldquo;If you have no dreams you will inevitably follow someone who does.&rdquo;</p>
+        <div class="s">November 15, 2026</div>
+      </a>
+      <a class="entry" href="https://substack.com/@lucianlonsdale/note/c-388077076" target="_blank" rel="noopener">
+        <p class="q">What the most successful people I know have in common: they build their physical, spiritual and mental selves, they make no excuses, and they don't mistake hard work for privilege.</p>
+        <div class="s">November 15, 2026</div>
+      </a>
+    </div>
   </article>
 </template>
 
