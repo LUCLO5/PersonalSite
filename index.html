@@ -562,9 +562,9 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
   position: relative; overflow: hidden; margin-bottom: 30px; padding: 16px 16px 76px;
   border-radius: 24px; background: var(--card-glass);
   box-shadow: inset 0 0 0 .5px var(--card-edge), inset 0 1px 0 var(--glass-lo);
-  --gha-on: #39d353;
+  --gha-on: #0a84ff;
 }
-[data-theme="light"] .gha { --gha-off: rgb(0 0 0 / .07); --gha-on: #2ea043; --gha-av: #e5e5ea; --gha-ring: #f6f6f7; }
+[data-theme="light"] .gha { --gha-off: rgb(0 0 0 / .07); --gha-on: #007aff; --gha-av: #e5e5ea; --gha-ring: #f6f6f7; }
 [data-theme="dark"] .gha { --gha-off: rgb(255 255 255 / .08); --gha-av: #3a3a3c; --gha-ring: #2a2a2d; }
 .gha-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 6px 14px; }
 .gha-head b { font-size: 15px; font-weight: 500; color: var(--label); }
@@ -852,7 +852,7 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
   <article class="doc">
     <h1>Projects</h1>
     <p class="lede">Software I've built and published on GitHub.</p>
-    <div class="gha" data-user="LUCLO5"></div>
+    <div class="gha" data-user="LUCLO5" data-repos="LUCLO5/mosaic,LUCLO5/yield,LUCLO5/telegram-flipboard"></div>
 
     <h2>Mosaic</h2>
     <p>An open-source research terminal. It puts prices, options, news sentiment, insider and congressional trades, prediction-market odds and satellite imagery for one ticker on one screen, then tests whether a signal actually beat the market.</p>
@@ -1121,6 +1121,8 @@ var Contrib = {
       var repos = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 3)
         .map(function (full) { return { full: full, count: counts[full] }; });
       if (!repos.length && self.data && self.data.repos) repos = self.data.repos;
+      /* public events can be rate-limited; fall back to the featured repos */
+      if (!repos.length && el.dataset.repos) repos = el.dataset.repos.split(',').map(function (f) { return { full: f, count: null }; });
       self.data = { days: days.map(function (x) { return [x.date, x.count, Math.min(4, Math.max(0, x.level))]; }), repos: repos };
       self.fresh = true;
       try { localStorage.setItem(key, JSON.stringify(self.data)); } catch (e) {}
@@ -1151,7 +1153,7 @@ var Contrib = {
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 10-4 4-4-4"/></svg>' +
           '</button></div></div><ul class="gha-list">' +
           repos.map(function (r, i) {
-            return '<li style="--i:' + i + '"><a href="https://github.com/' + esc(r.full) + '" target="_blank" rel="noopener" tabindex="' + (open ? 0 : -1) + '"><span class="gha-av">' + esc(r.full.split('/')[1].charAt(0)) + '</span><span class="gha-nm">' + esc(r.full.split('/')[1]) + '</span><em>' + r.count + '</em></a></li>';
+            return '<li style="--i:' + i + '"><a href="https://github.com/' + esc(r.full) + '" target="_blank" rel="noopener" tabindex="' + (open ? 0 : -1) + '"><span class="gha-av">' + esc(r.full.split('/')[1].charAt(0)) + '</span><span class="gha-nm">' + esc(r.full.split('/')[1]) + '</span>' + (r.count != null ? '<em>' + r.count + '</em>' : '') + '</a></li>';
           }).join('') + '</ul></div>' : '');
     el.style.paddingBottom = repos.length ? '' : '16px';
     var weeks = [];
