@@ -13,6 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lucianlonsdale.xyz/">
 <link rel="canonical" href="https://lucianlonsdale.xyz/">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:image" content="https://lucianlonsdale.xyz/og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
@@ -2015,7 +2016,7 @@ function Finder(route, o) {
     cls: 'finder',
     minW: 560, minH: 400,
     from: o.from,
-    size: function () { return { w: Math.min(960, innerWidth - 96), h: Math.max(400, Math.min(620, innerHeight - 96)) }; },
+    size: function () { return { w: Math.min(960, innerWidth - 96), h: Math.max(400, Math.min(760, innerHeight - 120)) }; },
     build: function (el, win) { self.build(el, win); }
   });
   if (this.query) this.searchEl.value = this.query;
