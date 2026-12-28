@@ -736,16 +736,6 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 .iw-hi { overflow-y: auto; display: flex; flex-direction: column; padding: 28px 36px 18px; }
 .iw-hi h1 { font-family: var(--font-display); font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -.028em; margin-bottom: 12px; }
 .iw-hi p { font-size: 15.5px; line-height: 1.5; margin-bottom: 10px; max-width: 60ch; text-wrap: pretty; }
-/* the visitor's name, typed into the greeting; the hidden copy sizes the field to its text */
-.iw-name { display: inline-grid; grid-template-columns: minmax(0, 1fr); max-width: 100%; overflow: hidden; vertical-align: baseline; border-bottom: 2px dashed var(--label-4); }
-.iw-name::after { content: attr(data-v); visibility: hidden; white-space: pre; padding-right: 3px; }
-.iw-name::after, .iw-name input { grid-area: 1 / 1; font: inherit; letter-spacing: inherit; }
-.iw-name input { width: 0; min-width: 100%; padding: 0; border: 0; border-radius: 0; background: none; color: var(--label); }
-.iw-name input:focus-visible { outline: none; }
-.iw-name input::placeholder { color: var(--label-3); opacity: 1; }
-.iw-name:focus-within { border-bottom: 2px solid var(--accent); }
-.iw-name.named:not(:focus-within) { border-bottom-color: transparent; }
-.iw-name:not(.named) + .iw-bang { display: none; }
 /* the X that clears the stack is always marked, not only on hover */
 .iw:last-child .l-close svg { opacity: 1; }
 /* longer than the window: the last lines fade to show there is more */
@@ -2676,19 +2666,17 @@ var Intro = {
     if (this.seen) return false;
     try { return !sessionStorage.getItem('ll.intro'); } catch (e) { return true; }
   },
-  /* a site can't see who is visiting. The name comes from the link (?hi=Sarah), or from
-     what the visitor typed after Hello, which stays in their own browser. */
+  /* a site can't see who is visiting, so a link can carry the name: ?hi=Sarah */
   guest: function () {
     var m = /[?&]hi=([^&]*)/.exec(location.search), n = '';
     try { n = m ? decodeURIComponent(m[1].replace(/\+/g, ' ')).trim() : ''; } catch (e) {}
-    if (/^[\p{L}\p{M}][\p{L}\p{M}' .-]{0,23}$/u.test(n)) return n;
-    try { return (localStorage.getItem('ll.guest') || '').slice(0, 24); } catch (e) { return ''; }
+    return /^[\p{L}\p{M}][\p{L}\p{M}' .-]{0,23}$/u.test(n) ? n : '';
   },
   open: function () {
     var self = this;
     var lights = '<div class="lights"><button class="light l-close" type="button" aria-label="Close all windows">' + LIGHT_X + '</button>' +
       '<span class="light l-min"></span><span class="light l-zoom"></span></div>';
-    var el = this.el = h('<div id="intro" role="dialog" aria-modal="true" aria-label="Introduction" tabindex="-1"></div>');
+    var el = this.el = h('<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introHi" tabindex="-1"></div>');
     SECTIONS.slice().reverse().forEach(function (s, i) {
       var w = h('<div class="iw" aria-hidden="true" style="--i:' + i + '"><div class="iw-bar">' + s.name + '</div><div class="iw-body" inert></div>' + lights + '</div>');
       $('.l-close', w).tabIndex = -1;
@@ -2696,7 +2684,7 @@ var Intro = {
       el.appendChild(w);
     });
     el.appendChild(h('<div class="iw" style="--i:' + SECTIONS.length + '"><div class="iw-bar">' + OWNER + '</div>' + lights +
-      '<div class="iw-body iw-hi"><h1>Hello, <span class="iw-name"><input type="text" name="given-name" autocomplete="given-name" autocapitalize="words" maxlength="24" size="1" spellcheck="false" enterkeyhint="done" placeholder="your name?" aria-label="Your name"></span><span class="iw-bang">!</span></h1>' +
+      '<div class="iw-body iw-hi"><h1 id="introHi">Hello' + (this.guest() ? ', ' + esc(this.guest()) : '') + '!</h1>' +
       '<p>My name is Lucian Lonsdale. I’m a student in the MAcc program at Baylor University, on the CPA track, and I’m heading into public accounting with an audit internship from January to March 2027.</p>' +
       '<p>I worked in custom home building throughout college. I built cost estimation models, wrote SOPs and set up operational systems. I also volunteered preparing and reviewing more than 20 tax returns.</p>' +
       '<p>I build software too, from market research tools to quant finance interview games. For small businesses, I build automations that take repetitive work off the owner’s plate.</p>' +
@@ -2707,22 +2695,6 @@ var Intro = {
     el.addEventListener('click', function (e) {
       if (e.target.closest('.lights')) { Haptic(); self.close(); }
     });
-    var name = $('.iw-name input', el);
-    var fit = function () {
-      name.parentNode.dataset.v = name.value || name.placeholder;
-      name.parentNode.classList.toggle('named', !!name.value.trim());
-    };
-    name.value = this.guest();
-    fit();
-    name.addEventListener('input', function () {
-      fit();
-      try {
-        if (name.value.trim()) localStorage.setItem('ll.guest', name.value.trim());
-        else localStorage.removeItem('ll.guest');
-      } catch (e) {}
-    });
-    name.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); name.blur(); } });
-    name.addEventListener('blur', function () { name.value = name.value.trim(); fit(); });
     this.onKey = function (e) { if (e.key === 'Escape') { e.preventDefault(); self.close(); } };
     this.onPop = function () { self.close(Router.route()); };
     document.addEventListener('keydown', this.onKey);
