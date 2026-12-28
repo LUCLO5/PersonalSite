@@ -697,6 +697,53 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 /* =========================================================
    Small screens: windows become full-height sheets
    ========================================================= */
+/* =========================================================
+   Intro: a cascade of windows, one per folder, with the
+   greeting in front. --i is a window's place in the stack.
+   ========================================================= */
+[data-theme="light"] { --iw-bg: #fbfbfc; }
+[data-theme="dark"] { --iw-bg: #1c1c1e; }
+#intro {
+  --dx: clamp(8px, (100vw - 688px) / 7, 48px);
+  --w: min(640px, 100vw - 24px - 7 * var(--dx));
+  --h: clamp(250px, 100dvh - 258px, 500px);
+  --dy: clamp(10px, (100dvh - 48px - var(--h)) / 7, 40px);
+  position: fixed; z-index: 500;
+  left: 50%; top: 50%;
+  width: calc(var(--w) + 7 * var(--dx)); height: calc(var(--h) + 7 * var(--dy));
+  transform: translate(-50%, -50%);
+}
+#intro:focus-visible { outline: none; }
+#intro.closing { pointer-events: none; }
+.iw {
+  position: absolute; left: calc(var(--i) * var(--dx)); top: calc(var(--i) * var(--dy));
+  width: var(--w); height: var(--h);
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 18px;
+  background: var(--iw-bg);
+  box-shadow: 0 0 0 .5px var(--glass-edge), var(--shadow-inactive);
+}
+.iw:last-child { box-shadow: 0 0 0 .5px var(--glass-edge), var(--shadow-active); }
+.iw .lights { top: 14px; left: 14px; }
+.iw .l-min, .iw .l-zoom { pointer-events: none; }
+.iw-bar {
+  height: 40px; flex: none; display: flex; align-items: center;
+  padding: 0 16px 0 84px; box-shadow: inset 0 -.5px 0 var(--sep);
+  font-size: 13px; font-weight: 600; white-space: nowrap;
+  -webkit-user-select: none; user-select: none;
+}
+.iw-body { flex: 1; min-height: 0; overflow: hidden; }
+.iw-hi { overflow-y: auto; display: flex; flex-direction: column; padding: 28px 36px 18px; }
+.iw-hi h1 { font-family: var(--font-display); font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -.028em; margin-bottom: 12px; }
+.iw-hi p { font-size: 15.5px; line-height: 1.5; margin-bottom: 10px; max-width: 60ch; text-wrap: pretty; }
+.iw-folders { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: auto -10px 0; padding-top: 20px; }
+.iw-folders button { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 10px 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+.iw-folders button:hover { background: var(--hover); }
+.iw-folders .mini { width: 40px; height: 34px; }
+/* the X that clears the stack is always marked, not only on hover */
+.iw:last-child .l-close svg { opacity: 1; }
+@media (max-height: 740px) { .iw-folders { display: none; } }
+
 @media (max-width: 720px) {
   .stage { padding: 20px 16px 16vh; gap: 20px; }
   .stage-q { font-size: 21px; line-height: 28px; }
@@ -707,6 +754,12 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
     border-radius: 26px;
   }
   .rz, .l-min, .l-zoom { display: none; }
+  .iw .l-min, .iw .l-zoom { display: block; }
+  .iw-hi { padding: 24px 20px 14px; }
+  .iw-hi h1 { font-size: 30px; margin-bottom: 10px; }
+  #intro { --h: clamp(250px, 100dvh - 216px, 560px); }
+  .iw-hi p { font-size: 15px; line-height: 1.45; }
+  .iw-folders { display: none; }
   .f-side { display: none; }
   .f-toolbar { padding-left: 46px; gap: 8px; }
   .tb-search { display: none; }
@@ -2602,8 +2655,76 @@ window.addEventListener('resize', function () {
 onMq(mqSmall, function () { Menu.close(); });
 
 /* =========================================================
-   Start: the question on an empty desktop. A link to a
-   section opens it straight away.
+   Intro: windows pile up, the last one says hello, and one
+   click on any X clears them all. Shown once per tab, and
+   skipped when a link points straight at a section.
+   ========================================================= */
+var Intro = {
+  el: null,
+  wanted: function () {
+    if (Router.route()) return false;
+    try { return !sessionStorage.getItem('ll.intro'); } catch (e) { return true; }
+  },
+  /* a site can't see who is visiting, so a link can carry the name: ?hi=Sarah */
+  guest: function () {
+    var m = /[?&]hi=([^&]*)/.exec(location.search), n = '';
+    try { n = m ? decodeURIComponent(m[1].replace(/\+/g, ' ')).trim() : ''; } catch (e) {}
+    return /^[\p{L}\p{M}][\p{L}\p{M}' .-]{0,23}$/u.test(n) ? n : '';
+  },
+  open: function () {
+    var self = this;
+    var lights = '<div class="lights"><button class="light l-close" type="button" aria-label="Close all windows">' + LIGHT_X + '</button>' +
+      '<span class="light l-min"></span><span class="light l-zoom"></span></div>';
+    var el = this.el = h('<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introHi" tabindex="-1"></div>');
+    SECTIONS.slice().reverse().forEach(function (s, i) {
+      var w = h('<div class="iw" aria-hidden="true" style="--i:' + i + '"><div class="iw-bar">' + s.name + '</div><div class="iw-body" inert></div>' + lights + '</div>');
+      $('.l-close', w).tabIndex = -1;
+      $('.iw-body', w).appendChild(document.getElementById('t-' + s.id).content.cloneNode(true));
+      el.appendChild(w);
+    });
+    el.appendChild(h('<div class="iw" style="--i:' + SECTIONS.length + '"><div class="iw-bar">' + OWNER + '</div>' + lights +
+      '<div class="iw-body iw-hi"><h1 id="introHi">Hello' + (this.guest() ? ', ' + esc(this.guest()) : '') + '!</h1>' +
+      '<p>My name is Lucian Lonsdale. I’m a student in the MAcc program at Baylor University. I worked in custom home building throughout college, and now I’m on the public accounting route.</p>' +
+      '<p>In my spare time I enjoy learning new things, researching compounds, trading stocks, options and crypto, writing, hiking, and working out.</p>' +
+      '<p>In my career I want to do something with a net positive benefit, not only for me but for the world.</p>' +
+      '<p>I’m always looking for new opportunities and connections.</p>' +
+      '<div class="iw-folders">' + SECTIONS.map(function (s) { return '<button type="button" data-route="' + s.id + '">' + MINI + '<span>' + s.name + '</span></button>'; }).join('') + '</div></div></div>'));
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('.l-close, [data-route]');
+      if (b) { Haptic(); self.close(b.dataset.route); }
+    });
+    this.onKey = function (e) { if (e.key === 'Escape') { e.preventDefault(); self.close(); } };
+    this.onPop = function () { self.close(); };
+    document.addEventListener('keydown', this.onKey);
+    window.addEventListener('popstate', this.onPop);
+    Stage.set(false, true);
+    $('#desktop').inert = true;
+    document.body.appendChild(el);
+    el.focus({ preventScroll: true });
+    if (motionOK() && el.animate) $$('.iw', el).forEach(function (w, i) {
+      w.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 150 + i * 95, easing: 'cubic-bezier(.34,1.3,.64,1)', fill: 'backwards' });
+    });
+  },
+  close: function (route) {
+    var el = this.el;
+    if (!el) return;
+    this.el = null;
+    document.removeEventListener('keydown', this.onKey);
+    window.removeEventListener('popstate', this.onPop);
+    try { sessionStorage.setItem('ll.intro', '1'); } catch (e) {}
+    $('#desktop').inert = false;
+    if (route) openSection(route); else Stage.set(!WM.showing());
+    if (!motionOK() || !el.animate) { el.remove(); return; }
+    el.classList.add('closing');
+    Promise.all($$('.iw', el).reverse().map(function (w, i) {
+      return done(w.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.9)' }], { duration: 200, delay: i * 32, easing: 'ease-in', fill: 'forwards' }));
+    })).then(function () { el.remove(); });
+  }
+};
+
+/* =========================================================
+   Start: the intro, then the question on an empty desktop.
+   A link to a section opens it straight away.
    ========================================================= */
 WM.layer = $('#winLayer');
 Stage.init();
@@ -2611,6 +2732,7 @@ Prompt.init();
 Desk.init();
 Cursor.init();
 if (Router.route()) { Stage.set(false, true); openSection(Router.route()); }
+else if (Intro.wanted()) Intro.open();
 else Prompt.resume();
 })();
 
