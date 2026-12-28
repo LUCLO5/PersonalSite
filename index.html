@@ -706,7 +706,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 #intro {
   --dx: clamp(8px, (100vw - 688px) / 7, 48px);
   --w: min(640px, 100vw - 24px - 7 * var(--dx));
-  --h: clamp(250px, 100dvh - 258px, 500px);
+  --h: clamp(250px, 100dvh - 258px, 615px);
   --dy: clamp(10px, (100dvh - 48px - var(--h)) / 7, 40px);
   position: fixed; z-index: 500;
   left: 50%; top: 50%;
@@ -736,13 +736,10 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 .iw-hi { overflow-y: auto; display: flex; flex-direction: column; padding: 28px 36px 18px; }
 .iw-hi h1 { font-family: var(--font-display); font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -.028em; margin-bottom: 12px; }
 .iw-hi p { font-size: 15.5px; line-height: 1.5; margin-bottom: 10px; max-width: 60ch; text-wrap: pretty; }
-.iw-folders { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: auto -10px 0; padding-top: 20px; }
-.iw-folders button { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 10px 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 500; }
-.iw-folders button:hover { background: var(--hover); }
-.iw-folders .mini { width: 40px; height: 34px; }
 /* the X that clears the stack is always marked, not only on hover */
 .iw:last-child .l-close svg { opacity: 1; }
-@media (max-height: 740px) { .iw-folders { display: none; } }
+/* longer than the window: the last lines fade to show there is more */
+.iw-hi.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
 
 @media (max-width: 720px) {
   .stage { padding: 20px 16px 16vh; gap: 20px; }
@@ -759,7 +756,6 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   .iw-hi h1 { font-size: 30px; margin-bottom: 10px; }
   #intro { --h: clamp(250px, 100dvh - 216px, 560px); }
   .iw-hi p { font-size: 15px; line-height: 1.45; }
-  .iw-folders { display: none; }
   .f-side { display: none; }
   .f-toolbar { padding-left: 46px; gap: 8px; }
   .tb-search { display: none; }
@@ -2689,14 +2685,15 @@ var Intro = {
     });
     el.appendChild(h('<div class="iw" style="--i:' + SECTIONS.length + '"><div class="iw-bar">' + OWNER + '</div>' + lights +
       '<div class="iw-body iw-hi"><h1 id="introHi">Hello' + (this.guest() ? ', ' + esc(this.guest()) : '') + '!</h1>' +
-      '<p>My name is Lucian Lonsdale. I’m a student in the MAcc program at Baylor University. I worked in custom home building throughout college, and now I’m on the public accounting route.</p>' +
+      '<p>My name is Lucian Lonsdale. I’m a student in the MAcc program at Baylor University, on the CPA track, and I’m interning in audit at BDO in Dallas from January to March 2027.</p>' +
+      '<p>I worked in custom home building throughout college. At Vaughn Construction I built cost estimation models, wrote SOPs and set up operational systems. I also volunteered with the IRS’s VITA program, preparing and reviewing more than 20 tax returns.</p>' +
+      '<p>I build software too. Mosaic is an open-source research terminal, Yield prices prediction markets like bonds, and QuantTrainer is a set of quant finance interview games. For small businesses, I build automations that take repetitive work off the owner’s plate.</p>' +
       '<p>In my spare time I enjoy learning new things, researching compounds, trading stocks, options and crypto, writing, hiking, and working out.</p>' +
       '<p>In my career I want to do something with a net positive benefit, not only for me but for the world.</p>' +
-      '<p>I’m always looking for new opportunities and connections.</p>' +
-      '<div class="iw-folders">' + SECTIONS.map(function (s) { return '<button type="button" data-route="' + s.id + '">' + MINI + '<span>' + s.name + '</span></button>'; }).join('') + '</div></div></div>'));
+      '<p>I’m always looking for new opportunities and connections, and I’m happy to talk about accounting, markets, construction, or building systems.</p>' +
+      '</div></div>'));
     el.addEventListener('click', function (e) {
-      var b = e.target.closest('.l-close, [data-route]');
-      if (b) { Haptic(); self.close(b.dataset.route); }
+      if (e.target.closest('.lights')) { Haptic(); self.close(); }
     });
     this.onKey = function (e) { if (e.key === 'Escape') { e.preventDefault(); self.close(); } };
     this.onPop = function () { self.close(Router.route()); };
@@ -2707,6 +2704,11 @@ var Intro = {
     $('#desktop').inert = true;
     document.body.appendChild(el);
     el.focus({ preventScroll: true });
+    var body = $('.iw-hi', el);
+    this.more = function () { body.classList.toggle('more', body.scrollHeight - body.scrollTop - body.clientHeight > 8); };
+    body.addEventListener('scroll', this.more, { passive: true });
+    window.addEventListener('resize', this.more);
+    this.more();
     if (motionOK() && el.animate) $$('.iw', el).forEach(function (w, i) {
       w.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 60 + i * 95, easing: 'cubic-bezier(.34,1.3,.64,1)', fill: 'backwards' });
     });
@@ -2717,6 +2719,7 @@ var Intro = {
     this.el = null;
     document.removeEventListener('keydown', this.onKey);
     window.removeEventListener('popstate', this.onPop);
+    window.removeEventListener('resize', this.more);
     try { sessionStorage.setItem('ll.intro', '1'); } catch (e) {}
     $('#desktop').inert = false;
     openSection(route || '');
