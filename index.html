@@ -2666,12 +2666,6 @@ var Intro = {
     if (this.seen) return false;
     try { return !sessionStorage.getItem('ll.intro'); } catch (e) { return true; }
   },
-  /* a site can't see who is visiting, so a link can carry the name: ?hi=Sarah */
-  guest: function () {
-    var m = /[?&]hi=([^&]*)/.exec(location.search), n = '';
-    try { n = m ? decodeURIComponent(m[1].replace(/\+/g, ' ')).trim() : ''; } catch (e) {}
-    return /^[\p{L}\p{M}][\p{L}\p{M}' .-]{0,23}$/u.test(n) ? n : '';
-  },
   open: function () {
     var self = this;
     var lights = '<div class="lights"><button class="light l-close" type="button" aria-label="Close all windows">' + LIGHT_X + '</button>' +
@@ -2684,7 +2678,7 @@ var Intro = {
       el.appendChild(w);
     });
     el.appendChild(h('<div class="iw" style="--i:' + SECTIONS.length + '"><div class="iw-bar">' + OWNER + '</div>' + lights +
-      '<div class="iw-body iw-hi"><h1 id="introHi">Hello' + (this.guest() ? ', ' + esc(this.guest()) : '') + '!</h1>' +
+      '<div class="iw-body iw-hi"><h1 id="introHi">Hello!</h1>' +
       '<p>My name is Lucian Lonsdale. I’m a student in the MAcc program at Baylor University, on the CPA track, and I’m heading into public accounting with an audit internship from January to March 2027.</p>' +
       '<p>I worked in custom home building throughout college. I built cost estimation models, wrote SOPs and set up operational systems. I also volunteered preparing and reviewing more than 20 tax returns.</p>' +
       '<p>I build software too, from market research tools to quant finance interview games. For small businesses, I build automations that take repetitive work off the owner’s plate.</p>' +
