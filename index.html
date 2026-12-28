@@ -2496,7 +2496,11 @@ var Prompt = {
       if (self.ph.animate) self.ph.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
     }, 420 + ws.length * stagger);
   },
-  launch: function (t) { openSection(t.route, { from: Stage.box(), query: t.query }); },
+  launch: function (t) {
+    /* asking for everything gets the introduction first; asking for a folder goes straight there */
+    if (!t.route && !t.query && Intro.wanted()) { Intro.open(); return; }
+    openSection(t.route, { from: Stage.box(), query: t.query });
+  },
   resume: function () {
     var self = this;
     clearTimeout(this.resumeT);
@@ -2655,14 +2659,15 @@ window.addEventListener('resize', function () {
 onMq(mqSmall, function () { Menu.close(); });
 
 /* =========================================================
-   Intro: windows pile up, the last one says hello, and one
-   click on any X clears them all. Shown once per tab, and
-   skipped when a link points straight at a section.
+   Intro: sending "Everything..." piles up windows, the last
+   one says hello, and one click on any X clears them all to
+   the main window. Shown once per tab.
    ========================================================= */
 var Intro = {
   el: null,
+  seen: false,
   wanted: function () {
-    if (Router.route()) return false;
+    if (this.seen) return false;
     try { return !sessionStorage.getItem('ll.intro'); } catch (e) { return true; }
   },
   /* a site can't see who is visiting, so a link can carry the name: ?hi=Sarah */
@@ -2694,15 +2699,16 @@ var Intro = {
       if (b) { Haptic(); self.close(b.dataset.route); }
     });
     this.onKey = function (e) { if (e.key === 'Escape') { e.preventDefault(); self.close(); } };
-    this.onPop = function () { self.close(); };
+    this.onPop = function () { self.close(Router.route()); };
     document.addEventListener('keydown', this.onKey);
     window.addEventListener('popstate', this.onPop);
-    Stage.set(false, true);
+    this.seen = true;
+    Stage.set(false);
     $('#desktop').inert = true;
     document.body.appendChild(el);
     el.focus({ preventScroll: true });
     if (motionOK() && el.animate) $$('.iw', el).forEach(function (w, i) {
-      w.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 150 + i * 95, easing: 'cubic-bezier(.34,1.3,.64,1)', fill: 'backwards' });
+      w.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 60 + i * 95, easing: 'cubic-bezier(.34,1.3,.64,1)', fill: 'backwards' });
     });
   },
   close: function (route) {
@@ -2713,7 +2719,7 @@ var Intro = {
     window.removeEventListener('popstate', this.onPop);
     try { sessionStorage.setItem('ll.intro', '1'); } catch (e) {}
     $('#desktop').inert = false;
-    if (route) openSection(route); else Stage.set(!WM.showing());
+    openSection(route || '');
     if (!motionOK() || !el.animate) { el.remove(); return; }
     el.classList.add('closing');
     Promise.all($$('.iw', el).reverse().map(function (w, i) {
@@ -2723,8 +2729,8 @@ var Intro = {
 };
 
 /* =========================================================
-   Start: the intro, then the question on an empty desktop.
-   A link to a section opens it straight away.
+   Start: the question on an empty desktop. A link to a
+   section opens it straight away.
    ========================================================= */
 WM.layer = $('#winLayer');
 Stage.init();
@@ -2732,7 +2738,6 @@ Prompt.init();
 Desk.init();
 Cursor.init();
 if (Router.route()) { Stage.set(false, true); openSection(Router.route()); }
-else if (Intro.wanted()) Intro.open();
 else Prompt.resume();
 })();
 
