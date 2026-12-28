@@ -53,9 +53,7 @@
   --lift: cubic-bezier(.32, .72, 0, 1);
   --accent: #007aff;
   /* Folder cards are the same paper in both appearances */
-  --card: #F1F1F1;
-  --card-stroke: #E0E0E0;
-  --card-line: #CFCFCF;
+  --card: url("data:image/webp;base64,UklGRq4DAABXRUJQVlA4TKIDAAAvo0A1EDVQlG0rkVjx/z8Xd2uBdnebpmq49Ayp4iZ5eomQY9u2aVurYi960Yuc2XYFbPP7h6qE7f8z27bP3btDYiNJkRTRtVUNy3jYf3rgrlOIcT6PzYa4WK7Ne2JhoNQSuNJksTtJQLLU3WJW4ahJZ+npytPZwNNDwE3P06SzeKZaRUqnq7kbuz0pK6GlJIuH0RMOzrmLuYPdwqlDpE3yz6NlOa2CczvgxkZ3QDh1KtRJ/r6OAgw1Ak9vZbPwXNRAqUny+wU9VeuVWrsgopmtLogILFVFofuvs2ZBH91t3Aocd2K34KiguInNvyAyCwcQB9qBauJGzrmBvTrn3MSBYndwIp/vAa0SmAXHuldwbc9m4dLJDAyW6r8ge04g9ArOdWyWiOii2HluL1R2lwGqDgaqArZG/fuOsIGnBkKrWrYLC9hcmFnQnjktw7gYwWAAtg23PGDR5ZI2dhXItFWh/MzCTRSb1QJGCxNhW3TSPyxiM21MC3zarCdKLLiNlpGCRpNRkFn4boguM0rJcztCqq/lFj6C6cB2RKFOBWaU0iRwHPKcYB8xRoFjDwCtvnOAfcOjzYCMUxoFthUEGQT2BcBsMkCNfQ5F1lkUWafvbNBjnfptZJ38LyESX7zzgr2+Q4mfQuWrF2yXKuY03nvBfqlhjO8FDCRTGq+gADUMKbyAgwVDOCQgQ0JIEDIkgwRkSA0JyPSEvkOB73B870DxPRjDzzI4frb+z2AyH7z2gt3SByljGjh8zfxDw5AKEt+vqxkivICDCUO+QwIfjgcoDleMTgiNROavyykMXpf/9//rqP/9/zrqf/+/jvrf/6+j/t7/OmqdiiAIt4+HNocdcjg/s4jyDD1aYcEiTQP0qImfLKqigd4+dbnkMYvlVwQ9hOY4CwqtkNs3kfwsO1lQ/b+D3P6TpfQ1C6LjSwi8MONFqN/LgojK/w3U9kMtxJ9YKM43fkZtX1nfOMkC2H3Pqe6oRwhBqewWC4hsLv7WkEodl4s/yioWmvJunGpI7Rdd4oWsY3HheSdNtcUMNlSiINIyxOJSeSP9l7m3ATL7l6ein2s9iwfKs/XXSEPfwdzhUBW47LmsYPFQWTZfi/8KLX2zequXdoAVTvyqN2Q5i6ccL6Y/fIlK516Qs9tGIeaLv9aHWTzvdqi+Hf/iPIGQYLNcwBMSP/ITYzsLU29j80S72eytdqqtcqNeK9fytXLVuXrFLp1z+Vo71fcdlU88tgg=");
 }
 
 [data-theme="light"] {
@@ -109,10 +107,7 @@
   /* Folder (Rare UI, blue) */
   --fold-back: #50B1FD;
   --fold-inset: inset 0 0 6px 2px rgb(255 255 255 / .35);
-  --flap: #3a9ae8;
-  --flap-op: .45;
-  --flap-stroke: #7ec8ff;
-  --flap-filter: url(#flapInBlue);
+  --flap: url("data:image/webp;base64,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");
 }
 
 [data-theme="dark"] {
@@ -164,10 +159,7 @@
   /* Folder (Rare UI, black) */
   --fold-back: #000000;
   --fold-inset: inset 0 0 6px 2px rgb(255 255 255 / .37);
-  --flap: #292929;
-  --flap-op: .25;
-  --flap-stroke: rgb(255 255 255 / .34);
-  --flap-filter: url(#flapInDark);
+  --flap: url("data:image/webp;base64,UklGRrAHAABXRUJQVlA4TKMHAAAvSAE+EFVZkf5//STnOrthZmZmZmZmZmZmhmVmZmZmbFxmHxieqv+3v8H/zwYXZDiKcwT+2NicgvmvPgEfF90XWHCRE7V8gfWp1gMnmENkyQZPwEs+DDeIxCU3KiR/fYtcoKtaRXXfYSsubqv1HODvAhJdDpCaK4Q5ro8QOkPbcMtvmBMXNzbcJwjjeysa+wJbrUJ+9gZxM24PEHzb1NqWUSNHblX7MMh1SS3JHKJ1OHLtd5lJ5hARkCQAINxMe45t27Ztcx3btj4+AcEZTR+B1YdxQM9gkcR0Yjm5nQJH2hQgsZKYGTw2sK8PWyuCtMPB/lsX9u9MKY8AjQRG8jClWvdUvDTBaf560tQXGRUYqtvftNd1d/suz5082vu0+4u0y03ZxaWbQ51PDQt7CVMqvenNr0tZclH8sEidDl/tfSN7F9c+FkN2RO7akczsNk8YOio+oVO8HNDBt6NPJFcA6beXcIoT8gzuMNTkgsQvCijJFrZH7h4A2ENlG9m1R5sLRdq1RLac3nV5X63DoKdYk1SgOBWRYaFetMbWvnC4hvQ/bv8NJY/aX7mei+Qle6ofd0Iq0Ndcwj5NhlY6PDgq0OMWIE8w3UTCRf4nPYMEin34MiPryxzG06FsebejgjPD37a8p6Lrk4QDuAysM0lufEoojzFy5nisIRULxsPJjOvYrOFbYec3KA+LOZM8BNLhW5EVhj80rL1Thq1IIZQHAZ1Z7rUeU3R2lbAHlVk1lX5mUB6970xzt5WYYjqfW2BSlwqT0BzwVGtnnntvlCku6ocH2hEYVFJO8sA2TuuOGogbk4rudz6jRY4xFciAIyi3m3NGOgEVfSx9gxMyDenOP5AFwRPNnaHeg4qz++FqR6KZUXuScIgetOzCpuKON6Xiyv6heyMZ0WTyR/DYI2euJ19Rlxts4IfJ75BgQiklHwO3nzeYei1sqTlD9UYFUtMbw5nP/qnha6Dt3p3JlrRyoOYkYZKQrGE8verkg+AJZ0bj1hdr40zt6FlLhgzVMJ0FpKsjOKbZuE0l27oSU9aSgf2m01Q6vYO/NRx34bbvxHfi0p/dcBJTUhPcfNp03LZy7T2ILJHeDWZz1wryjcftpNj+S5EucgGjSWpITcScAe+uGlNM53OfaDJzSU2cw4TcTcsUF/XDt+ewQG5MKv7oMya3QO7wHSoyfYPjMiyQuwcVn/LDVq9tgVx96nJX9sOWbmeB3Geoy33S5z3KAtVrYUvNSeiOCsw0rf1x+Wejxhr65PhW8PbHbTB+OerLG/q8/ZHtj/vwEtRYcsc/9Pg0++O2mmnrRs0Zou9HbPZrsD/uSa0fqctljwFI3uTWx+W3sKWiuNaowEjAYN7dEG2PW2P4xAsS6G01Kuj/NlSkN9Xt7I5z+2u/l4rYB1NRLzLTG4YMDuTtzzGAJSLerFvFHH/dNjHt4fLvUUYFFsz8tvdeImg4bLlx1/KdkdIYzt2/hR2pCuA76bP+MTMi3i975oahF5ln3iulMZw7zzEGXyCpiog6Zc+bmb2Et+hMkcZwzt1ovHMwsqoCsWeWS7hom6K0hnNu+gl3WRrn1RNExKP06n9uCZJUoLhc5hnQnfaIsPVWPmLn1JsvUoFML0PHNoi3OhVOf48YFZ1dR4Bl0a/aHucmfBcVLy+Qh17N+jh3MChGYOChDFN8q/1xK5+DutzMMnsN++Mu3OaFigKpa4HcRhJLEN8R6U5pgdzXv0hM5DNWt0BuHCouIjexQW484jt+qWvboCd9kciWX9ogNwF1Qb/UsjZojeEliALpUmaD3ATEM2WQgBX6OnVK38AKuSUU5WETKzQukS1/tkK3JDLl9lZoZeKiMmjQCk1ILCgJSSuUT7xc7mqFHFFTkpt2qL0nakpyK+q/qP+i/ov6L+q/qP+i/ov6L+q/qP+i/osKKakuy6HM6pRhOUmqVZCclxg4vcX5OBGTRSsYIiFTghNanK8T35Eh4hU8VqYDf2FxbkR0c5SnVdC3U54JHhy2OO8j6khfjgr+KNngZyzOu4gry2Mq2D05txza/muNYWtTElPEc/9SQZCU9VOCjazNFYksP2dQ0X6skgk+2tqcdEHcT/o3V+xSYTmUX7c0X6divvDk3IoFzaQx+CNL8xmiWJoFlexAKoP2ofytlXkcFQ+QdsSVCqaQ6cB7lliY/HsSE8ncQWU2CefLAU+2tDCnWhMvD8OiygmGjsunoPyJdRmXipnl6UFlH4Y+XF0aQ3kwyLIcGqHimfLjg9EqLyhaSrKgPM7YqtycikKfURRUaUEYnxLKS//PmvyvhS0VeZL7xKDKe7eGYTqUS+y3ZUnG/AIVs0pYGlTN0txRgR63AHm2nRctyIdaPZLAB31uaVB1OxZnSHYOlDzbBBNajecevrM4qXj5zDJc88ZB1V7soVI+HaAkLzf/mI2eW2Id8p/baMz5L0dSgVnj8tDFgqr/1tsvJUP00gEobaYCaPwAWepFbw2q6dWGCoskYPdbEFYzpzC7XOTf1w6qeZNmofj4J79WmPXy5WraxuWmLKyT/X/vJWzWIj+oLov6td01FJv5pblLi4Lq94iMPy/QdM5HzvUr27h8QmneQUN1e1T/PTijaQA=");
 }
 
 /* =========================================================
@@ -349,17 +341,16 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
    Folder (Rare UI). Three cards behind a frosted flap; the
    springs live in app.js.
    ========================================================= */
-/* the flap outline is drawn at full size and scaled down; widen it so it lands near 1px on screen */
-.rf { --flap-sw: calc(1.15 / var(--s, .4)); position: relative; width: calc(321px * var(--s, .4)); height: calc(270px * var(--s, .4)); flex: none; }
+/* The cards and flap are Rare UI's artwork saved as small images. Drawn live, its filters froze iPhones
+   for seconds when seven folders appeared at once. */
+.rf { position: relative; width: calc(321px * var(--s, .4)); height: calc(270px * var(--s, .4)); flex: none; }
 .rf-in {
   position: absolute; left: 50%; top: 50%; width: 321px; height: 270px;
   transform: translate(-50%, -50%) scale(var(--s, .4));
   perspective: 800px;
 }
 .rf-back { position: absolute; inset: 0; border-radius: 25px; background: var(--fold-back); box-shadow: var(--fold-inset); }
-.rf-card { position: absolute; left: 78.5px; top: 28px; width: 164px; height: 214px; will-change: transform; }
-.rf-card svg, .rf-flap svg { position: absolute; left: 0; top: 0; overflow: visible; }
-.rf-card svg { width: 164px; height: 214px; }
+.rf-card { position: absolute; left: 78.5px; top: 28px; width: 164px; height: 214px; background: var(--card) 0 0 / 100% 100%; will-change: transform; }
 .rf-flap {
   position: absolute; left: 0; top: 30.5px; width: 321px; height: 241px;
   transform-origin: 50% 100%; transform-style: preserve-3d; will-change: transform;
@@ -372,7 +363,7 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
   transform: translateZ(0);
   -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
-.rf-flap svg { width: 321px; height: 241px; }
+.rf-face { position: absolute; inset: -4px; background: var(--flap) 0 0 / 100% 100%; }
 
 /* =========================================================
    Windows (Liquid Glass)
@@ -789,53 +780,6 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   The above copyright notice and this permission notice shall be included in all copies or
   substantial portions of the Software.
 -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="cardIn" x="0" y="0" width="166.078" height="218.262" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feFlood flood-opacity="0" result="bg"/>
-      <feBlend in="SourceGraphic" in2="bg" result="shape"/>
-      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-      <feMorphology radius="2" operator="erode" in="SourceAlpha"/>
-      <feOffset dx="3" dy="5"/>
-      <feGaussianBlur stdDeviation="3.05"/>
-      <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
-      <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0"/>
-      <feBlend in2="shape"/>
-    </filter>
-    <filter id="flapInBlue" x="-25.4" y="-25.4" width="371.8" height="291.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feFlood flood-opacity="0" result="bg"/>
-      <feBlend in="SourceGraphic" in2="bg" result="shape"/>
-      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-      <feOffset/>
-      <feGaussianBlur stdDeviation="2.65"/>
-      <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
-      <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.12 0"/>
-      <feBlend in2="shape"/>
-    </filter>
-    <filter id="flapInDark" x="-25.4" y="-25.4" width="371.8" height="291.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feFlood flood-opacity="0" result="bg"/>
-      <feBlend in="SourceGraphic" in2="bg" result="shape"/>
-      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-      <feOffset/>
-      <feGaussianBlur stdDeviation="2.65"/>
-      <feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
-      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0"/>
-      <feBlend in2="shape"/>
-    </filter>
-    <symbol id="rcard" viewBox="0 0 164 214" overflow="visible">
-      <rect width="163.078" height="213.262" rx="20" style="fill: var(--card)" filter="url(#cardIn)"/>
-      <rect x=".5" y=".5" width="162.078" height="212.262" rx="19.5" fill="none" style="stroke: var(--card-stroke)"/>
-      <rect x="14.5" y="46" width="134" height="14" rx="7" style="fill: var(--card-line)"/>
-      <g style="fill: var(--card-line)"><rect x="14.5" y="78" width="134" height="9" rx="4.5"/><rect x="14.5" y="98" width="134" height="9" rx="4.5"/><rect x="14.5" y="118" width="134" height="9" rx="4.5"/><rect x="14.5" y="138" width="134" height="9" rx="4.5"/><rect x="14.5" y="158" width="134" height="9" rx="4.5"/><rect x="14.5" y="178" width="134" height="9" rx="4.5"/></g>
-    </symbol>
-    <symbol id="rflap" viewBox="0 0 321 241" overflow="visible">
-      <g style="filter: var(--flap-filter)">
-        <path d="M0 25C0 11.1929 11.1929 0 25 0H136.084C143.044 0 149.689 2.90139 154.42 8.00608L178.08 33.5343C182.811 38.639 189.456 41.5404 196.416 41.5404H296C309.807 41.5404 321 52.7333 321 66.5404V216C321 229.807 309.807 241 296 241H25C11.1929 241 0 229.807 0 216V25Z" style="fill: var(--flap); fill-opacity: var(--flap-op)"/>
-        <path d="M25 0.5H136.084C142.905 0.5 149.417 3.3431 154.054 8.3457L177.713 33.874C182.539 39.0808 189.317 42.04 196.416 42.04H296C309.531 42.04 320.5 53.0092 320.5 66.54V216C320.5 229.531 309.531 240.5 296 240.5H25C11.469 240.5 0.5 229.531 0.5 216V25C0.5 11.469 11.469 0.5 25 0.5Z" fill="none" style="stroke: var(--flap-stroke); stroke-width: var(--flap-sw, 1)"/>
-      </g>
-    </symbol>
-  </defs>
-</svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="lgDefs"></defs></svg>
 
 <main id="desktop">
@@ -1249,9 +1193,25 @@ var GH_ICONS = {
   /* a bell curve with the mean marked */
   quanttrainer: '<svg viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="ghaQ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--gha-on)" stop-opacity=".55"/><stop offset="1" stop-color="var(--gha-on)" stop-opacity="0"/></linearGradient></defs><path d="M4.0 19.7 L5.0 19.5 L6.0 19.0 L7.0 18.2 L8.0 17.0 L9.0 15.4 L10.0 13.5 L11.0 11.5 L12.0 9.7 L13.0 8.5 L14.0 8.0 L15.0 8.5 L16.0 9.7 L17.0 11.5 L18.0 13.5 L19.0 15.4 L20.0 17.0 L21.0 18.2 L22.0 19.0 L23.0 19.5 L24.0 19.7 V20.5 H4 Z" fill="url(#ghaQ)"/><path d="M4.0 19.7 L5.0 19.5 L6.0 19.0 L7.0 18.2 L8.0 17.0 L9.0 15.4 L10.0 13.5 L11.0 11.5 L12.0 9.7 L13.0 8.5 L14.0 8.0 L15.0 8.5 L16.0 9.7 L17.0 11.5 L18.0 13.5 L19.0 15.4 L20.0 17.0 L21.0 18.2 L22.0 19.0 L23.0 19.5 L24.0 19.7" fill="none" stroke="var(--gha-on)" stroke-width="1.3" stroke-linejoin="round"/><path d="M14 8.6V20.5" stroke="currentColor" stroke-opacity=".5" stroke-width=".7" stroke-dasharray="1.2 1.2"/><path d="M3.5 20.5h21" stroke="currentColor" stroke-opacity=".45" stroke-width=".7"/></svg>'
 };
+function ghDate(iso) { var p = iso.split('-'); return GH_MONTHS[p[1] - 1] + ' ' + Number(p[2]) + ', ' + p[0]; }
 function ghAvatar(full) {
   var name = full.split('/')[1] || full, icon = GH_ICONS[name.toLowerCase()];
   return '<span class="gha-av">' + (icon || esc(name.charAt(0))) + '</span>';
+}
+/* the graph as of a known day, for when the service can't be reached: date, count, level */
+var GH_SAVED = { user: 'LUCLO5', until: '2026-12-28', days: [
+  ['2026-03-23', 4, 2], ['2026-03-25', 2, 1], ['2026-03-30', 4, 2], ['2026-04-21', 4, 2], ['2026-04-27', 3, 1], ['2026-04-28', 2, 1], ['2026-04-30', 6, 2],
+  ['2026-06-23', 3, 1], ['2026-10-07', 3, 1], ['2026-10-25', 1, 1], ['2026-11-03', 5, 2], ['2026-11-18', 4, 2], ['2026-12-11', 7, 2], ['2026-12-14', 1, 1],
+  ['2026-12-16', 2, 1], ['2026-12-18', 14, 4], ['2026-12-19', 4, 2], ['2026-12-21', 1, 1], ['2026-12-22', 1, 1], ['2026-12-23', 1, 1], ['2026-12-27', 1, 1]
+] };
+/* every day of the year up to `until`, starting on a Sunday because columns are weeks */
+function ghYear(until, counts) {
+  var by = {}, days = [], end = new Date(until + 'T00:00:00Z'), t = new Date(end);
+  (counts || []).forEach(function (d) { by[d[0]] = d; });
+  t.setUTCDate(t.getUTCDate() - 370);
+  while (t.getUTCDay() !== 0) t.setUTCDate(t.getUTCDate() + 1);
+  for (; t <= end; t.setUTCDate(t.getUTCDate() + 1)) { var k = t.toISOString().slice(0, 10); days.push(by[k] || [k, 0, 0]); }
+  return days;
 }
 var Contrib = {
   data: null, fresh: false, failed: false, tip: null,
@@ -1268,16 +1228,20 @@ var Contrib = {
   featured: function (el) {
     return (el.dataset.repos || '').split(',').filter(Boolean).map(function (f) { return { full: f, count: null }; });
   },
+  last: function () { return this.data.days[this.data.days.length - 1][0]; },
   mount: function (el) {
     var self = this, user = el.dataset.user, key = 'll.gha.' + user;
     if (!this.data) { try { this.data = this.clean(JSON.parse(localStorage.getItem(key) || 'null')); } catch (e) {} }
+    if (user === GH_SAVED.user && (!this.data || this.last() < GH_SAVED.until)) this.data = { days: ghYear(GH_SAVED.until, GH_SAVED.days), repos: this.data ? this.data.repos : [], total: null };
     this.build(el, this.data, true);
     if (this.fresh) return;
     var cal = fetch('https://github-contributions-api.jogruber.de/v4/' + encodeURIComponent(user) + '?y=last')
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
     var ev = fetch('https://api.github.com/users/' + encodeURIComponent(user) + '/events/public?per_page=100')
       .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
-    Promise.all([cal, ev]).then(function (res) {
+    /* the counts don't wait long for the repositories */
+    var soon = new Promise(function (ok) { setTimeout(ok, 2500, []); });
+    Promise.all([cal, Promise.race([ev, soon])]).then(function (res) {
       var d = res[0], days = d.contributions;
       /* columns are weeks, so the first day has to be a Sunday */
       var s0 = days.findIndex(function (x) { return new Date(x.date + 'T00:00:00Z').getUTCDay() === 0; });
@@ -1296,27 +1260,23 @@ var Contrib = {
       if (!data) throw new Error('empty');
       self.data = data;
       self.fresh = true;
+      self.failed = false;
       try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
       if (el.isConnected) self.build(el, data, false);
     }).catch(function () {
       self.failed = true;
-      if (el.isConnected && !self.data) self.build(el, null, false);
+      if (el.isConnected) self.build(el, self.data, false);
     });
   },
   build: function (el, data, first) {
     var self = this, user = el.dataset.user;
     var days = data && data.days;
-    if (!days) {
-      /* an empty year while the counts load, so nothing jumps */
-      days = [];
-      var end = new Date(), t = new Date(end); t.setUTCDate(t.getUTCDate() - 370);
-      while (t.getUTCDay() !== 0) t.setUTCDate(t.getUTCDate() + 1);
-      for (; t <= end; t.setUTCDate(t.getUTCDate() + 1)) days.push([t.toISOString().slice(0, 10), 0, 0]);
-    }
+    /* an empty year while the counts load, so nothing jumps */
+    if (!days) days = ghYear(new Date().toISOString().slice(0, 10));
     var repos = data && data.repos.length ? data.repos : this.featured(el);
     var ranked = repos.some(function (r) { return r.count != null; });
     var total = data && data.total != null ? data.total : days.reduce(function (n, d) { return n + d[1]; }, 0);
-    var heading = data ? total + ' contribution' + (total === 1 ? '' : 's') + ' in the last year' :
+    var heading = data ? total + ' contribution' + (total === 1 ? '' : 's') + (this.failed ? ' as of ' + ghDate(this.last()) : ' in the last year') :
       this.failed ? 'Contributions are unavailable right now' : 'Contributions in the last year';
     var open = el.classList.contains('open');
     el.innerHTML =
@@ -1377,10 +1337,10 @@ var Contrib = {
   },
   show: function (c) {
     if (!this.data) return;
-    var n = +c.dataset.n, dt = new Date(c.dataset.d + 'T00:00:00');
+    var n = +c.dataset.n;
     var t = this.tip || (this.tip = document.body.appendChild(document.createElement('div')));
     t.className = 'gha-tip';
-    t.textContent = n + ' contribution' + (n === 1 ? '' : 's') + ' on ' + GH_MONTHS[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFullYear();
+    t.textContent = n + ' contribution' + (n === 1 ? '' : 's') + ' on ' + ghDate(c.dataset.d);
     var r = c.getBoundingClientRect(), half = t.offsetWidth / 2;
     t.style.left = clamp(r.left + r.width / 2, 8 + half, innerWidth - 8 - half) + 'px';
     t.style.top = r.top + 'px';
@@ -1476,10 +1436,9 @@ var CARDS = [
 var FLAP = { rest: -15, hover: -45, open: -55 };
 var CARD_SPRING = { k: 120, c: 13, eps: 0.02 };
 var FLAP_SPRING = { k: 120, c: 14, eps: 0.02 };
-var CARD_SVG = '<div class="rf-card"><svg viewBox="0 0 164 214" aria-hidden="true"><use href="#rcard"/></svg></div>';
 function Folder() {
-  var el = h('<div class="rf" aria-hidden="true"><div class="rf-in"><div class="rf-back"></div>' + CARD_SVG + CARD_SVG + CARD_SVG +
-    '<div class="rf-flap"><div class="rf-blur"></div><svg viewBox="0 0 321 241" aria-hidden="true"><use href="#rflap"/></svg></div></div></div>');
+  var el = h('<div class="rf" aria-hidden="true"><div class="rf-in"><div class="rf-back"></div><div class="rf-card"></div><div class="rf-card"></div><div class="rf-card"></div>' +
+    '<div class="rf-flap"><div class="rf-blur"></div><div class="rf-face"></div></div></div></div>');
   var dead = function () { return !el.isConnected; };
   this.el = el;
   this.state = 'rest';
@@ -1836,7 +1795,7 @@ function clipTo(el, box) {
     (r.bottom - box.bottom).toFixed(1) + 'px ' + (box.left - r.left).toFixed(1) + 'px round 24px)';
 }
 function morphIn(el, box) {
-  return el.animate([{ clipPath: clipTo(el, box), opacity: 0.35 }, { clipPath: CLIP_OPEN, opacity: 1 }], { duration: 560, easing: LIFT });
+  return el.animate([{ clipPath: clipTo(el, box), opacity: 0.35 }, { clipPath: CLIP_OPEN, opacity: 1 }], { duration: 380, easing: LIFT });
 }
 function morphOut(el, box) {
   return el.animate([{ clipPath: CLIP_OPEN, opacity: 1 }, { clipPath: clipTo(el, box), opacity: 0 }], { duration: 420, easing: LIFT, fill: 'forwards' });
@@ -2482,10 +2441,10 @@ var Prompt = {
       self.ta.value = text.slice(0, i);
       self.drawGhost(self.ta.value);
       self.sync();
-      if (i < text.length) self.typingT = setTimeout(tick, text.charAt(i) === '.' ? 210 : 48 + Math.random() * 46);
+      if (i < text.length) self.typingT = setTimeout(tick, text.charAt(i) === '.' ? 80 : 24 + Math.random() * 22);
       else { self.typingT = 0; self.form.classList.remove('typing'); if (then) then(); }
     };
-    this.typingT = setTimeout(tick, 260);
+    this.typingT = setTimeout(tick, 100);
   },
   stopTyping: function (finish) {
     if (this.typingT) {
@@ -2514,7 +2473,7 @@ var Prompt = {
     this.sync();
     this.ta.blur();
     var self = this;
-    setTimeout(function () { self.launch(target); }, motionOK() ? 170 : 0);
+    setTimeout(function () { self.launch(target); }, motionOK() ? 90 : 0);
   },
   /* the sent words rise out of the box */
   fly: function (text) {
@@ -2546,15 +2505,15 @@ var Prompt = {
     clearTimeout(this.resumeT);
     this.resumeT = setTimeout(function () {
       if (!(Stage.shown && !self.ta.value && document.activeElement !== self.ta && !self.flyingT)) return;
-      /* the first time only: a quarter second after it finishes typing, it sends itself */
+      /* the first time only: a beat after it finishes typing, it sends itself */
       var first = !self.autoSent;
       self.autoSent = true;
       self.type(EVERYTHING, first ? function () {
         self.autoT = setTimeout(function () {
           if (Stage.shown && self.ta.value === EVERYTHING && document.activeElement !== self.ta) self.submit();
-        }, 250);
+        }, 140);
       } : null);
-    }, 480);
+    }, 200);
   },
   pause: function () { clearTimeout(this.resumeT); clearTimeout(this.autoT); this.stopTyping(true); },
   focus: function () { this.ta.focus(); this.ta.select(); this.selectOnUp = false; }
@@ -2746,7 +2705,7 @@ var Intro = {
     window.addEventListener('resize', this.more);
     this.more();
     if (motionOK() && el.animate) $$('.iw', el).forEach(function (w, i) {
-      w.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 60 + i * 95, easing: 'cubic-bezier(.34,1.3,.64,1)', fill: 'backwards' });
+      w.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: i * 60, easing: 'cubic-bezier(.34,1.3,.64,1)', fill: 'backwards' });
     });
   },
   close: function (route) {
