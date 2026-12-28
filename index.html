@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lucianlonsdale.xyz/">
 <link rel="canonical" href="https://lucianlonsdale.xyz/">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:image" content="https://lucianlonsdale.xyz/og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
@@ -52,7 +52,6 @@
   --win-r: 22px;
   --lift: cubic-bezier(.32, .72, 0, 1);
   --accent: #007aff;
-  --muted: #868593;
   /* Folder cards are the same paper in both appearances */
   --card: #F1F1F1;
   --card-stroke: #E0E0E0;
@@ -65,7 +64,7 @@
 
   --label: #1d1d1f;
   --label-2: #6e6e73;
-  --label-3: #8e8e93;
+  --label-3: #747479;
   --label-4: #c2c2c7;
   --sep: rgb(0 0 0 / .08);
   --hover: rgb(0 0 0 / .05);
@@ -74,6 +73,7 @@
 
   /* Liquid Glass */
   --win-glass: rgb(253 253 254 / .74);
+  --win-solid: #fbfbfc;
   --side-glass: rgb(236 237 241 / .5);
   --card-glass: rgb(255 255 255 / .7);
   --card-edge: rgb(0 0 0 / .06);
@@ -91,6 +91,7 @@
 
   /* Prompt box (Rare UI) */
   --pb-bg: #ffffff;
+  --muted: #747381;
   --pb-edge: rgb(0 0 0 / .08);
   --pb-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -12px rgb(0 0 0 / .08);
   --pb-hover: rgb(0 0 0 / .05);
@@ -112,17 +113,16 @@
   --flap-op: .45;
   --flap-stroke: #7ec8ff;
   --flap-filter: url(#flapInBlue);
-  --mini-front: #46A7F4;
-  --mini-edge: transparent;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
+  --accent: #0a84ff;
   --desk: #000000;
 
   --label: #f5f5f7;
   --label-2: #a1a1a6;
-  --label-3: #7c7c80;
+  --label-3: #8a8a8f;
   --label-4: #4c4c50;
   --sep: rgb(255 255 255 / .09);
   --hover: rgb(255 255 255 / .07);
@@ -130,6 +130,7 @@
   --fill-2: rgb(120 120 128 / .34);
 
   --win-glass: rgb(28 28 30 / .74);
+  --win-solid: #1c1c1e;
   --side-glass: rgb(255 255 255 / .035);
   --card-glass: rgb(255 255 255 / .055);
   --card-edge: rgb(255 255 255 / .08);
@@ -146,6 +147,7 @@
   --light-off: rgb(255 255 255 / .16);
 
   --pb-bg: #0f0f0f;
+  --muted: #868593;
   --pb-edge: rgb(255 255 255 / .1);
   --pb-shadow: 0 1px 2px rgb(0 0 0 / .4);
   --pb-hover: rgb(255 255 255 / .08);
@@ -166,8 +168,6 @@
   --flap-op: .25;
   --flap-stroke: rgb(255 255 255 / .34);
   --flap-filter: url(#flapInDark);
-  --mini-front: #0a0a0a;
-  --mini-edge: rgb(255 255 255 / .45);
 }
 
 /* =========================================================
@@ -192,7 +192,8 @@ a { color: var(--accent); text-decoration: none; cursor: pointer; }
 a:hover { text-decoration: underline; }
 svg { display: block; }
 :focus { outline: none; }
-:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 1px; border-radius: 6px; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 1px; }
+:where(a:focus-visible) { border-radius: 6px; }
 .gl { width: 16px; height: 16px; flex: none; }
 .f-toolbar, .f-side, .f-item, .lights, .pb-bar { -webkit-user-select: none; user-select: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -245,13 +246,16 @@ svg { display: block; }
 }
 #cursor.beam { background: var(--cur-beam); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor .menu, html.has-cursor .menu * { cursor: default !important; }
 html.has-cursor .rz[data-d="n"], html.has-cursor .rz[data-d="s"] { cursor: ns-resize !important; }
 html.has-cursor .rz[data-d="e"], html.has-cursor .rz[data-d="w"] { cursor: ew-resize !important; }
 html.has-cursor .rz[data-d="ne"], html.has-cursor .rz[data-d="sw"] { cursor: nesw-resize !important; }
 html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nwse-resize !important; }
 .has-cursor .side-i:hover:not([aria-current="true"]),
 .has-cursor .tb-btn:hover:not([aria-checked="true"]):not(:active),
-.has-cursor .pb-act:hover { background: transparent; }
+.has-cursor .pb-act:hover,
+.has-cursor a.entry:hover,
+.has-cursor .gha-list a:hover { background: transparent; }
 
 /* =========================================================
    Desktop and the prompt (Rare UI prompt box)
@@ -333,6 +337,7 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
 .pb-send:active:not(:disabled) { transform: scale(.92); }
 .pb-send:focus-visible { outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--label) 25%, transparent); border-radius: 18px; }
 
+.stage noscript { font-size: 15px; line-height: 1.5; text-align: center; color: var(--label-2); }
 .credit {
   position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
@@ -368,8 +373,6 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
   -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
 .rf-flap svg { width: 321px; height: 241px; }
-.mini { width: 20px; height: 17px; flex: none; }
-.mini use { stroke: var(--mini-edge); stroke-width: 10px; }
 
 /* =========================================================
    Windows (Liquid Glass)
@@ -397,7 +400,6 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
   box-shadow: inset 0 0 0 .5px rgb(0 0 0 / .16);
 }
 .light::after { content: ""; position: absolute; inset: -4px; }
-@media (pointer: coarse) { .light::after { inset: -14px; } }
 .light svg { width: 8px; height: 8px; opacity: 0; color: rgb(0 0 0 / .55); }
 .lights:hover .light svg, .light:focus-visible svg { opacity: 1; }
 .l-close { background: #ff5f57; }
@@ -424,10 +426,10 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
   overflow-y: auto; overscroll-behavior: contain;
   display: flex; flex-direction: column;
 }
-.side-h { font-size: 11px; font-weight: 600; color: var(--label-3); padding: 14px 10px 5px; }
+.side-h { flex: none; font-size: 11px; font-weight: 600; color: var(--label-3); padding: 14px 10px 5px; }
 .side-h:first-child { padding-top: 6px; }
 .side-i {
-  width: 100%; height: 30px; padding: 0 10px; border-radius: 9px;
+  width: 100%; height: 30px; flex: none; padding: 0 10px; border-radius: 9px;
   display: flex; align-items: center; gap: 9px;
   font-size: 13px; color: var(--label);
 }
@@ -497,6 +499,7 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
   display: flex; flex-direction: column; align-items: center; gap: 10px;
   padding: 16px 4px 10px; border-radius: 14px;
 }
+.f-item:focus-visible { outline-offset: -3px; }
 .f-item .nm {
   font-size: 13px; line-height: 17px; font-weight: 500; text-align: center;
   padding: 2px 8px; border-radius: 6px; max-width: 100%;
@@ -504,24 +507,6 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
 .f-item.sel .nm { background: var(--accent); color: #fff; }
 .window.inactive .f-item.sel .nm { background: var(--fill-2); color: var(--label); }
 
-.f-list { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; padding: 0 12px 16px; }
-.f-list th {
-  position: sticky; top: 0; z-index: 1;
-  height: 30px; padding: 0 10px;
-  background: var(--card-glass);
-  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-  font-size: 11px; font-weight: 500; color: var(--label-2); text-align: left;
-  box-shadow: inset 0 -.5px 0 var(--sep);
-  white-space: nowrap;
-}
-.f-list td { height: 32px; padding: 0 10px; white-space: nowrap; color: var(--label-2); }
-.f-list td:first-child { color: var(--label); border-radius: 8px 0 0 8px; }
-.f-list td:last-child { border-radius: 0 8px 8px 0; }
-.f-list tbody tr:nth-child(even) td { background: rgb(128 128 128 / .045); }
-.f-list .nm-cell { display: flex; align-items: center; gap: 10px; height: 32px; }
-.f-list tr.sel td { background: var(--accent) !important; color: #fff; }
-.window.inactive .f-list tr.sel td { background: var(--fill-2) !important; color: var(--label); }
-.f-list .col-name { width: 50%; }
 .f-empty { padding: 72px 24px; text-align: center; color: var(--label-3); font-size: 13px; line-height: 1.5; }
 .f-empty b { display: block; color: var(--label); font-size: 15px; font-weight: 600; margin-bottom: 4px; }
 
@@ -544,7 +529,7 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
   font-size: 13px; font-weight: 600; color: var(--pb-on-ink); background: var(--pb-on);
 }
 .doc .dl a:hover { text-decoration: none; opacity: .86; }
-.doc p { font-size: 14.5px; line-height: 1.62; margin-bottom: 12px; max-width: 64ch; }
+.doc p { text-wrap: pretty; font-size: 14.5px; line-height: 1.62; margin-bottom: 12px; max-width: 64ch; }
 .doc .fine { font-size: 12px; line-height: 1.5; color: var(--label-2); margin-top: 10px; }
 .group {
   background: var(--card-glass);
@@ -565,21 +550,21 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
 /* the whole row is the tap target, not just the link text */
 .row a.v::after { content: ""; position: absolute; inset: 0; }
 .entry { padding: 13px 16px; position: relative; }
-.entry .t { font-size: 14px; font-weight: 600; }
+.entry .t { font-size: 14px; font-weight: 600; text-wrap: pretty; }
 a.entry { display: block; color: var(--label); transition: background .15s ease; }
 a.entry:hover { text-decoration: none; background: var(--fill-2); }
 a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 400; }
 .entry p.q { margin: 0 0 4px; font-size: 14px; line-height: 1.5; }
-.entry .s { font-size: 12.5px; color: var(--label-2); margin-top: 2px; }
+.entry .s { text-wrap: pretty; font-size: 12.5px; color: var(--label-2); margin-top: 2px; }
 .entry p { font-size: 13.5px; line-height: 1.58; margin: 8px 0 0; }
 /* GitHub activity (Rare UI): heatmap card with a top-repos panel */
 .gha {
   position: relative; overflow: hidden; margin-bottom: 30px; padding: 16px 16px 76px;
   border-radius: 24px; background: var(--card-glass);
   box-shadow: inset 0 0 0 .5px var(--card-edge), inset 0 1px 0 var(--glass-lo);
-  --gha-on: #0a84ff;
+  --gha-on: var(--accent);
 }
-[data-theme="light"] .gha { --gha-off: rgb(0 0 0 / .07); --gha-on: #007aff; --gha-av: #e5e5ea; --gha-ring: #f6f6f7; }
+[data-theme="light"] .gha { --gha-off: rgb(0 0 0 / .07); --gha-av: #e5e5ea; --gha-ring: #f6f6f7; }
 [data-theme="dark"] .gha { --gha-off: rgb(255 255 255 / .08); --gha-av: #3a3a3c; --gha-ring: #2a2a2d; }
 .gha-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 6px 14px; }
 .gha-head b { font-size: 15px; font-weight: 500; color: var(--label); }
@@ -601,11 +586,9 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 .gha-tip {
   position: fixed; z-index: 9999; pointer-events: none; white-space: nowrap;
   transform: translate(-50%, calc(-100% - 8px)); padding: 4px 8px; border-radius: 8px;
-  font: 500 11px var(--font); background: var(--label); color: var(--bg, #fff);
+  font: 500 11px var(--font); background: var(--label); color: var(--desk);
   box-shadow: 0 4px 12px rgb(0 0 0 / .18); transition: opacity .14s ease;
 }
-[data-theme="dark"] .gha-tip { color: #000; }
-[data-theme="light"] .gha-tip { color: #fff; }
 .gha-panel {
   position: absolute; left: 12px; right: 12px; bottom: 12px; overflow: hidden; border-radius: 18px;
   background: var(--glass-bg); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
@@ -616,13 +599,13 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 .gha-right { display: flex; align-items: center; gap: 12px; }
 .gha-stack { display: flex; transition: opacity .2s ease, transform .3s cubic-bezier(.22,1,.36,1); }
 .gha-stack .gha-av + .gha-av { margin-left: -8px; }
+@media (max-width: 360px) { .gha-stack { display: none; } }
 .gha.open .gha-stack { opacity: 0; transform: scale(.8); pointer-events: none; }
 .gha-av {
   display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%;
   font-size: 11px; font-weight: 500; text-transform: uppercase; color: var(--label-2);
   background: var(--gha-av); box-shadow: 0 0 0 2px var(--gha-ring); overflow: hidden;
 }
-.gha-av img { width: 100%; height: 100%; object-fit: cover; }
 .gha-av svg { width: 100%; height: 100%; display: block; color: var(--label); }
 .gha-l2 { font-size: 13px; font-weight: 600; color: var(--gha-on); text-transform: none; letter-spacing: -.01em; }
 .gha-l2 sup { font-size: 8px; font-weight: 600; margin-left: .5px; vertical-align: 5px; line-height: 0; }
@@ -670,6 +653,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   color: var(--label);
 }
 .menu > * { position: relative; z-index: 3; }
+.menu:focus-visible, .mi:focus-visible { outline: none; }
 .mi {
   height: 24px; padding: 0 12px 0 24px; border-radius: 6px;
   display: flex; align-items: center; gap: 8px;
@@ -695,14 +679,9 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 .hud.show { opacity: 1; }
 
 /* =========================================================
-   Small screens: windows become full-height sheets
-   ========================================================= */
-/* =========================================================
    Intro: a cascade of windows, one per folder, with the
    greeting in front. --i is a window's place in the stack.
    ========================================================= */
-[data-theme="light"] { --iw-bg: #fbfbfc; }
-[data-theme="dark"] { --iw-bg: #1c1c1e; }
 #intro {
   --dx: clamp(8px, (100vw - 688px) / 7, 48px);
   --w: min(640px, 100vw - 24px - 7 * var(--dx));
@@ -713,14 +692,14 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   width: calc(var(--w) + 7 * var(--dx)); height: calc(var(--h) + 7 * var(--dy));
   transform: translate(-50%, -50%);
 }
-#intro:focus-visible { outline: none; }
+.iw-hi:focus-visible { outline: none; }
 #intro.closing { pointer-events: none; }
 .iw {
   position: absolute; left: calc(var(--i) * var(--dx)); top: calc(var(--i) * var(--dy));
   width: var(--w); height: var(--h);
   display: flex; flex-direction: column; overflow: hidden;
   border-radius: 18px;
-  background: var(--iw-bg);
+  background: var(--win-solid);
   box-shadow: 0 0 0 .5px var(--glass-edge), var(--shadow-inactive);
 }
 .iw:last-child { box-shadow: 0 0 0 .5px var(--glass-edge), var(--shadow-active); }
@@ -741,7 +720,25 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 /* longer than the window: the last lines fade to show there is more */
 .iw-hi.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 56px), transparent); mask-image: linear-gradient(#000 calc(100% - 56px), transparent); }
 
-@media (max-width: 720px) {
+/* =========================================================
+   Touch: bigger targets that don't overlap, and text fields
+   at 16px, below which iOS zooms the page on focus
+   ========================================================= */
+@media (pointer: coarse) {
+  .window .lights { gap: 16px; }
+  .light::after { inset: -14px -8px; }
+  .tb-btn::after { content: ""; position: absolute; inset: -6px 0; }
+  .side-i { height: 40px; }
+  .mi { height: 40px; }
+  .pb-input, .pb-ph, .pb-ghost, .tb-search input { font-size: 16px; }
+  .f-toolbar, .rz { touch-action: none; }
+}
+
+/* =========================================================
+   Small screens, and phones on their side: windows become
+   full-height sheets
+   ========================================================= */
+@media (max-width: 720px), (max-height: 480px) {
   .stage { padding: 20px 16px 16vh; gap: 20px; }
   .stage-q { font-size: 21px; line-height: 28px; }
   .window {
@@ -750,8 +747,8 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
     bottom: calc(8px + env(safe-area-inset-bottom)); height: auto !important;
     border-radius: 26px;
   }
-  .rz, .l-min, .l-zoom { display: none; }
-  .iw .l-min, .iw .l-zoom { display: block; }
+  .rz, .window .l-min, .window .l-zoom { display: none; }
+  .window .l-close::after { inset: -14px; }
   .iw-hi { padding: 24px 20px 14px; }
   .iw-hi h1 { font-size: 30px; margin-bottom: 10px; }
   #intro { --h: clamp(250px, 100dvh - 216px, 560px); }
@@ -761,11 +758,14 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   .tb-search { display: none; }
   .tb-btn { width: 38px; height: 32px; }
   .tb-group { height: 36px; border-radius: 18px; }
-  .f-grid { --s: .21; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 14px 6px 28px; }
+  .f-grid { --s: .21; padding: 14px 6px 28px; }
   .f-item { padding: 14px 0 8px; gap: 8px; }
   .f-item .nm { font-size: 12px; }
   .doc { padding: 8px 22px 56px; }
   .doc h1 { font-size: 27px; }
+}
+@media (max-width: 720px) {
+  .f-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .row { flex-direction: column; gap: 2px; }
   .row .v { text-align: left; }
 }
@@ -834,11 +834,6 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
         <path d="M25 0.5H136.084C142.905 0.5 149.417 3.3431 154.054 8.3457L177.713 33.874C182.539 39.0808 189.317 42.04 196.416 42.04H296C309.531 42.04 320.5 53.0092 320.5 66.54V216C320.5 229.531 309.531 240.5 296 240.5H25C11.469 240.5 0.5 229.531 0.5 216V25C0.5 11.469 11.469 0.5 25 0.5Z" fill="none" style="stroke: var(--flap-stroke); stroke-width: var(--flap-sw, 1)"/>
       </g>
     </symbol>
-    <symbol id="rmini" viewBox="0 0 321 270">
-      <rect width="321" height="270" rx="25" style="fill: var(--fold-back)"/>
-      <rect x="78" y="12" width="164" height="160" rx="20" style="fill: var(--card)"/>
-      <path transform="translate(0 29)" d="M0 25C0 11.2 11.2 0 25 0H136.1C143 0 149.7 2.9 154.4 8L178.1 33.5C182.8 38.6 189.5 41.5 196.4 41.5H296C309.8 41.5 321 52.7 321 66.5V216C321 229.8 309.8 241 296 241H25C11.2 241 0 229.8 0 216V25Z" style="fill: var(--mini-front)"/>
-    </symbol>
   </defs>
 </svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="lgDefs"></defs></svg>
@@ -850,7 +845,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
       <form class="pb" id="pb" autocomplete="off">
         <div class="pb-field" id="pbField">
           <span class="pb-ph" id="pbPh" aria-hidden="true"></span>
-          <textarea class="pb-input" id="pbInput" rows="1" aria-label="What should we know about Lucian?" spellcheck="false"></textarea>
+          <textarea class="pb-input" id="pbInput" rows="1" enterkeyhint="go" aria-label="What should we know about Lucian?" spellcheck="false"></textarea>
           <div class="pb-ghost" id="pbGhost" aria-hidden="true"></div>
         </div>
         <div class="pb-bar">
@@ -864,6 +859,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
           </button>
         </div>
       </form>
+      <noscript><p>This site needs JavaScript. Without it, you can still <a href="Lucian-Lonsdale-Resume.pdf" download>download my resume</a> or <a href="mailto:lonsdalelucian5.1@gmail.com">email me</a>.</p></noscript>
       <a class="credit" href="https://rareui.com" target="_blank" rel="noopener">Folder, counter, prompt box and GitHub card from Rare UI</a>
     </section>
   </div>
@@ -872,6 +868,17 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 
 <div id="overlay"></div>
 <div class="hud glass" id="hud" role="status" aria-live="polite"><span></span></div>
+
+<!-- ===================== The greeting in front of the intro windows ===================== -->
+<template id="t-intro">
+  <h1 id="introHi">Hello!</h1>
+  <p>My name is Lucian Lonsdale. I’m a student in the MAcc program at Baylor University, on the CPA track, and I’m heading into public accounting with an audit internship from January to March 2027.</p>
+  <p>I worked in custom home building throughout college. I built cost estimation models, wrote SOPs and set up operational systems. I also volunteered preparing and reviewing more than 20 tax returns.</p>
+  <p>I build software too, from market research tools to quant finance interview games. For small businesses, I build automations that take repetitive work off the owner’s plate.</p>
+  <p>In my spare time I enjoy learning new things, researching compounds, trading stocks, options and crypto (on hiatus), writing, hiking, and working out.</p>
+  <p>In my career I want to do something with a net positive benefit, not only for me but for the world.</p>
+  <p>I’m always looking for new opportunities and connections, and I’m happy to talk about accounting, markets, construction, or building systems.</p>
+</template>
 
 <!-- ===================== Folder contents ===================== -->
 <template id="t-resume">
@@ -887,7 +894,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
       <div class="row"><span class="k">BBA</span><span class="v">Expected December 2026</span></div>
       <div class="row"><span class="k">Master of Accountancy</span><span class="v">Expected August 2027</span></div>
       <div class="row"><span class="k">Track</span><span class="v">CPA licensure</span></div>
-      <div class="row"><span class="k">Honors</span><span class="v">Dean's List, six semesters; Baylor Distinction Award</span></div>
+      <div class="row"><span class="k">Honors</span><span class="v">Dean’s List, six semesters; Baylor Distinction Award</span></div>
     </div>
 
     <h2>Experience</h2>
@@ -918,14 +925,14 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 <template id="t-projects">
   <article class="doc">
     <h1>Projects</h1>
-    <p class="lede">Software I've built and published on GitHub.</p>
+    <p class="lede">Software I’ve built and published on GitHub.</p>
     <div class="gha" data-user="LUCLO5" data-repos="LUCLO5/mosaic,LUCLO5/yield,LUCLO5/telegram-flipboard"></div>
 
     <h2>Mosaic</h2>
     <p>An open-source research terminal. It puts prices, options, news sentiment, insider and congressional trades, prediction-market odds and satellite imagery for one ticker on one screen, then tests whether a signal actually beat the market.</p>
     <div class="group">
       <div class="row"><span class="k">Signal lab</span><span class="v">Back-tests a signal against SPY, entering only after the information was public</span></div>
-      <div class="row"><span class="k">Earnings quality</span><span class="v">Reads SEC filings the way an auditor would: Beneish M-score, accruals and cash conversion</span></div>
+      <div class="row"><span class="k">Earnings quality</span><span class="v">Reads SEC filings the way an auditor would: Beneish M&#8209;score, accruals and cash conversion</span></div>
       <div class="row"><span class="k">Built with</span><span class="v">Python, FastAPI, DuckDB, React, TypeScript</span></div>
       <div class="row"><span class="k">License</span><span class="v">MIT</span></div>
       <div class="row"><span class="k">Live demo</span><a class="v" href="https://luclo5.github.io/mosaic/" target="_blank" rel="noopener">luclo5.github.io/mosaic</a></div>
@@ -958,8 +965,8 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
       <div class="row"><span class="k">Source</span><a class="v" href="https://github.com/LUCLO5/QuantTrainer" target="_blank" rel="noopener">github.com/LUCLO5/QuantTrainer</a></div>
     </div>
 
-    <h2>Client Work</h2>
-    <p>I also build systems for small businesses: automations and AI workflows that take repetitive work off the owner's plate, so the time goes back into running the business.</p>
+    <h2>Client work</h2>
+    <p>I also build systems for small businesses: automations and AI workflows that take repetitive work off the owner’s plate, so the time goes back into running the business.</p>
     <div class="group">
       <div class="entry">
         <div class="t">Marketing and reporting automation</div>
@@ -969,7 +976,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
       <div class="entry">
         <div class="t">Shop inventory app</div>
         <div class="s">Custom home builder</div>
-        <p>Fixed a gap in their inventory system: crews scan an item's barcode with their phone to check it in or out and assign it to a job and room, so everyone sees where the tools and materials are.</p>
+        <p>Fixed a gap in their inventory system: crews scan an item’s barcode with their phone to check it in or out and assign it to a job and room, so everyone sees where the tools and materials are.</p>
       </div>
     </div>
     <p class="fine">Mosaic, Yield and QuantTrainer are research and study tools, not financial advice. QuantTrainer is not affiliated with any firm it names.</p>
@@ -995,11 +1002,11 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
     </div>
 
     <h2>Philosophy</h2>
-    <p>I hold trades for a few days to a few weeks. I don't day trade. I'll take a position when the chart looks right and the news around the stock supports it, sometimes with leverage.</p>
-    <p>For options I lean toward contracts with a lot of vega, so if volatility picks up I make money on that even if the stock hasn't moved much yet. I also sell premium against what I'm holding. That money gets put back into the next trade, and over time that's what grows the account.</p>
+    <p>I hold trades for a few days to a few weeks. I don’t day trade. I’ll take a position when the chart looks right and the news around the stock supports it, sometimes with leverage.</p>
+    <p>For options I lean toward contracts with a lot of vega, so if volatility picks up I make money on that even if the stock hasn’t moved much yet. I also sell premium against what I’m holding. That money gets put back into the next trade, and over time that’s what grows the account.</p>
 
     <h2>Record</h2>
-    <p>This approach gave me about two and a half years of 100% portfolio growth. Then I ran more leverage than I should have and the account was liquidated. The ideas were good; the risk management wasn't. That's the reason for the hiatus. Before I get back in I'm learning risk management properly: how much to size, how much leverage, and where I'm out, decided before the trade and not during it.</p>
+    <p>This approach gave me about two and a half years of 100% portfolio growth. Then I ran more leverage than I should have and the account was liquidated. The ideas were good; the risk management wasn’t. That’s the reason for the hiatus. Before I get back in I’m learning risk management properly: how much to size, how much leverage, and where I’m out, decided before the trade and not during it.</p>
 
     <h2>Focus areas</h2>
     <div class="chips">
@@ -1017,14 +1024,14 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
     <p>Over the past couple of years I developed a deep interest in human biology and pharmacology — not from a clinical angle, but from a systems perspective. Understanding how the body works at a mechanistic level, what the levers are, and how to pull them intentionally.</p>
 
     <h2>Pharmacology and performance</h2>
-    <p>Most of what people call performance comes down to a few things: how well you sleep, how fast you recover, where your hormones are at, and how much inflammation you're carrying around. Pharmacology is interesting to me because it acts on those directly. Better sleep means a better next day. Faster recovery means you can train more. Being more awake means more useful hours.</p>
-    <p>What I find most interesting is the trade-offs. Something can work and still not be worth it once you count the side effects, the tolerance, and what happens when you stop. I treat it the way I'd treat any system: understand the mechanism first, measure one variable at a time, and be honest about what the data says.</p>
+    <p>Most of what people call performance comes down to a few things: how well you sleep, how fast you recover, where your hormones are at, and how much inflammation you’re carrying around. Pharmacology is interesting to me because it acts on those directly. Better sleep means a better next day. Faster recovery means you can train more. Being more awake means more useful hours.</p>
+    <p>What I find most interesting is the trade-offs. Something can work and still not be worth it once you count the side effects, the tolerance, and what happens when you stop. I treat it the way I’d treat any system: understand the mechanism first, measure one variable at a time, and be honest about what the data says.</p>
 
     <h2>Case study</h2>
-    <p>I'm interested in building a comparative case study of CEOs and business owners who leverage modern compounds and research — peptides, nootropics, biohacking protocols — and measuring how their companies have grown relative to peers who haven't. The hypothesis: the edge compounds at the top.</p>
+    <p>I’m interested in building a comparative case study of CEOs and business owners who leverage modern compounds and research — peptides, nootropics, biohacking protocols — and measuring how their companies have grown relative to peers who haven’t. The hypothesis: the edge compounds at the top.</p>
 
     <h2>Why</h2>
-    <p>Take two identical companies. Same product, same market, same headcount. The only difference is that the people running group A sleep better, recover faster, and have more good hours in a day because they use modern medicine and the tools that come with it, and group B doesn't. Over a quarter you probably can't tell them apart. Over five years I think you can, and I want to know by how much.</p>
+    <p>Take two identical companies. Same product, same market, same headcount. The only difference is that the people running group A sleep better, recover faster, and have more good hours in a day because they use modern medicine and the tools that come with it, and group B doesn’t. Over a quarter you probably can’t tell them apart. Over five years I think you can, and I want to know by how much.</p>
     <p>If the gap is real, it raises a few questions. Should a company have someone in house for this the same way it has someone for IT or legal? Could it be offered as a coaching program instead? And what would it actually cost compared to what it returns? Those are the questions the case study is meant to answer.</p>
 
     <h2>Areas of study</h2>
@@ -1043,18 +1050,18 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
     <div class="group">
       <div class="row"><span class="k">Substack</span><a class="v" href="https://lucianlonsdale.substack.com/" target="_blank" rel="noopener">lucianlonsdale.substack.com</a></div>
     </div>
-    <p>I take what I'm learning in school, in what I'm reading, and in my own life, and look for where it connects to how people live now. The goal is to draw a parallel nobody has drawn yet, and to lay it out clearly enough that you can take something useful from it.</p>
+    <p>I take what I’m learning in school, in what I’m reading, and in my own life, and look for where it connects to how people live now. The goal is to draw a parallel nobody has drawn yet, and to lay it out clearly enough that you can take something useful from it.</p>
 
-    <h2>My Favorite Works</h2>
+    <h2>My favorite works</h2>
     <div class="group">
       <a class="entry" href="https://lucianlonsdale.substack.com/p/the-moral-economics-of-a-five-dollar" target="_blank" rel="noopener">
         <div class="t">The Moral Economics of a Five Dollar Chicken</div>
-        <div class="s">What You Give Away to Get Ahead. November 14, 2026</div>
+        <div class="s">What You Give Away to Get Ahead. November&nbsp;14,&nbsp;2026</div>
         <p>Costco loses money on its $4.99 rotisserie chicken to sell memberships. People run the same play with small moral concessions to get ahead, and each one makes the next easier.</p>
       </a>
       <a class="entry" href="https://lucianlonsdale.substack.com/p/is-there-a-moral-line-before-the" target="_blank" rel="noopener">
         <div class="t">Is There a Moral Line Before the Legal Line?</div>
-        <div class="s">One professor called me unethical. Another answered with a single word. November 15, 2026</div>
+        <div class="s">One professor called me unethical. Another answered with a single word. November&nbsp;15,&nbsp;2026</div>
         <p>A question about aggressive write-offs, two professors, two answers, and whether something can be legal, fully on the record, and still wrong.</p>
       </a>
     </div>
@@ -1063,19 +1070,19 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
     <div class="group">
       <a class="entry" href="https://substack.com/@lucianlonsdale/note/c-388150583" target="_blank" rel="noopener">
         <p class="q">&ldquo;If you have no dreams you will inevitably follow someone who does.&rdquo;</p>
-        <div class="s">November 15, 2026</div>
+        <div class="s">November&nbsp;15,&nbsp;2026</div>
       </a>
       <a class="entry" href="https://substack.com/@lucianlonsdale/note/c-388077076" target="_blank" rel="noopener">
-        <p class="q">What the most successful people I know have in common: they build their physical, spiritual and mental selves, they make no excuses, and they don't mistake hard work for privilege.</p>
-        <div class="s">November 15, 2026</div>
+        <p class="q">What the most successful people I know have in common: they build their physical, spiritual and mental selves, they make no excuses, and they don’t mistake hard work for privilege.</p>
+        <div class="s">November&nbsp;15,&nbsp;2026</div>
       </a>
     </div>
-  
-    <h2>Currently Researching</h2>
+
+    <h2>Currently researching</h2>
     <div class="group">
       <div class="entry">
         <div class="t">Yes, They Stole Your &alpha;</div>
-        <p>Anyone can now build, code or trade almost anything, so the edge those skills used to give has flattened out. That cuts both ways: if you assume everyone has the same resources and don't act, you lose by standing still. Inspired by a KPMG talk.</p>
+        <p>Anyone can now build, code or trade almost anything, so the edge those skills used to give has flattened out. That cuts both ways: if you assume everyone has the same resources and don’t act, you lose by standing still. Inspired by a KPMG talk.</p>
       </div>
       <div class="entry">
         <div class="t">Price on Your Head</div>
@@ -1091,7 +1098,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
       </div>
       <div class="entry">
         <div class="t">Your Career Is Not a Drug-Tested Sport</div>
-        <div class="s">There's no WADA at work. You could be better than your peers, chemically.</div>
+        <div class="s">There’s no WADA at work. You could be better than your peers, chemically.</div>
       </div>
     </div>
   </article>
@@ -1108,7 +1115,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
       <div class="row"><span class="k">Liquid</span><a class="v" href="https://liquid.trade/r/LUC" target="_blank" rel="noopener">liquid.trade</a></div>
       <div class="row"><span class="k">Disguised Alpha</span><a class="v" href="https://disguisedalpha.com/?coupon=luc" target="_blank" rel="noopener">disguisedalpha.com, code luc</a></div>
     </div>
-    <p class="fine">Disclaimer: Nothing here is medical advice. I'm not a doctor, and peptides and related compounds carry real risks. Talk to a licensed healthcare provider before using any of them.</p>
+    <p class="fine">Disclaimer: Nothing here is medical advice. I’m not a doctor, and peptides and related compounds carry real risks. Talk to a licensed healthcare provider before using any of them.</p>
 
     <h2>Coaching</h2>
     <p>I also offer one-on-one coaching. Email me to set it up.</p>
@@ -1147,7 +1154,7 @@ var root = document.documentElement;
 var mq = function (q) { return window.matchMedia(q); };
 var mqDark = mq('(prefers-color-scheme: dark)');
 var mqReduce = mq('(prefers-reduced-motion: reduce)');
-var mqSmall = mq('(max-width: 720px)');
+var mqSmall = mq('(max-width: 720px), (max-height: 480px)');
 var small = function () { return mqSmall.matches; };
 var motionOK = function () { return !mqReduce.matches; };
 var done = function (a) { return a && a.finished ? a.finished.catch(function () {}) : Promise.resolve(); };
@@ -1198,7 +1205,6 @@ function gl(name, cls) {
 var LIGHT_X = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.7 1.7l4.6 4.6M6.3 1.7 1.7 6.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
 var LIGHT_MIN = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.3 4h5.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
 var LIGHT_ZOOM = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M2 2h3L2 5zM6 6H3l3-3z" fill="currentColor"/></svg>';
-var MINI = '<svg class="mini" viewBox="0 0 321 270" aria-hidden="true"><use href="#rmini"/></svg>';
 
 /* =========================================================
    Haptics. Android Chrome has the Vibration API; Safari on
@@ -1245,13 +1251,26 @@ var GH_ICONS = {
 };
 function ghAvatar(full) {
   var name = full.split('/')[1] || full, icon = GH_ICONS[name.toLowerCase()];
-  return '<span class="gha-av' + (icon ? ' has-icon' : '') + '">' + (icon || esc(name.charAt(0))) + '</span>';
+  return '<span class="gha-av">' + (icon || esc(name.charAt(0))) + '</span>';
 }
 var Contrib = {
-  data: null, fresh: false, tip: null,
+  data: null, fresh: false, failed: false, tip: null,
+  /* both the service's answer and the saved copy pass through here before they reach the page */
+  clean: function (d) {
+    if (!d || !Array.isArray(d.days)) return null;
+    var days = d.days.filter(function (x) { return Array.isArray(x) && /^\d{4}-\d\d-\d\d$/.test(x[0]); })
+      .map(function (x) { return [x[0], Math.max(0, x[1] | 0), clamp(x[2] | 0, 0, 4)]; });
+    if (!days.length) return null;
+    var repos = (Array.isArray(d.repos) ? d.repos : []).filter(function (r) { return r && /^[\w.-]+\/[\w.-]+$/.test(r.full); })
+      .map(function (r) { return { full: r.full, count: r.count == null ? null : r.count | 0 }; });
+    return { days: days, repos: repos, total: d.total == null ? null : d.total | 0 };
+  },
+  featured: function (el) {
+    return (el.dataset.repos || '').split(',').filter(Boolean).map(function (f) { return { full: f, count: null }; });
+  },
   mount: function (el) {
     var self = this, user = el.dataset.user, key = 'll.gha.' + user;
-    if (!this.data) { try { this.data = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {} }
+    if (!this.data) { try { this.data = this.clean(JSON.parse(localStorage.getItem(key) || 'null')); } catch (e) {} }
     this.build(el, this.data, true);
     if (this.fresh) return;
     var cal = fetch('https://github-contributions-api.jogruber.de/v4/' + encodeURIComponent(user) + '?y=last')
@@ -1259,9 +1278,7 @@ var Contrib = {
     var ev = fetch('https://api.github.com/users/' + encodeURIComponent(user) + '/events/public?per_page=100')
       .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
     Promise.all([cal, ev]).then(function (res) {
-      var d = res[0];
-      if (!d || !d.contributions || !d.contributions.length) return;
-      var days = d.contributions;
+      var d = res[0], days = d.contributions;
       /* columns are weeks, so the first day has to be a Sunday */
       var s0 = days.findIndex(function (x) { return new Date(x.date + 'T00:00:00Z').getUTCDay() === 0; });
       days = days.slice(s0 < 0 ? 0 : s0);
@@ -1273,14 +1290,18 @@ var Contrib = {
       });
       var repos = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 3)
         .map(function (full) { return { full: full, count: counts[full] }; });
-      if (!repos.length && self.data && self.data.repos) repos = self.data.repos;
-      /* public events can be rate-limited; fall back to the featured repos */
-      if (!repos.length && el.dataset.repos) repos = el.dataset.repos.split(',').map(function (f) { return { full: f, count: null }; });
-      self.data = { days: days.map(function (x) { return [x.date, x.count, Math.min(4, Math.max(0, x.level))]; }), repos: repos };
+      /* public events can be rate-limited; keep the last known repos */
+      if (!repos.length && self.data) repos = self.data.repos;
+      var data = self.clean({ days: days.map(function (x) { return [x.date, x.count, x.level]; }), repos: repos, total: d.total && d.total.lastYear });
+      if (!data) throw new Error('empty');
+      self.data = data;
       self.fresh = true;
-      try { localStorage.setItem(key, JSON.stringify(self.data)); } catch (e) {}
-      if (el.isConnected) self.build(el, self.data, false);
-    }).catch(function () {});
+      try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+      if (el.isConnected) self.build(el, data, false);
+    }).catch(function () {
+      self.failed = true;
+      if (el.isConnected && !self.data) self.build(el, null, false);
+    });
   },
   build: function (el, data, first) {
     var self = this, user = el.dataset.user;
@@ -1288,19 +1309,21 @@ var Contrib = {
     if (!days) {
       /* an empty year while the counts load, so nothing jumps */
       days = [];
-      var end = new Date(), t = new Date(end); t.setDate(t.getDate() - 370);
-      while (t.getDay() !== 0) t.setDate(t.getDate() + 1);
-      for (; t <= end; t.setDate(t.getDate() + 1)) days.push([t.toISOString().slice(0, 10), 0, 0]);
+      var end = new Date(), t = new Date(end); t.setUTCDate(t.getUTCDate() - 370);
+      while (t.getUTCDay() !== 0) t.setUTCDate(t.getUTCDate() + 1);
+      for (; t <= end; t.setUTCDate(t.getUTCDate() + 1)) days.push([t.toISOString().slice(0, 10), 0, 0]);
     }
-    var repos = (data && data.repos) || [];
-    var total = 0; days.forEach(function (d) { total += d[1]; });
-    var heading = data ? total + ' contribution' + (total === 1 ? '' : 's') + ' in the last year' : 'Contributions in the last year';
+    var repos = data && data.repos.length ? data.repos : this.featured(el);
+    var ranked = repos.some(function (r) { return r.count != null; });
+    var total = data && data.total != null ? data.total : days.reduce(function (n, d) { return n + d[1]; }, 0);
+    var heading = data ? total + ' contribution' + (total === 1 ? '' : 's') + ' in the last year' :
+      this.failed ? 'Contributions are unavailable right now' : 'Contributions in the last year';
     var open = el.classList.contains('open');
     el.innerHTML =
       '<div class="gha-head"><b>' + esc(heading) + '</b><a href="https://github.com/' + esc(user) + '" target="_blank" rel="noopener">github.com/' + esc(user) + '</a></div>' +
       '<div class="gha-grid" role="img" aria-label="' + esc(heading) + '"><div class="gha-months"></div><div class="gha-cols"></div></div>' +
       (repos.length ?
-        '<div class="gha-panel"><div class="gha-bar"><span>Top contributions in:</span><div class="gha-right"><div class="gha-stack">' +
+        '<div class="gha-panel"><div class="gha-bar"><span>' + (ranked ? 'Top contributions in:' : 'Featured repositories:') + '</span><div class="gha-right"><div class="gha-stack">' +
           repos.map(function (r) { return ghAvatar(r.full); }).join('') +
           '</div><button type="button" class="gha-btn" aria-expanded="' + open + '" aria-label="Show top repositories">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 10-4 4-4-4"/></svg>' +
@@ -1353,6 +1376,7 @@ var Contrib = {
     if (animate) { el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }
   },
   show: function (c) {
+    if (!this.data) return;
     var n = +c.dataset.n, dt = new Date(c.dataset.d + 'T00:00:00');
     var t = this.tip || (this.tip = document.body.appendChild(document.createElement('div')));
     t.className = 'gha-tip';
@@ -1526,7 +1550,6 @@ var Counter = {
    Content model
    ========================================================= */
 var OWNER = 'Lucian Lonsdale';
-var UPDATED = 'Dec 14, 2026';
 var LINKS = {
   linkedin: 'https://www.linkedin.com/in/luc-lonsdale-741273298',
   github: 'https://github.com/LUCLO5',
@@ -1541,41 +1564,51 @@ var SECTIONS = [
   { id: 'support',  name: 'Support',  glyph: 'heart' },
   { id: 'contact',  name: 'Contact',  glyph: 'mail' }
 ];
-var byId = {};
+var byId = Object.create(null);
 SECTIONS.forEach(function (s) { byId[s.id] = s; });
 var nameOf = function (r) { return r ? byId[r].name : OWNER; };
+/* what search looks through; quotes and hyphens match however they are typed */
+function plain(t) { return t.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\u2011/g, '-').replace(/\s+/g, ' ').trim(); }
 var TEXT = {};
 SECTIONS.forEach(function (s) {
-  var t = document.getElementById('t-' + s.id);
-  if (!t) { TEXT[s.id] = ''; return; }
-  var parts = [], w = document.createTreeWalker(t.content, NodeFilter.SHOW_TEXT);
+  var parts = [s.name], w = document.createTreeWalker(document.getElementById('t-' + s.id).content, NodeFilter.SHOW_TEXT);
   while (w.nextNode()) parts.push(w.currentNode.nodeValue);
-  TEXT[s.id] = parts.join(' ').replace(/\s+/g, ' ').replace(/\s([,.;:])/g, '$1').trim();
+  TEXT[s.id] = plain(parts.join(' ')).replace(/\s([,.;:])/g, '$1');
 });
+function matching(q) {
+  var needle = plain(q);
+  return SECTIONS.filter(function (s) { return TEXT[s.id].indexOf(needle) >= 0; });
+}
 function linkTo(r) { return location.href.split('#')[0] + (r ? '#/' + r : ''); }
 
 /* =========================================================
-   Appearance and view preferences
+   Appearance: light, dark, or whatever the system is using
    ========================================================= */
-var S = { theme: 'auto', view: 'icons' };
-try {
-  var saved = JSON.parse(localStorage.getItem('ll.settings') || 'null');
-  if (saved) Object.keys(S).forEach(function (k) { if (k in saved) S[k] = saved[k]; });
-  else {
-    var old = localStorage.getItem('appearance');
-    if (old === 'light' || old === 'dark') S.theme = old;
+var Theme = {
+  pref: 'auto',
+  init: function () {
+    var self = this;
+    try {
+      var saved = JSON.parse(localStorage.getItem('ll.settings') || 'null');
+      this.pref = (saved && saved.theme) || localStorage.getItem('appearance');
+    } catch (e) {}
+    if (this.pref !== 'light' && this.pref !== 'dark') this.pref = 'auto';
+    this.apply();
+    onMq(mqDark, function () { self.apply(); });
+  },
+  set: function (t) {
+    this.pref = t;
+    try { localStorage.setItem('ll.settings', JSON.stringify({ theme: t })); } catch (e) {}
+    this.apply();
+  },
+  apply: function () {
+    var dark = this.pref === 'auto' ? mqDark.matches : this.pref === 'dark';
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    /* the browser's own bars follow the choice, not only the system */
+    $$('meta[name="theme-color"]').forEach(function (m) { m.content = dark ? '#000000' : '#ffffff'; });
   }
-} catch (e) {}
-function save() { try { localStorage.setItem('ll.settings', JSON.stringify(S)); } catch (e) {} }
-function theme() { return S.theme === 'auto' ? (mqDark.matches ? 'dark' : 'light') : S.theme; }
-function applySettings() {
-  var t = theme();
-  root.setAttribute('data-theme', t);
-  root.style.setProperty('--accent', t === 'dark' ? '#0a84ff' : '#007aff');
-}
-function set(k, v) { S[k] = v; save(); applySettings(); emit('settings', k); }
-applySettings();
-onMq(mqDark, function () { if (S.theme === 'auto') { applySettings(); emit('settings', 'theme'); } });
+};
+Theme.init();
 
 /* =========================================================
    HUD and clipboard
@@ -1590,10 +1623,9 @@ function hud(text) {
 }
 function copyLink(r) {
   var url = linkTo(r || '');
-  var ok = function () { hud('Link copied'); };
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(ok, function () { if (fallbackCopy(url)) ok(); });
-  } else if (fallbackCopy(url)) ok();
+  var fallback = function () { hud(fallbackCopy(url) ? 'Link copied' : 'Couldn’t copy the link'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { hud('Link copied'); }, fallback);
+  else fallback();
 }
 function fallbackCopy(text) {
   var ta = document.createElement('textarea');
@@ -1620,8 +1652,13 @@ var Refract = {
     c.width = w; c.height = hh;
     var ctx = c.getContext('2d'), img = ctx.createImageData(w, hh), d = img.data;
     var hw = w / 2, hh2 = hh / 2;
+    /* neutral grey everywhere; only the rim bends light, so only the rim is worked out */
+    new Uint32Array(d.buffer).fill(0xff808080);
+    var rim = Math.ceil(Math.max(r, bezel));
     for (var y = 0; y < hh; y++) {
+      var inner = y >= rim && y < hh - rim;
       for (var x = 0; x < w; x++) {
+        if (inner && x === rim && w - rim > x) x = w - rim;
         var i = (y * w + x) * 4;
         var px = x + 0.5 - hw, py = y + 0.5 - hh2;
         var qx = Math.abs(px) - (hw - r), qy = Math.abs(py) - (hh2 - r);
@@ -1637,7 +1674,7 @@ var Refract = {
             nx *= m; ny *= m;
           }
         }
-        d[i] = 128 - nx * 127; d[i + 1] = 128 - ny * 127; d[i + 2] = 128; d[i + 3] = 255;
+        d[i] = 128 - nx * 127; d[i + 1] = 128 - ny * 127;
       }
     }
     ctx.putImageData(img, 0, 0);
@@ -1675,8 +1712,8 @@ var Menu = {
   stack: [],
   open: function (items, x, y, opts) {
     opts = opts || {};
-    if (!opts.sub) this.close();
-    var el = h('<div class="menu glass" role="menu"></div>');
+    if (!opts.sub) { this.close(); this.from = document.activeElement; }
+    var el = h('<div class="menu glass" role="menu" tabindex="-1"></div>');
     var level = { el: el, items: items, idx: -1, nodes: [] };
     this.stack.push(level);
     this.render(level);
@@ -1688,6 +1725,7 @@ var Menu = {
     el.style.left = Math.max(6, left) + 'px';
     el.style.top = Math.max(6, top) + 'px';
     Refract.apply(el, { bezel: 12, scale: 20 });
+    if (!opts.sub) el.focus({ preventScroll: true });
     return level;
   },
   render: function (level) {
@@ -1701,6 +1739,7 @@ var Menu = {
       var node = h('<div class="mi" role="' + (checkable ? 'menuitemcheckbox' : 'menuitem') + '" tabindex="-1"></div>');
       if (checkable) node.setAttribute('aria-checked', it.checked ? 'true' : 'false');
       if (it.disabled) node.setAttribute('aria-disabled', 'true');
+      if (it.sub) node.setAttribute('aria-haspopup', 'menu');
       node.innerHTML =
         (it.checked ? '<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">' + G.check + '</svg>' : '') +
         '<span>' + esc(it.label) + '</span>' +
@@ -1724,6 +1763,7 @@ var Menu = {
   setIdx: function (level, idx) {
     level.idx = idx;
     level.nodes.forEach(function (n, i) { n.node.classList.toggle('on', i === idx && !n.it.disabled); });
+    if (level.nodes[idx]) level.nodes[idx].node.focus({ preventScroll: true });
   },
   openSub: function (level, idx) {
     var li = this.stack.indexOf(level);
@@ -1744,7 +1784,13 @@ var Menu = {
     n.node.classList.add('blink');
     setTimeout(function () { n.node.classList.remove('blink'); setTimeout(run, 55); }, 65);
   },
-  close: function () { clearTimeout(this.subT); while (this.stack.length) this.pop(); },
+  close: function () {
+    if (!this.stack.length) return;
+    clearTimeout(this.subT);
+    while (this.stack.length) this.pop();
+    if (this.from && this.from.isConnected) this.from.focus({ preventScroll: true });
+    this.from = null;
+  },
   isOpen: function () { return this.stack.length > 0; },
   key: function (e) {
     var level = this.stack[this.stack.length - 1];
@@ -1768,6 +1814,7 @@ var Menu = {
     }
     if (e.key === 'ArrowLeft') { e.preventDefault(); if (this.stack.length > 1) this.pop(); return true; }
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (level.idx >= 0) this.activate(level, level.idx); return true; }
+    if (e.key === 'Tab') { e.preventDefault(); this.close(); }
     return true;
   }
 };
@@ -1798,9 +1845,7 @@ var WM = {
   list: [],
   z: 10,
   active: null,
-  seq: 0,
   layer: null,
-  area: function () { return { x: 0, y: 0, w: innerWidth, h: innerHeight }; },
   visible: function (w) { return w.state !== 'min'; },
   showing: function () { return this.list.some(function (w) { return w.state !== 'min' && !w.closing; }); },
   topVisible: function () {
@@ -1812,7 +1857,7 @@ var WM = {
     var self = this;
     var el = h('<section class="window ' + (o.cls || '') + '" role="dialog"></section>');
     el.setAttribute('aria-label', o.title);
-    var win = { id: 'w' + (++this.seq), title: o.title, el: el, o: o, state: 'normal', z: 0 };
+    var win = { el: el, o: o, state: 'normal', z: 0, sheet: small() };
     o.build(el, win);
     var lights = h('<div class="lights">' +
       '<button class="light l-close" type="button" aria-label="Close">' + LIGHT_X + '</button>' +
@@ -1826,12 +1871,7 @@ var WM = {
     el.addEventListener('pointerdown', function () { if (self.active !== win) self.focus(win); }, true);
 
     this.layer.appendChild(el);
-    var size = o.size();
-    el.style.width = size.w + 'px';
-    el.style.height = size.h + 'px';
-    var p = this.place(el);
-    el.style.left = p.x + 'px';
-    el.style.top = p.y + 'px';
+    this.place(win);
     this.list.push(win);
     this.bindDrag(win);
     this.bindResize(win);
@@ -1845,15 +1885,16 @@ var WM = {
     return win;
   },
   lens: function (win) { if (!small()) Refract.apply(win.el, GLASS); else Refract.release(win.el); },
-  place: function (el) {
-    var a = this.area(), w = el.offsetWidth, hh = el.offsetHeight;
-    var x = Math.round((a.w - w) / 2);
-    var y = Math.round(Math.max(12, (a.h - hh) / 2));
+  /* the window's own size, centred, stepping aside for any window already there */
+  place: function (win) {
+    var el = win.el, size = win.o.size();
+    var x = Math.round((innerWidth - size.w) / 2);
+    var y = Math.round(Math.max(12, (innerHeight - size.h) / 2));
     var guard = 0;
-    while (guard++ < 12 && this.list.some(function (o) { return Math.abs(o.el.offsetLeft - x) < 10 && Math.abs(o.el.offsetTop - y) < 10; })) {
+    while (guard++ < 12 && this.list.some(function (o) { return o !== win && Math.abs(o.el.offsetLeft - x) < 10 && Math.abs(o.el.offsetTop - y) < 10; })) {
       x += 26; y += 26;
     }
-    return { x: x, y: y };
+    Object.assign(el.style, px({ left: x, top: y, width: size.w, height: size.h }));
   },
   focus: function (win) {
     if (win && !this.visible(win)) return;
@@ -1863,7 +1904,6 @@ var WM = {
     this.list.forEach(function (w) { w.el.classList.toggle('inactive', w !== a); });
     emit('focus', a);
   },
-  setTitle: function (win, t) { win.title = t; win.el.setAttribute('aria-label', t); },
   close: function (win) {
     var self = this;
     if (!win || win.closing) return;
@@ -1874,7 +1914,10 @@ var WM = {
       Refract.release(win.el);
       win.el.remove();
       self.list = self.list.filter(function (w) { return w !== win; });
-      if (self.active === win) self.focus(self.topVisible());
+      if (self.active === win) {
+        self.focus(self.topVisible());
+        if (self.active) self.active.finder.content.focus({ preventScroll: true });
+      }
       emit('windows');
     };
     if (motionOK() && win.el.animate) {
@@ -1903,7 +1946,6 @@ var WM = {
     if (from && motionOK() && win.el.animate) morphIn(win.el, from);
     emit('windows');
   },
-  bring: function (win) { if (!win) return; if (win.state === 'min') this.restore(win); else this.focus(win); },
   toggleZoom: function (win) {
     if (!win || small()) return;
     var el = win.el;
@@ -1923,7 +1965,7 @@ var WM = {
     el.addEventListener('pointerdown', function (e) {
       if (e.button !== 0 || small()) return;
       if (!e.target.closest('[data-drag]')) return;
-      if (e.target.closest('button, input, a, label, .rz, [data-nodrag]')) return;
+      if (e.target.closest('button, input, a, label, .rz')) return;
       var sx = e.clientX, sy = e.clientY, ox = el.offsetLeft, oy = el.offsetTop, moved = false;
       var move = function (ev) {
         var dx = ev.clientX - sx, dy = ev.clientY - sy;
@@ -1995,7 +2037,12 @@ var WM = {
     var self = this;
     this.list.forEach(function (w) {
       var el = w.el;
-      if (!small()) {
+      if (small()) w.sheet = true;
+      else if (w.sheet) {
+        /* it was a full-height sheet until now, so it has no size of its own yet */
+        w.sheet = false; w.state = w.state === 'min' ? 'min' : 'normal'; w.prevState = 'normal';
+        self.place(w);
+      } else {
         if (w.state === 'max') Object.assign(el.style, px(self.maxRect()));
         else {
           if (el.offsetWidth > innerWidth - 20) el.style.width = Math.max(w.o.minW, innerWidth - 20) + 'px';
@@ -2019,12 +2066,13 @@ var Router = {
     return byId[r] ? r : '';
   },
   url: function (r) { return r ? '#/' + r : location.pathname + location.search; },
-  push: function (r) { if (this.route() !== r) { try { history.pushState(null, '', this.url(r)); } catch (e) {} } },
+  push: function (r) { var from = this.route(); if (from !== r) { try { history.pushState({ from: from }, '', this.url(r)); } catch (e) {} } },
+  /* true when the browser's previous entry is this same window one step back */
+  cameFrom: function (r) { return !!history.state && history.state.from === r; },
   replace: function (r) { if (this.route() !== r) { try { history.replaceState(null, '', this.url(r)); } catch (e) {} } }
 };
 on('windows', function () {
   var any = WM.showing();
-  $('#desk').classList.toggle('has-win', any);
   Stage.set(!any);
   if (!any) Router.replace('');
 });
@@ -2037,8 +2085,8 @@ window.addEventListener('popstate', function () {
   var f = topFinder();
   if (!f) { if (r) openSection(r); return; }
   f.clearSearch();
-  if (f.canBack() && f.hist[f.idx - 1] === r) { f.idx--; f.render(); }
-  else if (f.canFwd() && f.hist[f.idx + 1] === r) { f.idx++; f.render(); }
+  if (f.idx > 0 && f.hist[f.idx - 1] === r) f.step(-1);
+  else if (f.canFwd() && f.hist[f.idx + 1] === r) f.step(1);
   else if (f.route !== r) f.go(r, { url: false });
   WM.focus(f.win);
 });
@@ -2051,13 +2099,13 @@ function topFinder() {
   WM.list.forEach(function (w) { if (w.finder && WM.visible(w) && (!best || w.z > best.z)) best = w; });
   return best ? best.finder : null;
 }
-function allFinders() { return WM.list.filter(function (w) { return w.finder; }).map(function (w) { return w.finder; }); }
 
 function Finder(route, o) {
   var self = this;
   o = o || {};
-  this.hist = [route || ''];
-  this.idx = 0;
+  /* a folder opened directly still has the home view behind it, so Back leads somewhere */
+  this.hist = route ? ['', route] : [''];
+  this.idx = this.hist.length - 1;
   this.sel = null;
   this.query = o.query || '';
   WM.create({
@@ -2071,6 +2119,7 @@ function Finder(route, o) {
   if (this.query) this.searchEl.value = this.query;
   this.render();
   if (WM.active === this.win) Router.replace(this.route);
+  this.content.focus({ preventScroll: true });
 }
 Finder.prototype = {
   get route() { return this.hist[this.idx]; },
@@ -2123,29 +2172,27 @@ Finder.prototype = {
         if (!items.length) return;
         e.preventDefault();
         if (e.key === 'Enter') { self.go(self.sel || items[0].id); return; }
-        self.select(self.sel || items[0].id);
-        self.content.focus();
+        self.select(self.sel || items[0].id, true);
       }
     });
-    this.content.addEventListener('scroll', function () { self.main.classList.toggle('scrolled', self.content.scrollTop > 2); }, { passive: true });
+    this.content.addEventListener('scroll', function () { self.main.classList.toggle('scrolled', self.content.scrollTop > 2); Contrib.hide(); }, { passive: true });
     this.content.addEventListener('click', function (e) { self.onClick(e); });
     this.content.addEventListener('contextmenu', function (e) { self.onContext(e); });
     this.content.addEventListener('keydown', function (e) { self.onKey(e); });
   },
   isItemsView: function () { return !!this.query || !this.route; },
   items: function () {
-    var q = this.query.toLowerCase();
-    if (q) return SECTIONS.filter(function (s) { return (s.name + ' ' + TEXT[s.id]).toLowerCase().indexOf(q) >= 0; });
+    if (this.query) return matching(this.query);
     return this.route ? [] : SECTIONS;
   },
-  canBack: function () { return this.idx > 0; },
+  canBack: function () { return !!this.query || this.idx > 0; },
   canFwd: function () { return this.idx < this.hist.length - 1; },
   clearSearch: function () { this.query = ''; if (this.searchEl) this.searchEl.value = ''; },
   render: function () {
     var r = this.route, q = this.query, el = this.el;
     var title = q ? 'Searching “' + q + '”' : nameOf(r);
     this.titleEl.textContent = title;
-    WM.setTitle(this.win, title);
+    this.el.setAttribute('aria-label', title);
     $('[data-act=back]', el).disabled = !this.canBack();
     $('[data-act=fwd]', el).disabled = !this.canFwd();
     $$('.side-i[data-route]', this.side).forEach(function (b) { b.setAttribute('aria-current', String(!q && b.dataset.route === r)); });
@@ -2155,6 +2202,9 @@ Finder.prototype = {
   renderContent: function () {
     var self = this, c = this.content;
     clearTimeout(this.opening); this.opening = 0;
+    Contrib.hide();
+    /* what had focus is about to go; keep the keyboard inside the window */
+    if (c.contains(document.activeElement)) c.focus({ preventScroll: true });
     c.innerHTML = '';
     c.scrollTop = 0;
     this.folders = {};
@@ -2162,24 +2212,22 @@ Finder.prototype = {
     if (this.isItemsView()) {
       var items = this.items();
       if (!items.length) {
-        c.appendChild(h('<div class="f-empty"><b>No results for “' + esc(this.query) + '”</b>Nothing in these folders mentions it. Try a folder name, a company or a project.</div>'));
+        c.appendChild(h('<div class="f-empty" role="status"><b>No results for “' + esc(this.query) + '”</b>Nothing in these folders mentions it. Try a folder name, a company or a project.</div>'));
         return;
       }
-      {
-        var grid = h('<div class="f-grid" role="listbox" aria-label="' + esc(nameOf(this.route)) + '"></div>');
-        items.forEach(function (s) {
-          var on = self.sel === s.id;
-          var it = h('<div class="f-item' + (on ? ' sel' : '') + '" role="option" aria-selected="' + on + '" data-id="' + s.id + '"><span class="nm">' + s.name + '</span></div>');
-          var f = new Folder();
-          it.insertBefore(f.el, it.firstChild);
-          self.folders[s.id] = f;
-          it.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !self.opening) f.set('hover'); });
-          it.addEventListener('pointerleave', function () { if (!self.opening) f.set(self.sel === s.id ? 'hover' : 'rest'); });
-          grid.appendChild(it);
-          if (on) f.set('hover');
-        });
-        c.appendChild(grid);
-      }
+      var grid = h('<div class="f-grid" role="group" aria-label="' + (this.query ? 'Results' : 'Folders') + '"></div>');
+      items.forEach(function (s) {
+        var on = self.sel === s.id;
+        var it = h('<button type="button" class="f-item' + (on ? ' sel' : '') + '" data-id="' + s.id + '"><span class="nm">' + s.name + '</span></button>');
+        var f = new Folder();
+        it.insertBefore(f.el, it.firstChild);
+        self.folders[s.id] = f;
+        it.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !self.opening) f.set('hover'); });
+        it.addEventListener('pointerleave', function () { if (!self.opening) f.set(self.sel === s.id ? 'hover' : 'rest'); });
+        grid.appendChild(it);
+        if (on) f.set('hover');
+      });
+      c.appendChild(grid);
     } else {
       c.appendChild(document.getElementById('t-' + this.route).content.cloneNode(true));
       $$('.ac', c).forEach(function (n) { Counter.mount(n); });
@@ -2188,16 +2236,17 @@ Finder.prototype = {
     var first = c.firstElementChild;
     if (first && motionOK() && first.animate) first.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
   },
-  select: function (id) {
+  select: function (id, focus) {
     var self = this;
     this.sel = id;
     $$('[data-id]', this.content).forEach(function (n) {
       var on = n.dataset.id === id;
       n.classList.toggle('sel', on);
-      n.setAttribute('aria-selected', String(on));
       var f = self.folders && self.folders[n.dataset.id];
       if (f && f.state !== 'open') f.set(on || n.matches(':hover') ? 'hover' : 'rest');
-      if (on && n.scrollIntoView) n.scrollIntoView({ block: 'nearest' });
+      if (!on) return;
+      n.scrollIntoView({ block: 'nearest' });
+      if (focus) n.focus({ preventScroll: true });
     });
   },
   search: function (q) {
@@ -2219,22 +2268,26 @@ Finder.prototype = {
     if (o.url !== false && WM.active === this.win) Router.push(route);
     if (hadQuery) this.content.focus({ preventScroll: true });
   },
-  back: function () {
-    if (!this.canBack()) return;
+  /* one step through this window's own history */
+  step: function (by) {
     var from = this.route;
     this.clearSearch();
-    this.idx--;
+    this.idx += by;
     this.sel = null;
     this.render();
-    if (!this.route && from) this.select(from);
+    if (!this.route && from) this.select(from, this.content === document.activeElement);
+  },
+  back: function () {
+    if (!this.canBack()) return;
+    if (this.query) { this.clearSearch(); this.sel = null; this.render(); return; }
+    /* let the browser go back when it is the same step, so its Back button stays in line */
+    if (WM.active === this.win && Router.cameFrom(this.hist[this.idx - 1])) { history.back(); return; }
+    this.step(-1);
     if (WM.active === this.win) Router.replace(this.route);
   },
   forward: function () {
     if (!this.canFwd()) return;
-    this.clearSearch();
-    this.idx++;
-    this.sel = null;
-    this.render();
+    this.step(1);
     if (WM.active === this.win) Router.replace(this.route);
   },
   up: function () {
@@ -2245,8 +2298,6 @@ Finder.prototype = {
   },
   onClick: function (e) {
     var self = this;
-    var go = e.target.closest('[data-go]');
-    if (go) { e.preventDefault(); this.go(go.dataset.go); return; }
     var it = e.target.closest('[data-id]');
     if (!it) { if (this.isItemsView() && !e.target.closest('a')) this.select(null); return; }
     if (this.opening) return;
@@ -2254,12 +2305,10 @@ Finder.prototype = {
     this.select(id);
     var f = this.folders[id];
     Haptic(10);
-    if (f && motionOK()) {
-      f.set('open', small() ? 0.5 : 0.62);
-      this.opening = setTimeout(function () { self.opening = 0; self.go(id); }, 360);
-    } else {
-      this.opening = setTimeout(function () { self.opening = 0; self.go(id); }, motionOK() ? 90 : 0);
-    }
+    if (!motionOK()) { this.go(id); return; }
+    f.set('open', small() ? 0.5 : 0.62);
+    /* the window may be closed or put away while the folder is still opening */
+    this.opening = setTimeout(function () { self.opening = 0; if (!self.win.closing && self.win.state !== 'min') self.go(id); }, 360);
   },
   onContext: function (e) {
     var self = this;
@@ -2288,23 +2337,19 @@ Finder.prototype = {
     if (!items.length) return;
     var ids = items.map(function (s) { return s.id; });
     var i = ids.indexOf(this.sel), k = e.key, n = null;
-    var cols = 1;
-    {
-      var g = $('.f-grid', this.content);
-      if (g) cols = getComputedStyle(g).gridTemplateColumns.split(' ').length;
-    }
+    var cols = getComputedStyle($('.f-grid', this.content)).gridTemplateColumns.split(' ').length;
     if (k === 'ArrowRight') n = i < 0 ? 0 : Math.min(ids.length - 1, i + 1);
     else if (k === 'ArrowLeft') n = i < 0 ? 0 : Math.max(0, i - 1);
     else if (k === 'ArrowDown') n = i < 0 ? 0 : Math.min(ids.length - 1, i + cols);
     else if (k === 'ArrowUp') n = i < 0 ? 0 : Math.max(0, i - cols);
     else if (k === 'Home') n = 0;
     else if (k === 'End') n = ids.length - 1;
-    else if (k === 'Enter' && this.sel) { e.preventDefault(); this.go(this.sel); return; }
+    else if (k === 'Enter' && this.sel && !e.target.closest('[data-id]')) { e.preventDefault(); this.go(this.sel); return; }
     else if (k.length === 1 && /\w/.test(k)) {
       var m = items.filter(function (s) { return s.name.toLowerCase().charAt(0) === k.toLowerCase(); })[0];
       if (m) n = ids.indexOf(m.id);
     }
-    if (n !== null) { e.preventDefault(); this.select(ids[n]); }
+    if (n !== null) { e.preventDefault(); this.select(ids[n], true); }
   }
 };
 
@@ -2370,8 +2415,7 @@ function resolve(q) {
     if (t === id || (t.length >= 3 && id.indexOf(t) === 0)) return { route: id };
   }
   for (var k in ALIAS) if (ALIAS[k].indexOf(t) >= 0) return { route: k };
-  var needle = q.toLowerCase().trim();
-  var hits = SECTIONS.filter(function (s) { return (s.name + ' ' + TEXT[s.id]).toLowerCase().indexOf(needle) >= 0; });
+  var hits = matching(q);
   if (hits.length === 1) return { route: hits[0].id };
   return { route: '', query: q.trim() };
 }
@@ -2532,7 +2576,7 @@ var Desk = {
         { label: 'New Window', action: function () { new Finder('', { from: Stage.shown ? Stage.box() : null }); } },
         { sep: 1 },
         { label: 'Appearance', sub: function () {
-          return ['light', 'dark', 'auto'].map(function (t) { return { label: cap(t), checked: S.theme === t, action: function () { set('theme', t); } }; });
+          return ['light', 'dark', 'auto'].map(function (t) { return { label: cap(t), checked: Theme.pref === t, action: function () { Theme.set(t); } }; });
         } }
       ], e.clientX, e.clientY);
     });
@@ -2542,8 +2586,8 @@ var Desk = {
 /* =========================================================
    Pointer (mouse and trackpad only; touch keeps the system's)
    ========================================================= */
-var HL = '.tb-btn:not(:disabled), .side-i, .doc a, .light, .pb-act, .pb.has-text .pb-send, .credit';
-var BEAM = 'input, .pb-field, .stage-q, .doc p, .doc h1, .doc h2, .doc .lede, .row .k, .row span.v, .entry .t, .entry .s, .chips .chip, .f-empty';
+var HL = '.tb-btn:not(:disabled), .side-i, .doc a, .gha-btn, .light, .pb-act, .pb.has-text .pb-send, .credit';
+var BEAM = 'input, .pb-field, .stage-q, .doc p, .doc h1, .doc h2, .doc .lede, .row .k, .row span.v, .entry .t, .entry .s, .chips .chip, .f-empty, .iw-hi h1, .iw-hi p';
 var Cursor = {
   init: function () {
     if (!mq('(hover: hover) and (pointer: fine)').matches) return;
@@ -2559,12 +2603,13 @@ var Cursor = {
       self.px = e.clientX; self.py = e.clientY;
       if (self.hidden) { self.x = self.px; self.y = self.py; }
       self.hidden = false;
+      self.moved = performance.now();
       self.pick(e.target);
       self.kick();
     }, { passive: true });
     document.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') { self.down = true; self.kick(); } }, true);
     document.addEventListener('pointerup', function () { self.down = false; self.kick(); }, true);
-    document.addEventListener('scroll', function () { self.kick(); }, true);
+    document.addEventListener('scroll', function () { self.moved = performance.now(); self.kick(); }, true);
     root.addEventListener('mouseleave', function () { self.hidden = true; self.kick(); });
     window.addEventListener('blur', function () { self.hidden = true; self.kick(); });
   },
@@ -2575,7 +2620,7 @@ var Cursor = {
     var hl = t.closest(HL);
     if (hl) {
       this.mode = 'hl'; this.target = hl;
-      var cs = getComputedStyle(hl.tagName === 'TR' ? hl.firstElementChild : hl);
+      var cs = getComputedStyle(hl);
       var inline = hl.tagName === 'A' && !!hl.closest('.doc, .stage');
       this.pad = hl.classList.contains('light') ? 5 : inline ? 4 : 0;
       this.rad = hl.classList.contains('light') ? 11 : inline ? 6 : (parseFloat(cs.borderTopLeftRadius) || 8);
@@ -2591,6 +2636,8 @@ var Cursor = {
     this.raf = requestAnimationFrame(function () { self.raf = 0; self.step(); });
   },
   step: function () {
+    /* the control under the pointer went away: look again at what is there now */
+    if (!this.hidden && this.target && !this.target.isConnected) this.pick(document.elementFromPoint(this.px, this.py));
     var m = this.hidden ? 'off' : this.mode, tw, th, tr, tx, ty, to = 1;
     if (m === 'hl' && this.target && this.target.isConnected) {
       var r = this.target.getBoundingClientRect(), p = this.pad;
@@ -2616,7 +2663,7 @@ var Cursor = {
     s.transform = 'translate3d(' + (this.x - this.w / 2).toFixed(2) + 'px,' + (this.y - this.h / 2).toFixed(2) + 'px,0)';
     this.el.className = m === 'hl' ? 'hl' : m === 'beam' ? 'beam' : '';
     var moving = Math.abs(tx - this.x) > 0.1 || Math.abs(ty - this.y) > 0.1 || Math.abs(tw - this.w) > 0.1 ||
-      Math.abs(th - this.h) > 0.1 || Math.abs(to - this.o) > 0.01 || m === 'hl';
+      Math.abs(th - this.h) > 0.1 || Math.abs(to - this.o) > 0.01 || (m === 'hl' && performance.now() - this.moved < 1200);
     if (moving) this.kick();
   }
 };
@@ -2651,8 +2698,9 @@ var resizeT;
 window.addEventListener('resize', function () {
   clearTimeout(resizeT);
   resizeT = setTimeout(function () { WM.fit(); }, 150);
+  Menu.close();
 });
-onMq(mqSmall, function () { Menu.close(); });
+window.addEventListener('blur', function () { Menu.close(); });
 
 /* =========================================================
    Intro: sending "Everything..." piles up windows, the last
@@ -2670,7 +2718,7 @@ var Intro = {
     var self = this;
     var lights = '<div class="lights"><button class="light l-close" type="button" aria-label="Close all windows">' + LIGHT_X + '</button>' +
       '<span class="light l-min"></span><span class="light l-zoom"></span></div>';
-    var el = this.el = h('<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introHi" tabindex="-1"></div>');
+    var el = this.el = h('<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introHi"></div>');
     SECTIONS.slice().reverse().forEach(function (s, i) {
       var w = h('<div class="iw" aria-hidden="true" style="--i:' + i + '"><div class="iw-bar">' + s.name + '</div><div class="iw-body" inert></div>' + lights + '</div>');
       $('.l-close', w).tabIndex = -1;
@@ -2678,14 +2726,9 @@ var Intro = {
       el.appendChild(w);
     });
     el.appendChild(h('<div class="iw" style="--i:' + SECTIONS.length + '"><div class="iw-bar">' + OWNER + '</div>' + lights +
-      '<div class="iw-body iw-hi"><h1 id="introHi">Hello!</h1>' +
-      '<p>My name is Lucian Lonsdale. I’m a student in the MAcc program at Baylor University, on the CPA track, and I’m heading into public accounting with an audit internship from January to March 2027.</p>' +
-      '<p>I worked in custom home building throughout college. I built cost estimation models, wrote SOPs and set up operational systems. I also volunteered preparing and reviewing more than 20 tax returns.</p>' +
-      '<p>I build software too, from market research tools to quant finance interview games. For small businesses, I build automations that take repetitive work off the owner’s plate.</p>' +
-      '<p>In my spare time I enjoy learning new things, researching compounds, trading stocks, options and crypto (on hiatus), writing, hiking, and working out.</p>' +
-      '<p>In my career I want to do something with a net positive benefit, not only for me but for the world.</p>' +
-      '<p>I’m always looking for new opportunities and connections, and I’m happy to talk about accounting, markets, construction, or building systems.</p>' +
-      '</div></div>'));
+      '<div class="iw-body iw-hi" tabindex="0"></div></div>'));
+    var body = $('.iw-hi', el);
+    body.appendChild(document.getElementById('t-intro').content.cloneNode(true));
     el.addEventListener('click', function (e) {
       if (e.target.closest('.lights')) { Haptic(); self.close(); }
     });
@@ -2697,8 +2740,7 @@ var Intro = {
     Stage.set(false);
     $('#desktop').inert = true;
     document.body.appendChild(el);
-    el.focus({ preventScroll: true });
-    var body = $('.iw-hi', el);
+    body.focus({ preventScroll: true });
     this.more = function () { body.classList.toggle('more', body.scrollHeight - body.scrollTop - body.clientHeight > 8); };
     body.addEventListener('scroll', this.more, { passive: true });
     window.addEventListener('resize', this.more);
@@ -2742,7 +2784,7 @@ else Prompt.resume();
 <!-- Vercel Web Analytics: the script only exists on the Vercel deployment, so GitHub Pages skips it -->
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  if (!/github\.io$/.test(location.hostname)) {
+  if (!/github\.io$|^localhost$/.test(location.hostname)) {
     var vs = document.createElement('script'); vs.defer = true; vs.src = '/_vercel/insights/script.js'; document.head.appendChild(vs);
   }
 </script>
