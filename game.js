@@ -500,6 +500,10 @@
       var i, k; box(g, x - 20, y - 13, 40, 6, '#5b4a86', '#8f7ac4', '#3a2d5e'); [-18, 15].forEach(function (d) { K.px(g, x + d, y - 7, 3, 7, '#3a2d5e'); });
       [-18, 1].forEach(function (d, n) { box(g, x + d, y - 31, 17, 14, '#1b1e2c', '#4a5267', '#0c0e16'); K.px(g, x + d + 2, y - 29, 13, 10, '#0f1a2c'); K.px(g, x + d + 7, y - 17, 3, 4, '#4a5267'); for (i = 0; i < 6; i++) { k = 2 + Math.round((Math.sin(t * 1.4 + i * 0.9 + n * 2) + 1) * 3); K.px(g, x + d + 2 + i * 2, y - 19 - k, 1, k, n ? '#ffd257' : i % 3 ? '#4dffa6' : '#ff8a80'); } });
       K.px(g, x - 6, y - 15, 12, 2, '#cfe3ff');
+      /* an office chair, pulled up to it with its back to us */
+      K.px(g, x - 7, y + 3, 15, 2, 'rgba(20,16,40,.3)'); K.px(g, x - 1, y - 3, 3, 6, INK); K.px(g, x, y - 3, 1, 6, '#8d99b3'); K.px(g, x - 7, y + 1, 15, 2, INK); K.px(g, x - 6, y + 1, 13, 1, '#6d7689'); [-7, -1, 5].forEach(function (d) { K.px(g, x + d, y + 2, 3, 3, INK); K.px(g, x + d + 1, y + 3, 1, 1, '#8d99b3'); });
+      K.px(g, x - 9, y - 9, 3, 6, INK); K.px(g, x + 7, y - 9, 3, 6, INK); K.px(g, x - 9, y - 9, 2, 1, '#6d7689'); K.px(g, x + 8, y - 9, 2, 1, '#6d7689'); K.px(g, x - 8, y - 5, 17, 4, INK); K.px(g, x - 7, y - 4, 15, 2, '#8f2f3c');
+      K.px(g, x - 6, y - 19, 13, 14, INK); K.px(g, x - 7, y - 17, 15, 11, INK); K.px(g, x - 5, y - 18, 11, 12, '#c94c47'); K.px(g, x - 6, y - 16, 13, 9, '#c94c47'); K.px(g, x - 5, y - 18, 11, 1, '#f08a7c'); K.px(g, x - 6, y - 16, 1, 9, '#e0685e'); K.px(g, x + 6, y - 16, 1, 9, '#9c3038'); K.px(g, x - 5, y - 7, 11, 1, '#9c3038'); K.px(g, x - 3, y - 13, 7, 1, '#9c3038'); K.px(g, x - 3, y - 10, 7, 1, '#9c3038');
     },
     shop: function (g, x, y, t) {
       box(g, x - 20, y - 36, 40, 21, '#c98a4c', '#e0b987', '#8f541c'); for (var i = 0; i < 24; i++) K.px(g, x - 17 + i % 8 * 5, y - 33 + (i / 8 | 0) * 6, 1, 1, '#8f541c');
