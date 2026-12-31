@@ -533,6 +533,10 @@ html:not(.js) .credit { position: static; transform: none; }
 .js .g8 { position: absolute; inset: 0; overflow: hidden; background: var(--win-solid); }
 .g8 canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; opacity: 0; transition: opacity .35s ease; }
 .g8 canvas.on { opacity: 1; }
+.g8-go { position: absolute; border-radius: 3px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background .15s; }
+.g8-go:hover { background: rgb(255 255 255 / .2); }
+.g8-go:active { background: rgb(0 0 0 / .18); }
+.g8-go:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 html:not(.js) #t-redacted { display: none; }
 .g8 a { position: absolute; right: 16px; bottom: 12px; font-size: 11px; color: rgb(255 255 255 / .75); text-shadow: 0 1px 2px rgb(0 0 0 / .7); }
 
@@ -830,7 +834,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   .js :is(html, body, #desktop, .desk, #winLayer, .window, .f-main, .f-content), .js { position: static !important; display: block !important; width: auto !important; height: auto !important; overflow: visible !important; }
   .js .window::before, .js .window::after { display: none; }
   .js .window { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .js :is(.window.inactive, .window.is-min, .f-side, .f-toolbar, .lights, .rz, .stage.away, #cursor, #intro, .gha, .dl, .gm, .gm-start) { display: none !important; }
+  .js :is(.window.inactive, .window.is-min, .f-side, .f-toolbar, .lights, .rz, .stage.away, #cursor, #intro, .gha, .dl, .gm, .g8-go) { display: none !important; }
   .ac-vis { display: none; }
   .ac .sr { position: static; clip: auto; overflow: visible; }
   .js .g8 { position: relative; height: 6in; }
@@ -1668,10 +1672,6 @@ var Billboard = (function () {
     back: HAT.concat(['..kkkkkkkkkkkk..', '..kKkkKkkkKkkk..', '..kkKkkkKkkkkk..', '..zkkkkkkkkkkz..', '...kkkkkkkkkk...', '.....szzzzs.....']),
     side: ['......12222.....', '....1122222233..', '...112222222233.', '...122222222333.', '..1222222222333.', '11112222222233..', '..zzzzzzkkkkkk..', '..swesssszkkk...', '..swesssszkkk...', '.sssssssszkkk...', '..smmssssskk....', '...zssssszz.....']
   };
-  /* the same heads without a hard hat */
-  var HAIR = ['................', '.....kkkkkk.....', '...kkkKKKkkkk...', '..kkkKKkkkkkkk..', '..kkkkkkkkkkkk..', '..kkkkkkkkkkkk..'], SIDE_HAIR = HAIR.slice(0, 5).concat(['..kssskkkkkkkk..']), BARE = {};
-  Object.keys(HEAD).forEach(function (n) { BARE[n] = (n === 'side' ? SIDE_HAIR : HAIR).concat(HEAD[n].slice(6)); if (n !== 'back') BARE[n][6] = BARE[n][6].replace(/z/g, 's'); });
-  var LENS = { front: ['................', '................', '...g..gggg..g...', '................', '...gggg..gggg...'], side: ['................', '................', '.....gggg.......', '................', '..gggg..........'] };
   /* capitals are the vest, the shirt and the belt; q is the middle of the trousers */
   var TORSO = {
     back: ['..Vvvvvvvx..', '.VvvvvvvvvX.', '.VyvvvvvvYX.', '.VyvvvvvvYX.', '.VyvvvvvvYX.', '.yyyyyyyyYY.', '.VvvvvvvvvX.', '.bbbbddbbbb.', '.PqqqqqqqqQ.', '.PqqqqqqqqQ.'],
@@ -1710,11 +1710,11 @@ var Billboard = (function () {
     var ex = (x0 + x1) / 2 - dy / len * bend, ey = (y0 + y1) / 2 + dx / len * bend;
     line(x0, y0, ex, ey, w); line(ex, ey, x1, y1, w); settle(ramp);
   }
-  function hand(p, ramp) { for (var a = -1; a < 2; a++) for (var b = -1; b < 2; b++) dot(p[0] + a, p[1] + b, 1); settle(ramp || GLOVE); }
-  function boot(p, view, ramp) {
+  function hand(p) { for (var a = -1; a < 2; a++) for (var b = -1; b < 2; b++) dot(p[0] + a, p[1] + b, 1); settle(GLOVE); }
+  function boot(p, view) {
     var l = view === 'side' ? -3 : -2;
     for (var a = l; a < 2; a++) for (var b = -3; b < 0; b++) if (b > -3 || a > l) dot(p[0] + a, p[1] + b, 1);
-    settle(ramp || BOOT);
+    settle(BOOT);
   }
   function hammer(p, ang) {
     var s = Math.sin(ang), c = -Math.cos(ang), i, j;
@@ -1726,15 +1726,12 @@ var Billboard = (function () {
     var i, v = o.view, bob = o.bob || 0, lean = o.lean || 0, hip = -9 + bob, sh = hip - 7;
     for (i = 0; i < body.length; i++) body[i] = 0;
     var feet = o.feet || [[-3, 0], [3, 0]], hands = o.hands, wide = v === 'side' ? 1 : 5;
-    function arm(n) { limb(lean + (n ? wide : -wide), sh, hands[n][0], hands[n][1], (o.bend || [2, -2])[n], 3, ink.arm); if (o.hammer && o.hammer[0] === n) hammer(hands[n], o.hammer[1]); hand(hands[n], ink.glove); }
+    function arm(n) { limb(lean + (n ? wide : -wide), sh, hands[n][0], hands[n][1], (o.bend || [2, -2])[n], 3, ink.arm); if (o.hammer && o.hammer[0] === n) hammer(hands[n], o.hammer[1]); hand(hands[n]); }
     if (v === 'side') arm(1);
-    [0, 1].forEach(function (n) { limb(n ? 2 : -2, hip, feet[n][0], feet[n][1] - 3, (o.knee || [0, 0])[n], 3, ink.leg); boot(feet[n], v, ink.boot); });
-    stamp((ink.body || TORSO)[v], Math.round(lean * 0.5) - 6, hip - 9, ink); settle();
+    [0, 1].forEach(function (n) { limb(n ? 2 : -2, hip, feet[n][0], feet[n][1] - 3, (o.knee || [0, 0])[n], 3, ink.leg); boot(feet[n], v); });
+    stamp(TORSO[v], Math.round(lean * 0.5) - 6, hip - 9, ink); settle();
     if (v !== 'side' && !o.over) { arm(0); arm(1); }
-    var face = o.head || v;
-    stamp((ink.hair ? BARE : HEAD)[face], lean - 8, hip - 20 + (o.nod || 0), ink, o.flip);
-    if (ink.glasses && face !== 'back') stamp(LENS[face === 'side' ? 'side' : 'front'], lean - 8, hip - 15 + (o.nod || 0), { g: '#6d7689' }, o.flip);
-    settle();
+    stamp(HEAD[o.head || v], lean - 8, hip - 20 + (o.nod || 0), ink, o.flip); settle();
     if (v === 'side') arm(0); else if (o.over) { arm(0); arm(1); }
     sprite.g.clearRect(0, 0, BW, BH);
     for (i = 0; i < body.length; i++) if (body[i]) { sprite.g.fillStyle = body[i]; sprite.g.fillRect(i % BW, (i / BW) | 0, 1, 1); }
@@ -1764,25 +1761,33 @@ var Billboard = (function () {
     E: [127, 127, 96, 124, 124, 96, 96, 127, 127], R: [126, 127, 99, 99, 127, 126, 108, 102, 99], C: [62, 127, 99, 96, 96, 96, 99, 127, 62],
     O: [62, 127, 99, 99, 99, 99, 99, 127, 62], S: [62, 127, 99, 112, 62, 7, 99, 127, 62], T: [127, 127, 28, 28, 28, 28, 28, 28, 28],
     I: [7, 7, 7, 7, 7, 7, 7, 7, 7], H: [99, 99, 99, 127, 127, 99, 99, 99, 99], K: [99, 102, 108, 120, 112, 120, 108, 102, 99],
-    B: [126, 127, 99, 126, 126, 99, 99, 127, 126], A: [62, 127, 99, 99, 127, 127, 99, 99, 99], P: [126, 127, 99, 99, 127, 126, 96, 96, 96],
-    M: [99, 119, 127, 127, 107, 99, 99, 99, 99], Y: [99, 99, 99, 54, 62, 28, 28, 28, 28], '!': [7, 7, 7, 7, 7, 2, 0, 7, 7], ':': [0, 0, 3, 3, 0, 0, 3, 3, 0], ' ': [0]
+    B: [126, 127, 99, 126, 126, 99, 99, 127, 126], A: [62, 127, 99, 99, 127, 127, 99, 99, 99], ':': [0, 0, 3, 3, 0, 0, 3, 3, 0], ' ': [0],
+    Y: [99, 99, 99, 54, 62, 28, 28, 28, 28], G: [62, 127, 99, 96, 111, 111, 99, 127, 62], '?': [62, 127, 99, 7, 14, 28, 0, 28, 28]
   };
-  var WIDE = { I: 3, ':': 2, ' ': 3, '!': 3 }, SW = HALF * 2 + 1, SH = BOARD + LAMPS;
+  var WIDE = { I: 3, ':': 2, ' ': 3 }, SW = HALF * 2 + 1, SH = BOARD + LAMPS;
   /* each letter is its own piece, so it stays crisp when the sign tilts: a shade, the letter,
      then the light along its top edge, standing off the panel */
-  function spell(list, text, y, z) {
-    z = z || 1;
-    var all = text.split(''), x = Math.round((SW - all.reduce(function (n, ch) { return n + ((WIDE[ch] || 7) + 1) * z; }, -z)) / 2);
+  function spell(list, text, y, inks) {
+    var all = text.split(''), x = Math.round((SW - all.reduce(function (n, ch) { return n + (WIDE[ch] || 7) + 1; }, -1)) / 2);
     all.forEach(function (ch) {
-      var n = WIDE[ch] || 7, l = layer(n * z + 2, 9 * z + 2);
+      var n = WIDE[ch] || 7, l = layer(n + 2, 11);
       function on(b, r) { return r >= 0 && FONT[ch][r] >> (n - 1 - b) & 1; }
-      [[2, '#c47a17'], [1, '#9a5a12'], [0, '#2c1e1c']].forEach(function (pass) {
-        for (var r = 0; r < FONT[ch].length; r++) for (var b = 0; b < n; b++) if (on(b, r)) { px(l.g, b * z + pass[0], r * z + pass[0], z, z, pass[1]); if (!pass[0] && !on(b, r - 1)) px(l.g, b * z, r * z, z, 1, '#5b4037'); }
+      [[2, inks[0]], [1, inks[1]], [0, inks[2]]].forEach(function (pass) {
+        for (var r = 0; r < FONT[ch].length; r++) for (var b = 0; b < n; b++) if (on(b, r)) px(l.g, b + pass[0], r + pass[0], 1, 1, !pass[0] && !on(b, r - 1) ? inks[3] : pass[1]);
       });
-      if (ch !== ' ') list.push({ l: l, x: x, y: y, mid: x + n * z / 2 });
-      x += (n + 1) * z;
+      if (ch !== ' ') list.push({ l: l, x: x, y: y, mid: x + n / 2 });
+      x += n + 1;
     });
     return list;
+  }
+  /* the START button: a green block standing off the board */
+  var KEY = { x: HALF - 33, y: LAMPS + 27, w: 67, h: 21 };
+  function key(g) {
+    var x = KEY.x, y = KEY.y, w = KEY.w, h = KEY.h, i;
+    px(g, x + 3, y + h, w - 3, 3, '#b9781c'); px(g, x + w, y + 3, 3, h - 1, '#b9781c');
+    px(g, x + 1, y, w - 2, h, INK); px(g, x, y + 1, w, h - 2, INK); px(g, x + 2, y + 1, w - 4, h - 2, '#176238'); px(g, x + 1, y + 2, w - 2, h - 4, '#176238');
+    for (i = 0; i < h - 6; i++) px(g, x + 2, y + 2 + i, w - 4, 1, i < 5 ? '#38b46c' : i < 10 ? '#2da35f' : '#239052');
+    px(g, x + 2, y + 1, w - 4, 1, '#a6f0c0'); px(g, x + 1, y + 2, 1, h - 7, '#7fdca2'); px(g, x + w - 2, y + 2, 1, h - 7, '#1c7a46');
   }
   function signFace(lit, day) {
     var f = layer(SW, SH), g = f.g, T = LAMPS, x, y, i;
@@ -1812,7 +1817,8 @@ var Billboard = (function () {
     });
     for (i = 0; i < 4; i++) px(g, i % 2 ? SW - 5 : 4, T + (i < 2 ? 12 : BOARD - 13), 1, 1, '#a9661a');
     if (!lit) tint(f, '#1b2466', (1 - day) * 0.45);
-    return f;
+    var asks = layer(SW, SH); asks.g.drawImage(f.c, 0, 0); key(asks.g);
+    return { asks: asks, bare: f };
   }
   function signSide() {
     var f = layer(SW, SH), g = f.g, x, y;
@@ -1825,11 +1831,10 @@ var Billboard = (function () {
   }
   /* turned about the left nail. Moving whole columns, then whole rows, keeps every pixel */
   var PAD = 34, spare = layer(SW + PAD * 2, SH + PAD * 2);
-  var WORDS = {
-    start: spell(spell([], 'PRESS TO', LAMPS + 14), 'START', LAMPS + 27, 2),
-    end: spell(spell([], 'YOU MADE IT', LAMPS + 18), 'TO THE END!', LAMPS + 33),
+  var DARK = ['#c47a17', '#9a5a12', '#2c1e1c', '#5b4037'], WORDS = {
+    asks: spell(spell([], 'READY TO BEGIN?', LAMPS + 14, DARK), 'START', LAMPS + 32, ['#1c7a46', '#0f4d2a', '#ffffff', '#ffffff']),
     /* what it says if the game can't be loaded */
-    wait: spell(spell(spell([], 'UNDER', LAMPS + 12), 'CONSTRUCTION:', LAMPS + 24), 'CHECK BACK SOON', LAMPS + 38)
+    bare: spell(spell(spell([], 'UNDER', LAMPS + 12, DARK), 'CONSTRUCTION:', LAMPS + 24, DARK), 'CHECK BACK SOON', LAMPS + 38, DARK)
   };
   function tilt(from, to, slope, letters) {
     var i, px0 = HALF - NAIL, py0 = LAMPS + 5;
@@ -2117,7 +2122,7 @@ var Billboard = (function () {
      ======================================================= */
   function mount(el, leave) {
     var cv = $('canvas', el), g = cv.getContext('2d'), W = 0, H, G, cx, top, t = 0, last = 0, ticked = -1, slot;
-    var back, city, front, stage, ladders, s, e, clouds, face, dim, side, plane, made, unit = 1;
+    var back, city, front, stage, ladders, s, e, clouds, face, dim, side, plane, made, unit = 1, says = 'asks', go = null;
     var a = layer(spare.w, spare.h), b = layer(spare.w, spare.h), c = layer(spare.w, spare.h), leaned = null;
     var FEET = 24, rise = TALL - FEET;
     /* the story, in seconds */
@@ -2134,11 +2139,9 @@ var Billboard = (function () {
       cv.style.width = W * z / d + 'px'; cv.style.height = H * z / d + 'px';
       cx = Math.round(W / 2);
       G = H - Math.round(clamp((H - 150) * 0.4, 30, 62));
-      top = G - TALL; unit = z / d;
-      build(); seat();
+      top = G - TALL; unit = z / d; leaned = null;
+      build();
     }
-    /* the START button hangs under the sign */
-    function seat() { if (el.place && W) el.place(cx, top + BOARD + 25, unit); }
     /* everything that stays still is drawn once, for this hour and this weather */
     function build() {
       slot = minutes(); e = shade = around(); plane = jet(e);
@@ -2243,7 +2246,7 @@ var Billboard = (function () {
     }
 
     function draw() {
-      var i, k, x, y, q, done = el.finale, words = WORDS[done ? 'end' : el.failed ? 'wait' : 'start'], since = done ? -1 : t - fall, hitAt = done ? -1 : (t - ready) / HIT, hits = Math.floor(hitAt), v = hitAt - hits;
+      var i, k, x, y, q, since = t - fall, hitAt = (t - ready) / HIT, hits = Math.floor(hitAt), v = hitAt - hits;
       if (slot !== minutes()) build();
       g.drawImage(back.c, 0, 0);
       s.stars.forEach(function (n) { q = Math.sin(t * 1.7 + n[2] * 40); if (q > -0.5) px(g, n[0], n[1], 1, 1, q > 0.6 ? '#ffffff' : '#a9a6e0'); });
@@ -2265,9 +2268,9 @@ var Billboard = (function () {
 
       /* the sign: it jolts with each blow, hangs on for a moment, then drops and swings */
       var struck = hits >= 0 && hits < 3 && v > 0.62, jolt = struck ? Math.exp(-(v - 0.62) * 22) : 0;
-      k = since < 0 ? (t > crack && !done ? Math.sin(t * 60) * 0.006 : jolt * 0.014) : 0.175 * (1 - Math.exp(-1.35 * since) * Math.cos(6.4 * since)) + Math.sin(t * 1.5) * 0.004 * clamp(e.wind / 14, 0, 2.5) * part01(since, 2, 4);
+      k = since < 0 ? (t > crack ? Math.sin(t * 60) * 0.006 : jolt * 0.014) : 0.175 * (1 - Math.exp(-1.35 * since) * Math.cos(6.4 * since)) + Math.sin(t * 1.5) * 0.004 * clamp(e.wind / 14, 0, 2.5) * part01(since, 2, 4);
       k = Math.round(k * 250) / 250;
-      if (k !== leaned) { leaned = k; tilt(side, a, k); tilt(face, b, k, words); if (dim !== face) tilt(dim, c, k, words); }
+      if (k !== leaned) { leaned = k; tilt(side, a, k); tilt(face[says], b, k, WORDS[says]); if (dim !== face) tilt(dim[says], c, k, WORDS[says]); seat(); }
       var bx = cx - HALF - PAD, by = top - LAMPS - PAD + (jolt > 0.4 ? 1 : 0), slant = k;
       for (i = DEPTH; i > 0; i--) g.drawImage(a.c, bx + i, by + Math.round(i * 0.75));
       var off = e.lit && (since > 0 && since < 1.5 && Math.sin(since * 47) * Math.sin(since * 13) > 0.1 || since > 3 && t % 5.3 < 0.09);
@@ -2275,9 +2278,8 @@ var Billboard = (function () {
       if (e.snow && since < 0) for (i = -HALF; i <= HALF; i++) px(g, cx + i, top - 1 - Math.round(e.snow * 1.5 + hash(i >> 2) * 1.2), 1, 4, '#f7faff');
       var nail = function (x, y) { px(g, x - 2, y - 2, 5, 5, INK); px(g, x - 1, y - 1, 3, 3, '#aab4c8'); px(g, x - 1, y - 1, 2, 1, '#ffffff'); px(g, x + 1, y + 1, 1, 1, '#5e677e'); };
       nail(cx - NAIL, top + 5);
-      if (t < crack || done) nail(cx + NAIL - (done ? 2 : clamp(hits + (v > 0.62 ? 1 : 0), 0, 2)), top + 5);
+      if (t < crack) nail(cx + NAIL - clamp(hits + (v > 0.62 ? 1 : 0), 0, 2), top + 5);
       else { var hole = onSign(NAIL * 2, 0, slant); px(g, hole[0] - 1, hole[1] - 1, 3, 3, '#4a2a14'); px(g, hole[0], hole[1], 1, 1, INK); px(g, hole[0] + 2, hole[1] + 1, 3, 1, '#8a5418'); px(g, hole[0] - 3, hole[1] + 2, 2, 1, '#8a5418'); }
-      if (done) { cheer(done); weather(since); return; }
       g.drawImage(ladders.c, 0, 0);
 
       /* the one who holds: hands on the frame, whatever the frame does */
@@ -2355,21 +2357,23 @@ var Billboard = (function () {
       }
     }
 
-    /* the end of the game: the crew on top of the finished sign */
-    function cheer(crew) {
-      crew.forEach(function (ink, n) {
-        var lead = n === crew.lead, spot = lead ? 0 : n < crew.lead || crew.lead === 0 && n === 1 ? -36 : 36, u = t * (lead ? 5 : 4) + n * 1.9, jump = motionOK() ? Math.abs(Math.sin(u)) * (lead ? 9 : 4) : 0, wave = Math.round(Math.sin(t * 15 + n) * 2);
-        man(g, cx + spot, top - jump, ink, { view: 'front', head: jump > 6 ? 'shock' : 'front', over: true, hands: [[-10, -27 + wave], [10, -27 - wave]], bend: [-3, 3], feet: [[-3, jump > 3 ? -2 : 0], [3, 0]] });
-      });
-      for (var i = 0; i < W / 2; i++) { var y = (t * (26 + i % 7 * 7) + hash(i) * H * 1.4) % (H + 30) - 10; px(g, hash(i + 0.3) * W + Math.sin(t * 2.4 + i) * 5, y, Math.sin(t * 7 + i) > 0 ? 3 : 1, 2, ['#ffd257', '#ff7f6e', '#8fe3b0', '#9cc4f5', '#ffffff', '#c9a2ff'][i % 6]); }
+    /* a real button over the painted one, turned the same way about the same nail */
+    function seat() {
+      if (!go || !W) return;
+      var x = KEY.x - HALF + NAIL, y = KEY.y - LAMPS - 5, k = leaned || 0;
+      go.style.cssText = 'left:' + (cx - NAIL + x) * unit + 'px;top:' + (top + 5 + y) * unit + 'px;width:' + KEY.w * unit + 'px;height:' + KEY.h * unit + 'px;transform-origin:' + -x * unit + 'px ' + -y * unit + 'px;transform:matrix(1,' + k + ',' + -k * LEAN + ',1,0,0)';
     }
     /* the game waits in its own file, so the rest of the site doesn't carry it */
     function game() {
-      if (!el.isConnected) return;
-      if (window.Maze) { window.Maze.ready(el, KIT, leave); seat(); return; }
+      if (!el.isConnected || go) return;
+      if (window.Maze) {
+        go = h('<button type="button" class="g8-go"><span class="sr">Start</span></button>');
+        go.addEventListener('click', function () { if (el.resting) return; go.remove(); go = null; window.Maze.start(el, leave); });
+        el.appendChild(go); seat(); return;
+      }
       var f = document.createElement('script'); f.src = 'game.js';
       f.onload = game;
-      f.onerror = function () { f.remove(); el.failed = true; el.redo(); };
+      f.onerror = function () { f.remove(); says = 'bare'; leaned = null; if (W) draw(); };
       document.head.appendChild(f);
     }
     function start() {
@@ -2377,7 +2381,7 @@ var Billboard = (function () {
       size();
       if (window.ResizeObserver) new ResizeObserver(function () { if (el.isConnected) { size(); if (W) draw(); } }).observe(el);
       el.redo = function () { if (W) { build(); draw(); } };
-      cv.setAttribute('aria-label', 'Pixel art of the Dallas skyline. Two workers on ladders put up a sign: Press to Start.');
+      cv.setAttribute('aria-label', 'Pixel art of the Dallas skyline. Two workers on ladders put up a sign: Ready to begin? Start.');
       cv.classList.add('on');
       credit(); game();
       requestAnimationFrame(function frame(now) {
@@ -2397,21 +2401,7 @@ var Billboard = (function () {
     ask().then(function () { requestAnimationFrame(function () { setTimeout(begin); }); });
     setTimeout(begin, 700);
   }
-  /* what the game draws with, so both look like one place */
-  var KIT = {
-    layer: layer, px: px, mix: mix, tint: tint, dice: dice, hash: hash, look: look, cone: cone, bird: bird,
-    man: function (g, x, y, ink, o) { var was = shade; shade = null; man(g, x, y, ink, o); shade = was; },
-    /* the skyline on a clear night */
-    city: function (l, W, H) {
-      var e = blend(LIGHT.night, LIGHT.night, 0), hz = H - 6, cx = W / 2, i, far = layer(W, H);
-      var s = { g: far.g, env: e, hz: hz, rnd: dice(77), blink: [], beacons: [], strips: [], ball: [], stars: [], glow: function (on, off) { return mix(off, on, 0.9); } };
-      sky(l.g, W, H, hz, e.sky);
-      for (i = 0; i < W * H / 600; i++) px(l.g, s.rnd() * W, s.rnd() * H * 0.6, 1, 1, i % 3 ? '#a9a6e0' : '#ffffff');
-      (W < 230 ? TALL_CITY : WIDE_CITY).forEach(function (n) { CITY[n[0]](s, Math.round(cx + n[1]), n[2]); });
-      l.g.drawImage(far.c, 0, 0);
-    }
-  };
-  return { mount: mount, ask: ask, kit: KIT, force: function (o) { forced = o; } };
+  return { mount: mount, ask: ask, force: function (o) { forced = o; } };
 })();
 
 /* =========================================================
