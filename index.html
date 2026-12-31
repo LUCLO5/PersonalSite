@@ -69,6 +69,8 @@
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro", "Inter Display", "Inter", "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif;
   --win-r: 22px;
+  --card-r: 16px;
+  --page: 40px;
   --lift: cubic-bezier(.32, .72, 0, 1);
   --accent: #007aff;
   /* Folder cards are the same paper in both appearances */
@@ -82,7 +84,8 @@
   --label: #1d1d1f;
   --label-2: #6e6e73;
   --label-3: #747479;
-  --sep: rgb(0 0 0 / .08);
+  --link: #0066cc;
+  --sep: rgb(0 0 0 / .1);
   --hover: rgb(0 0 0 / .05);
   --press: rgb(0 0 0 / .09);
   --fill-2: rgb(120 120 128 / .2);
@@ -92,7 +95,7 @@
   --win-solid: #fbfbfc;
   --side-glass: rgb(236 237 241 / .5);
   --card-glass: rgb(255 255 255 / .7);
-  --card-edge: rgb(0 0 0 / .06);
+  --card-edge: rgb(0 0 0 / .1);
   --glass-bg: rgb(255 255 255 / .66);
   --glass-hi: rgb(255 255 255 / .95);
   --glass-lo: rgb(255 255 255 / .5);
@@ -130,6 +133,7 @@
 [data-theme="dark"] {
   color-scheme: dark;
   --accent: #0a84ff;
+  --link: #2997ff;
   --desk: #000000;
 
   --label: #f5f5f7;
@@ -195,7 +199,7 @@ body {
 }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: default; text-align: inherit; }
 input, textarea { font: inherit; color: inherit; }
-a { color: var(--accent); text-decoration: none; cursor: pointer; }
+a { color: var(--link); text-decoration: none; cursor: pointer; }
 a:hover { text-decoration: underline; }
 svg { display: block; }
 :focus { outline: none; }
@@ -344,7 +348,7 @@ html:not(.js) .credit { position: static; transform: none; }
 }
 .pb-act .gl { width: 18px; height: 18px; }
 .pb-act:hover { background: var(--pb-hover); color: var(--label); }
-.pb-hint { font-size: 13px; font-weight: 500; color: color-mix(in srgb, var(--muted) 70%, transparent); white-space: nowrap; transition: opacity .2s ease; }
+.pb-hint { font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; transition: opacity .2s ease; }
 .pb:not(.has-text) .pb-hint { opacity: 0; }
 .pb-send {
   width: 36px; height: 36px; border-radius: 18px; flex: none;
@@ -357,9 +361,9 @@ html:not(.js) .credit { position: static; transform: none; }
 .pb-send:focus-visible { outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--label) 25%, transparent); border-radius: 18px; }
 
 .credit {
-  position: absolute; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  position: absolute; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  font-family: var(--font); font-size: 11.5px; color: var(--label-3); white-space: nowrap;
+  font-family: var(--font); font-size: 11px; color: var(--label-3); white-space: nowrap;
 }
 .credit:hover { color: var(--label-2); text-decoration: none; }
 
@@ -410,7 +414,7 @@ html:not(.js) .credit { position: static; transform: none; }
 .window.inactive { box-shadow: 0 0 0 .5px var(--glass-edge), var(--shadow-inactive); }
 .window.is-min { display: none; }
 
-.lights { position: absolute; top: 21px; left: 20px; z-index: 10; display: flex; gap: 8px; }
+.lights { position: absolute; top: 22px; left: 20px; z-index: 10; display: flex; gap: 8px; }
 .light {
   width: 12px; height: 12px; border-radius: 50%;
   display: grid; place-items: center; position: relative;
@@ -461,7 +465,7 @@ html:not(.js) .credit { position: static; transform: none; }
 .f-toolbar {
   height: 56px; flex: none;
   display: flex; align-items: center; gap: 10px;
-  padding: 0 14px 0 16px;
+  padding: 0 16px;
   box-shadow: inset 0 -.5px 0 transparent;
   transition: box-shadow .15s ease;
   position: relative; z-index: 2;
@@ -508,7 +512,7 @@ html:not(.js) .credit { position: static; transform: none; }
   --s: .26;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
-  gap: 4px; padding: 26px 22px 32px;
+  gap: 4px; padding: 24px 24px 32px;
   align-content: start;
 }
 .f-item {
@@ -528,79 +532,80 @@ html:not(.js) .credit { position: static; transform: none; }
 .g8 canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; opacity: 0; transition: opacity .35s ease; }
 .g8 canvas.on { opacity: 1; }
 html:not(.js) #t-redacted { display: none; }
-.g8 a { position: absolute; right: 14px; bottom: 9px; font-size: 10px; color: rgb(255 255 255 / .75); text-shadow: 0 1px 2px rgb(0 0 0 / .7); }
+.g8 a { position: absolute; right: 16px; bottom: 12px; font-size: 11px; color: rgb(255 255 255 / .75); text-shadow: 0 1px 2px rgb(0 0 0 / .7); }
 
-.f-empty { padding: 72px 24px; text-align: center; color: var(--label-3); font-size: 13px; line-height: 1.5; }
+.f-empty { padding: 72px 24px; text-align: center; color: var(--label-3); font-size: 13px; line-height: 18px; }
 .f-empty b { display: block; color: var(--label); font-size: 15px; font-weight: 600; margin-bottom: 4px; }
 
 /* =========================================================
    Documents (section contents)
    ========================================================= */
-.doc { max-width: 640px; margin: 0 auto; padding: 14px 44px 72px; }
-.doc h1 {
-  font-family: var(--font-display);
-  font-size: 30px; line-height: 1.12; font-weight: 700; letter-spacing: -.024em;
-  margin-bottom: 8px;
-}
-.doc .lede { font-size: 15.5px; line-height: 1.5; color: var(--label-2); margin-bottom: 30px; max-width: 56ch; }
-.doc h2 { font-size: 15px; font-weight: 600; letter-spacing: -.008em; margin: 34px 0 10px; }
-.doc .lede + h2, .doc .dl + h2 { margin-top: 0; }
-.doc .lede:has(+ .dl) { margin-bottom: 14px; }
-.doc .dl { margin-bottom: 30px; }
+/* text sizes and line heights are Apple's: 28/34, 17/22, 15/20, 13/18, 12/16. Paragraphs get 24.
+   Space between things is 8, 12, 16 or 32 */
+.doc { max-width: 640px; margin: 0 auto; padding: 12px var(--page) 48px; }
+.doc > :last-child { margin-bottom: 0; }
+.doc h1 { font-family: var(--font-display); font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.024em; margin-bottom: 8px; }
+.doc .lede { font-size: 17px; line-height: 24px; letter-spacing: -.01em; color: var(--label-2); margin-bottom: 32px; }
+.doc h2 { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -.012em; margin: 32px 0 12px; }
+.doc .lede:has(+ .dl) { margin-bottom: 16px; }
+.doc .dl { margin-bottom: 32px; }
 .doc .dl a {
-  display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 15px;
-  font-size: 13px; font-weight: 600; color: var(--pb-on-ink); background: var(--pb-on);
+  position: relative; display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border-radius: 18px;
+  font-size: 15px; line-height: 20px; font-weight: 600; color: var(--pb-on-ink); background: var(--pb-on);
 }
 .doc .dl a:hover { text-decoration: none; opacity: .86; }
-.doc p { text-wrap: pretty; font-size: 14.5px; line-height: 1.62; margin-bottom: 12px; max-width: 64ch; }
-.doc .fine { font-size: 12px; line-height: 1.5; color: var(--label-2); margin-top: 10px; }
+.doc p { text-wrap: pretty; font-size: 15px; line-height: 24px; margin-bottom: 12px; }
+.doc .fine { font-size: 12px; line-height: 16px; color: var(--label-2); }
 .group {
   background: var(--card-glass);
-  border-radius: 14px; margin-bottom: 14px; overflow: hidden;
+  border-radius: var(--card-r); margin-bottom: 12px; overflow: hidden;
   box-shadow: inset 0 0 0 .5px var(--card-edge), inset 0 1px 0 var(--glass-lo);
 }
+/* a value that does not fit beside its label goes under it */
 .row {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
-  padding: 11px 16px; font-size: 14px; line-height: 1.38; position: relative;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px;
+  padding: 12px 16px; font-size: 15px; line-height: 20px; position: relative;
 }
 .row + .row::before, .entry + .entry::before {
   content: ""; position: absolute; top: 0; left: 16px; right: 0;
   border-top: .5px solid var(--sep);
 }
-.row .k { flex: none; }
-.row .v { color: var(--label-2); text-align: right; }
-.row a.v { color: var(--accent); }
+.row .v { color: var(--label-2); text-wrap: pretty; }
+.row a.v { color: var(--link); }
 /* the whole row is the tap target, not just the link text */
 .row a.v::after { content: ""; position: absolute; inset: 0; }
-.entry { padding: 13px 16px; position: relative; }
-.entry .t { font-size: 14px; font-weight: 600; text-wrap: pretty; }
+.entry { padding: 12px 16px; position: relative; }
+.entry .t { font-size: 15px; line-height: 20px; font-weight: 600; text-wrap: pretty; }
 a.entry { display: block; color: var(--label); transition: background .15s ease; }
 a.entry:hover { text-decoration: none; background: var(--fill-2); }
 a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 400; }
-.entry p.q { margin: 0 0 4px; font-size: 14px; line-height: 1.5; }
-.entry .s { text-wrap: pretty; font-size: 12.5px; color: var(--label-2); margin-top: 2px; }
-.entry p { font-size: 13.5px; line-height: 1.58; margin: 8px 0 0; }
+.entry .s { text-wrap: pretty; font-size: 13px; line-height: 18px; color: var(--label-2); margin-top: 2px; }
+.entry p { font-size: 15px; line-height: 22px; margin: 8px 0 0; }
+.entry p.q { margin: 0 0 4px; }
 /* GitHub activity (Rare UI): heatmap card with a top-repos panel */
 .gha {
-  position: relative; overflow: hidden; margin-bottom: 30px; padding: 16px 16px 76px;
-  border-radius: 24px; background: var(--card-glass);
+  position: relative; overflow: hidden; margin-bottom: 32px; padding: 16px 16px 74px;
+  border-radius: var(--card-r); background: var(--card-glass);
   box-shadow: inset 0 0 0 .5px var(--card-edge), inset 0 1px 0 var(--glass-lo);
   --gha-on: var(--accent);
 }
 [data-theme="light"] .gha { --gha-off: rgb(0 0 0 / .07); --gha-av: #e5e5ea; --gha-ring: #f6f6f7; }
 [data-theme="dark"] .gha { --gha-off: rgb(255 255 255 / .08); --gha-av: #3a3a3c; --gha-ring: #2a2a2d; }
-.gha-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 6px 14px; }
-.gha-head b { font-size: 15px; font-weight: 500; color: var(--label); }
-.gha-head a { font-size: 12px; color: var(--label-2); white-space: nowrap; }
+.gha-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 12px; }
+.gha-head b { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--label); }
+.gha-head a { font-size: 13px; color: var(--link); white-space: nowrap; }
 @media (max-width: 520px) { .gha-head a { display: none; } }
 .gha-grid { position: relative; }
-.gha-months, .gha-cols { display: flex; justify-content: center; gap: 3px; }
+/* under the open panel the graph steps back, so no text sits on text */
+.gha-head, .gha-grid { transition: opacity .25s ease, visibility 0s; }
+.gha.open .gha-head, .gha.open .gha-grid { opacity: 0; visibility: hidden; transition-delay: 0s, .25s; }
+.gha-months, .gha-cols { display: flex; gap: 3px; }
 .gha-months { margin-bottom: 4px; }
-.gha-months span { position: relative; flex: none; width: 11px; height: 12px; }
-.gha-months span i { position: absolute; left: 0; top: 0; font: 500 10px/1 var(--font); font-style: normal; color: var(--label-3); white-space: nowrap; }
+.gha-months span { position: relative; flex: 1 1 0; min-width: 0; height: 12px; }
+.gha-months span i { position: absolute; left: 0; top: 0; font: 500 11px/12px var(--font); color: var(--label-3); white-space: nowrap; }
 .gha-cols { overflow: hidden; }
-.gha-wk { display: flex; flex-direction: column; gap: 3px; }
-.gha-c { flex: none; width: 11px; height: 11px; border-radius: 3px; background: var(--gha-off); position: relative; }
+.gha-wk { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.gha-c { flex: none; aspect-ratio: 1; border-radius: 3px; background: var(--gha-off); position: relative; }
 .gha-c::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--gha-on); opacity: var(--o, 0); }
 .gha.in .gha-c { animation: ghaCell .2s cubic-bezier(.22,1,.36,1) both; animation-delay: calc(var(--w) * 12ms); }
 .gha.in .gha-months { animation: ghaLbl .45s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--sweep, 0s); }
@@ -613,12 +618,12 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   box-shadow: 0 4px 12px rgb(0 0 0 / .18); transition: opacity .14s ease;
 }
 .gha-panel {
-  position: absolute; left: 12px; right: 12px; bottom: 12px; overflow: hidden; border-radius: 18px;
+  position: absolute; left: 6px; right: 6px; bottom: 6px; overflow: hidden; border-radius: 10px;
   background: var(--glass-bg); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
   box-shadow: inset 0 0 0 .5px var(--glass-edge), inset 0 1px 0 var(--glass-hi);
 }
-.gha-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; height: 52px; box-sizing: border-box; }
-.gha-bar > span { font-size: 14px; color: var(--label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gha-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 10px; height: 52px; box-sizing: border-box; }
+.gha-bar > span { font-size: 15px; color: var(--label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gha-right { display: flex; align-items: center; gap: 12px; }
 .gha-stack { display: flex; transition: opacity .2s ease, transform .3s cubic-bezier(.22,1,.36,1); }
 .gha-stack .gha-av + .gha-av { margin-left: -8px; }
@@ -634,14 +639,14 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 .gha-l2 sup { font-size: 8px; font-weight: 600; margin-left: .5px; vertical-align: 5px; line-height: 0; }
 .gha-btn {
   display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
-  background: transparent; color: var(--label-3); cursor: pointer;
+  background: transparent; color: var(--label-3); cursor: pointer; position: relative;
 }
 .gha-btn svg { width: 28px; height: 28px; transition: transform .45s cubic-bezier(.34,1.45,.64,1); }
 .gha.open .gha-btn svg { transform: rotate(180deg); }
-.gha-list { list-style: none; margin: 0; padding: 0 2px 4px; }
+.gha-list { list-style: none; margin: 0; padding: 0 4px 4px; }
 .gha-list li { opacity: 0; transform: translate(16px, 16px); transition: opacity .3s ease, transform .5s cubic-bezier(.34,1.3,.64,1); }
 .gha.open .gha-list li { opacity: 1; transform: none; transition-delay: calc(.08s + var(--i) * .04s); }
-.gha-list a { display: flex; align-items: center; gap: 12px; margin: 0 8px; padding: 8px; border-radius: 12px; color: var(--label); font-size: 14px; }
+.gha-list a { display: flex; align-items: center; gap: 12px; padding: 8px 6px; border-radius: 6px; color: var(--label); font-size: 15px; }
 .gha-list a:hover { text-decoration: none; background: var(--fill-2); }
 .gha-list a .gha-nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gha-list a em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--label-2); }
@@ -649,8 +654,8 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   .gha.in .gha-c, .gha.in .gha-months { animation: none; }
   .gha-list li, .gha-stack, .gha-btn svg { transition: none; }
 }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-.chips .chip { font-size: 12.5px; line-height: 1; padding: 7px 10px; border-radius: 8px; background: var(--card-glass); box-shadow: inset 0 0 0 .5px var(--card-edge); color: var(--label); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chips .chip { font-size: 13px; line-height: 18px; padding: 5px 10px; border-radius: 8px; background: var(--card-glass); box-shadow: inset 0 0 0 .5px var(--card-edge); color: var(--label); }
 
 /* Animated counter (Rare UI): one rolling wheel per digit */
 .ac { font-weight: 600; color: var(--label); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -678,7 +683,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 .menu > * { position: relative; z-index: 3; }
 .menu:focus-visible, .mi:focus-visible { outline: none; }
 .mi {
-  height: 24px; padding: 0 12px 0 24px; border-radius: 6px;
+  height: 24px; padding: 0 12px 0 24px; border-radius: 7px;
   display: flex; align-items: center; gap: 8px;
   white-space: nowrap;
 }
@@ -722,25 +727,25 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   position: absolute; isolation: isolate; left: calc(var(--x) + var(--i) * var(--dx)); top: calc(var(--y) + var(--i) * var(--dy));
   width: var(--w); height: var(--h);
   display: flex; flex-direction: column; overflow: hidden;
-  border-radius: 18px;
+  border-radius: var(--win-r);
   background: var(--win-solid);
   box-shadow: 0 0 0 .5px var(--glass-edge), var(--shadow-inactive);
 }
 /* big enough that the copies meet on any screen */
 .iw-copy { width: max(var(--w), 44vw); height: max(var(--h), 84dvh); }
 .iw:last-child { box-shadow: 0 0 0 .5px var(--glass-edge), var(--shadow-active); }
-.iw .lights { top: 14px; left: 14px; }
+.iw .lights { top: 14px; left: 16px; }
 .iw .l-min, .iw .l-zoom { pointer-events: none; }
 .iw-bar {
   height: 40px; flex: none; display: flex; align-items: center;
-  padding: 0 16px 0 84px; box-shadow: inset 0 -.5px 0 var(--sep);
+  padding: 0 16px 0 88px; box-shadow: inset 0 -.5px 0 var(--sep);
   font-size: 13px; font-weight: 600; white-space: nowrap;
   -webkit-user-select: none; user-select: none;
 }
 .iw-body { flex: 1; min-height: 0; overflow: hidden; }
-.iw-hi { overflow-y: auto; display: flex; flex-direction: column; padding: 28px 36px 18px; }
-.iw-hi h1 { font-family: var(--font-display); font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -.028em; margin-bottom: 12px; }
-.iw-hi p { font-size: 15.5px; line-height: 1.5; margin-bottom: 10px; max-width: 60ch; text-wrap: pretty; }
+.iw-hi { overflow-y: auto; display: flex; flex-direction: column; padding: 24px var(--page) 16px; }
+.iw-hi h1 { font-family: var(--font-display); font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -.026em; margin-bottom: 12px; }
+.iw-hi p { font-size: 15px; line-height: 24px; margin-bottom: 12px; text-wrap: pretty; }
 .sign { flex: none; width: 182px; margin: 3px 0 0; color: var(--label); overflow: visible; }
 /* the X that clears the stack is always marked, not only on hover */
 .iw:last-child .l-close svg { opacity: 1; }
@@ -757,8 +762,10 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   .window .lights { gap: 16px; }
   .light::after { inset: -14px -8px; }
   .tb-btn::after { content: ""; position: absolute; inset: -6px 0; }
-  .side-i { height: 40px; }
-  .mi { height: 40px; }
+  .side-i { height: 44px; }
+  .doc .dl a::after { content: ""; position: absolute; inset: -4px 0; }
+  .gha-btn::after { content: ""; position: absolute; inset: -8px; }
+  .mi { height: 44px; }
   .pb-input, .pb-ph, .pb-ghost, .tb-search input { font-size: 16px; }
   .f-toolbar, .rz { touch-action: none; }
 }
@@ -768,30 +775,27 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
    full-height sheets
    ========================================================= */
 @media (max-width: 720px), (max-height: 480px) {
+  :root { --win-r: 26px; --page: 20px; }
   .stage { padding: 20px 16px 16vh; gap: 20px; }
   .stage-q { font-size: 21px; line-height: 28px; }
   .window {
     left: 8px !important; right: 8px; width: auto !important;
     top: calc(8px + env(safe-area-inset-top)) !important;
     bottom: calc(8px + env(safe-area-inset-bottom)); height: auto !important;
-    border-radius: 26px;
   }
   .rz, .window .l-min, .window .l-zoom { display: none; }
   .window .l-close::after { inset: -14px; }
-  .iw-hi { padding: 24px 20px 14px; }
-  .iw-hi h1 { font-size: 30px; margin-bottom: 10px; }
   #intro { --w: min(640px, 100vw - 100px); --h: clamp(230px, 100dvh - 246px, 560px); }
-  .iw-hi p { font-size: 15px; line-height: 1.45; }
   .f-side { display: none; }
   .f-toolbar { padding-left: 46px; gap: 8px; }
   .tb-search { display: none; }
   .tb-btn { width: 38px; height: 32px; }
   .tb-group { height: 36px; border-radius: 18px; }
-  .f-grid { --s: .21; padding: 14px 6px 28px; }
+  .f-grid { --s: .21; padding: 12px 8px 32px; }
   .f-item { padding: 14px 0 8px; gap: 8px; }
-  .f-item .nm { font-size: 12px; }
-  .doc { padding: 8px 22px 56px; }
-  .doc h1 { font-size: 27px; }
+  /* the page's own title is showing, so the bar's waits until that scrolls away */
+  .tb-title { transition: opacity .2s ease; }
+  .f-main.titled:not(.past) .tb-title { opacity: 0; }
 }
 /* a phone on its side: the greeting sits at the bottom and the stack runs off the top */
 @media (max-height: 480px) {
@@ -799,8 +803,6 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 }
 @media (max-width: 720px) {
   .f-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .row { flex-direction: column; gap: 2px; }
-  .row .v { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stage, .stage.away { transition: none; }
@@ -1391,8 +1393,8 @@ var Contrib = {
   /* the panel rides a spring from the bottom bar up to the top of the card */
   place: function (el, jump) {
     var open = el.classList.contains('open');
-    var closedTop = el.clientHeight - 12 - 52;
-    var target = open ? 12 : closedTop;
+    var closedTop = el.clientHeight - 6 - 52;
+    var target = open ? 6 : closedTop;
     if (!el._sp || jump) {
       el._sp = new Spring([target], springOf(0.5, 0.2), function (x) { var q = el.querySelector('.gha-panel'); if (q) q.style.top = x[0] + 'px'; });
       el._sp.dead = function () { return !el.isConnected; };
@@ -1796,6 +1798,96 @@ var Billboard = (function () {
   }
 
   /* =======================================================
+     The plane, and the birds it scatters
+     ======================================================= */
+  var JET = [
+    '.BBBBB..........................................',
+    '..BBBBB.........................................',
+    '..bBBLBB........................................',
+    '...bBLBBB.......................................',
+    '....bLLBBB......................................',
+    '....bbBBBBWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW........',
+    '.sssWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWccW....',
+    'SSSSSWWWWkWkWkWkWkWkWkWkWkWkWkWkWkWWdWWWWcccWW..',
+    '....wwBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBWWWWW.',
+    '.......wwwwwwwwwwssssssssssswwwwwwwwwwwwwwwwwww.',
+    '...........ggggssssssssssggggggggggggggggggg....',
+    '..............sssssssss..eeeee..................',
+    '............SSSSSSSS....eeeeeE..................',
+    '..........SSSSSSS.......EEEEE...................',
+    '.........SSSSS..................................'
+  ];
+  function jet(e) {
+    var l = layer(W_JET + 2, JET.length + 2), lit = e.lamp > 0.5;
+    var ink = { W: '#ffffff', w: '#d5dcea', g: '#a3aec4', B: '#2f7fd6', b: '#1d56a0', L: '#ffffff', s: '#c3ccdd', S: '#8d99b3', e: '#dfe5ee', E: '#5d6a86', c: '#2a3658', k: '#3a4a72', d: '#a3aec4' };
+    function has(x, y) { return y >= 0 && y < JET.length && x >= 0 && x < W_JET && JET[y].charAt(x) !== '.'; }
+    for (var y = -1; y <= JET.length; y++) for (var x = -1; x <= W_JET; x++) {
+      if (has(x, y)) px(l.g, x + 1, y + 1, 1, 1, ink[JET[y].charAt(x)]);
+      else if (has(x - 1, y) || has(x + 1, y) || has(x, y - 1) || has(x, y + 1)) px(l.g, x + 1, y + 1, 1, 1, '#26304f');
+    }
+    if (e.mk) tint(l, e.man, Math.min(0.5, e.mk * 1.5));
+    if (e.gray) tint(l, '#76839b', e.gray * 0.22);
+    if (lit) JET.forEach(function (row, y) { for (var x = 0; x < W_JET; x++) if (row.charAt(x) === 'k') px(l.g, x + 1, y + 1, 1, 1, hash(x) > 0.2 ? '#ffe39a' : '#8a7f86'); });
+    return l;
+  }
+  /* one lap: the flock comes in from the right, meets the plane, bursts apart, pulls itself back together and leaves */
+  var W_JET = 48, LAP = 26, ENTER = 1.4, CROSS = 4.6, FLOCK = [[0, 0], [7, -4], [7, 4], [14, -8], [14, 7], [21, -11], [21, 11], [28, 14]];
+  function flyby(g, e, W, roof, l, t, still) {
+    var i, j, x, mid = W * 0.56, sky = clamp(roof - 22, 10, 40), speed = (W + W_JET * 2) / CROSS, u = t % LAP;
+    var hit = ENTER + (mid + W_JET - 6) / speed, nose = -W_JET + (u - ENTER) * speed, y = Math.round(sky - 4 - (nose / W - 0.5) * 9);
+    /* thin trails that spread and fade behind it */
+    if (!still && u > ENTER && u < ENTER + CROSS + 4) for (i = 0; i < W; i += 2) {
+      var age = (nose - W_JET - 2 - i) / speed;
+      if (age < 0 || age > 3.4) continue;
+      j = Math.round(sky - 4 - ((i + W_JET) / W - 0.5) * 9);
+      g.globalAlpha = (1 - age / 3.4) * (0.2 + e.day * 0.4) * (1 - e.gray * 0.5);
+      if (hash(i * 0.37 + j) > age / 3.2 - 0.25) { px(g, i, j + 11, 2, 1, '#ffffff'); if (age > 0.7 && i % 4) px(g, i, j + 12, 2, 1, '#ffffff'); }
+    }
+    g.globalAlpha = 1;
+    /* birds: since is the time from the scare, and later the time until the next one */
+    var since = still ? -1 : u - hit, pace = (mid + 60) / 13.5;
+    if (since > 13.6) since -= LAP;
+    var ink = mix('#cfd6f5', e.gray > 0.5 ? '#3a4356' : '#2b3858', clamp(e.day * 1.6, 0, 1));
+    FLOCK.forEach(function (b, n) {
+      var x = mid + b[0] - 6 - since * pace, by = sky + 5 + b[1] + Math.sin(t * 0.9 + n * 0.5) * 1.6, flap = 6 + hash(n) * 1.5, away = 0;
+      if (since > -0.12) {
+        /* each one breaks the way it was already leaning, hard at first, then glides back into line */
+        var a = Math.PI * (b[1] < 0 || n === 0 ? 1 : -1) * (0.2 + hash(n + 3) * 0.62), far = 26 + hash(n + 9) * 26, q = since + 0.12;
+        away = (1 - Math.exp(-q * 2.6)) * (1 - smooth(part01(q, 3.2 + hash(n + 5), 8.5)));
+        x += Math.cos(a) * far * 1.25 * away + since * pace * 0.8 * (1 - smooth(part01(q, 3.2, 8.5))) * part01(q, 0, 1);
+        /* no further than there is sky, so nobody lines up along the edge */
+        by -= Math.sin(a) * Math.min(far * 0.8, Math.max(6, a > 0 ? sky + b[1] : roof - sky - b[1]) * (0.45 + hash(n + 14) * 0.45)) * away;
+        by += Math.sin(q * 5 + n * 2) * 2.5 * away;
+        flap = 15 - 8 * smooth(part01(q, 1.2, 5));
+      }
+      bird(g, x, by, still ? n : t * flap + n * 1.7, ink, away);
+    });
+    /* a few feathers left behind */
+    if (since > 0 && since < 4.5) for (i = 0; i < 6; i++) {
+      j = since - i * 0.05; if (j < 0) continue;
+      g.globalAlpha = clamp((4.5 - since) * 0.8, 0, 1);
+      px(g, mid + (hash(i + 20) - 0.5) * 34 * (1 - Math.exp(-j * 3)) + Math.sin(j * 3 + i * 2) * 4, sky + 4 + (hash(i + 30) - 0.5) * 12 + j * 7, Math.sin(j * 3 + i * 2) > 0 ? 2 : 1, 1, i % 2 ? '#ffffff' : ink);
+      g.globalAlpha = 1;
+    }
+    if (still || u < ENTER || nose > W + W_JET + 4) return;
+    x = Math.round(nose - W_JET);
+    if (e.fog) g.globalAlpha = 0.7;
+    /* after dark its landing light goes ahead of it */
+    if (e.lamp > 0.5) for (i = 0; i < 26; i++) for (j = -Math.ceil(i / 5); j <= Math.ceil(i / 5); j++) if (bayer(i + x, j + y) + 0.5 < 0.55 - i / 50) px(g, nose + i, y + 10 + j + (i >> 3), 1, 1, '#fff4c4');
+    g.drawImage(l.c, x - 1, y - 1);
+    g.globalAlpha = 1;
+    if (t % 1 < 0.12 || t % 1 > 0.2 && t % 1 < 0.3) px(g, x + 1, y - 1, 2, 1, '#ffffff');
+    if (t % 1.2 < 0.5) px(g, x + 22, y + 11, 2, 1, '#ff5a4e');
+  }
+  /* wings up, level, down, level */
+  function bird(g, x, y, beat, ink, hurry) {
+    var k = Math.floor(beat) & 3, d = k === 0 ? -1 : k === 2 ? 1 : 0;
+    x = Math.round(x); y = Math.round(y);
+    px(g, x - 1, y, 3, 1, ink); px(g, x, y + 1, 1, 1, ink);
+    [-1, 1].forEach(function (m) { px(g, x + m * 2, y + d, 1, 1, ink); px(g, x + m * 3, y + d * 2, 1, 1, ink); if (hurry < 0.4 || d) px(g, x + m * 4, y + d * 2 + (d < 0 ? 0 : d ? 0 : 1), 1, 1, ink); });
+  }
+
+  /* =======================================================
      Dallas
      ======================================================= */
   function sky(g, W, H, hz, stops) {
@@ -1983,7 +2075,7 @@ var Billboard = (function () {
      ======================================================= */
   function mount(el) {
     var cv = $('canvas', el), g = cv.getContext('2d'), W = 0, H, G, cx, top, t = 0, last = 0, ticked = -1, slot;
-    var back, city, front, stage, ladders, s, e, clouds, face, dim, side;
+    var back, city, front, stage, ladders, s, e, clouds, face, dim, side, plane;
     var a = layer(spare.w, spare.h), b = layer(spare.w, spare.h), c = layer(spare.w, spare.h), leaned = null;
     var FEET = 24, rise = TALL - FEET;
     /* the story, in seconds */
@@ -2004,7 +2096,7 @@ var Billboard = (function () {
     }
     /* everything that stays still is drawn once, for this hour and this weather */
     function build() {
-      slot = minutes(); e = shade = around();
+      slot = minutes(); e = shade = around(); plane = jet(e);
       back = layer(W, H); city = layer(W, H); front = layer(W, H); stage = layer(W, H); ladders = layer(W, H);
       s = { g: city.g, env: e, hz: G - 10, rnd: dice(77), blink: [], beacons: [], strips: [], ball: [], stars: [], glow: function (on, off) { return mix(mix(off, e.wash, e.k * 0.4), on, 0.12 + 0.88 * e.lamp); } };
       sky(back.g, W, H, s.hz, e.sky);
@@ -2122,11 +2214,7 @@ var Billboard = (function () {
       s.beacons.forEach(function (n, j) { if ((t * 0.8 + j * 0.4) % 1 < 0.5) px(g, n[0], n[1], 1, 1, '#ff6a5e'); });
       s.ball.forEach(function (n) { q = Math.sin(n[2] * 0.9 - t * 2.6); px(g, n[0], n[1], 1, 1, e.lamp > 0.4 ? (q > 0.3 ? '#fffbe6' : q > -0.5 ? '#ffd27a' : '#a87f9a') : q > 0.75 ? '#ffffff' : '#c3cfe2'); });
       s.strips.forEach(function (n) { for (i = 0; i < n[3]; i += 5) for (var j = 0; j < n[2]; j += 2) { q = Math.sin(j * 0.16 + i * 0.12 - t * 1.4); px(g, n[0] + j, n[1] + i, 1, 1, q > 0.35 ? '#7fd6ff' : q > -0.35 ? '#8f8cff' : '#5a4aa0'); } });
-      if (e.gray < 0.8 && !e.fog) {
-        if (e.day > 0.5) for (i = 0; i < 5; i++) { x = (t * 9 + 40 - Math.abs(i - 2) * 8) % (W + 90) - 20; y = 26 + i * 4 + Math.sin(t * 0.8 + i) * 2; k = Math.floor(t * 5 + i * 1.3) % 4; k = k === 3 ? 1 : k; px(g, x - 2, y + 1 - k, 2, 1, '#33415e'); px(g, x, y, 1, 1, '#33415e'); px(g, x + 1, y + 1 - k, 2, 1, '#33415e'); }
-        /* a plane on its way into Love Field */
-        else { x = (t * 7) % (W + 160) - 30; y = 14 + x * 0.05; px(g, x, y, 5, 1, '#d9dcf5'); px(g, x + 1, y - 1, 1, 1, '#d9dcf5'); if (t % 1 < 0.15) px(g, x + 2, y + 1, 1, 1, '#ff8a80'); }
-      }
+      if (!e.storm) flyby(g, e, W, top - LAMPS, plane, t, !motionOK());
       g.drawImage(front.c, 0, 0);
       g.drawImage(stage.c, 0, 0);
 
@@ -2874,7 +2962,7 @@ Finder.prototype = {
         self.select(self.sel || items[0].id, true);
       }
     });
-    this.content.addEventListener('scroll', function () { self.main.classList.toggle('scrolled', self.content.scrollTop > 2); Contrib.hide(); }, { passive: true });
+    this.content.addEventListener('scroll', function () { self.main.classList.toggle('scrolled', self.content.scrollTop > 2); self.main.classList.toggle('past', self.content.scrollTop > 40); Contrib.hide(); }, { passive: true });
     this.content.addEventListener('click', function (e) { self.onClick(e); });
     this.content.addEventListener('contextmenu', function (e) { self.onContext(e); });
     this.content.addEventListener('keydown', function (e) { self.onKey(e); });
@@ -2907,7 +2995,8 @@ Finder.prototype = {
     c.innerHTML = '';
     c.scrollTop = 0;
     this.folders = {};
-    this.main.classList.remove('scrolled');
+    this.main.classList.remove('scrolled', 'past');
+    this.main.classList.toggle('titled', !this.isItemsView() && !!$('#t-' + this.route + ' h1'));
     if (this.isItemsView()) {
       var items = this.items();
       if (!items.length) {
@@ -3333,14 +3422,15 @@ var Cursor = {
     if (beam) { this.mode = 'beam'; this.beamH = Math.round(parseFloat(getComputedStyle(beam).fontSize) * 1.2); return; }
     this.mode = 'dot';
   },
+  over: function (t) { var r = t.getBoundingClientRect(), p = 10; return this.px > r.left - p && this.px < r.right + p && this.py > r.top - p && this.py < r.bottom + p; },
   kick: function () {
     var self = this;
     if (this.raf || !this.el) return;
     this.raf = requestAnimationFrame(function () { self.raf = 0; self.step(); });
   },
   step: function () {
-    /* the control under the pointer went away: look again at what is there now */
-    if (!this.hidden && this.target && !this.target.isConnected) this.pick(document.elementFromPoint(this.px, this.py));
+    /* the control under the pointer went away or moved off: look again at what is there now */
+    if (!this.hidden && this.target && (!this.target.isConnected || !this.over(this.target))) this.pick(document.elementFromPoint(this.px, this.py));
     var m = this.hidden ? 'off' : this.mode, tw, th, tr, tx, ty, to = 1;
     if (m === 'hl' && this.target && this.target.isConnected) {
       var r = this.target.getBoundingClientRect(), p = this.pad;
