@@ -527,9 +527,8 @@ html:not(.js) .credit { position: static; transform: none; }
 .js .g8 { position: absolute; inset: 0; overflow: hidden; background: var(--win-solid); }
 .g8 canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; opacity: 0; transition: opacity .35s ease; }
 .g8 canvas.on { opacity: 1; }
-.js .g8 :is(h1, p) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.g8 a { display: none; position: absolute; right: 14px; bottom: 9px; font-size: 10px; color: rgb(255 255 255 / .75); text-shadow: 0 1px 2px rgb(0 0 0 / .7); }
-.g8 a.on { display: block; }
+html:not(.js) #t-redacted { display: none; }
+.g8 a { position: absolute; right: 14px; bottom: 9px; font-size: 10px; color: rgb(255 255 255 / .75); text-shadow: 0 1px 2px rgb(0 0 0 / .7); }
 
 .f-empty { padding: 72px 24px; text-align: center; color: var(--label-3); font-size: 13px; line-height: 1.5; }
 .f-empty b { display: block; color: var(--label); font-size: 15px; font-weight: 600; margin-bottom: 4px; }
@@ -1128,12 +1127,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 </section>
 
 <section id="t-redacted">
-  <div class="g8">
-    <canvas aria-hidden="true"></canvas>
-    <h1>Under Construction</h1>
-    <p>Check Back Soon</p>
-    <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather: Open-Meteo</a>
-  </div>
+  <div class="g8"><canvas role="img"></canvas></div>
 </section>
 </div>
 </main>
@@ -2230,12 +2224,13 @@ var Billboard = (function () {
       size();
       if (window.ResizeObserver) new ResizeObserver(function () { if (el.isConnected) { size(); if (W) draw(); } }).observe(el);
       el.redo = function () { if (W) { build(); draw(); } };
+      cv.setAttribute('aria-label', 'Pixel art of the Dallas skyline. Two workers on ladders put up a sign: Under Construction, Check Back Soon.');
       cv.classList.add('on');
       credit();
-      if (!motionOK()) { t = home + 1; if (W) draw(); return; }
       requestAnimationFrame(function frame(now) {
         if (!el.isConnected) return;
-        t += Math.min(100, last ? now - last : 0) / 1000;
+        if (!motionOK()) { t = home + 1; if (W) draw(); return; }
+        t += el.clientWidth && Math.min(100, last ? now - last : 0) / 1000;
         last = now;
         var n = Math.floor(t * 30);
         if (W && n !== ticked) { ticked = n; draw(); }
@@ -2243,7 +2238,7 @@ var Billboard = (function () {
       });
     }
     /* a moment for the weather to arrive, so the sky does not change in front of the visitor */
-    function credit() { var link = $('a', el); if (link) link.classList.toggle('on', !!found); }
+    function credit() { if (found && !$('a', el)) el.appendChild(h('<a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather: Open-Meteo</a>')); }
     var begun = false, begin = function () { if (!begun) { begun = true; start(); } else if (found && el.redo && el.isConnected) { el.redo(); credit(); } };
     ask().then(begin);
     setTimeout(begin, 700);
