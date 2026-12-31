@@ -51,7 +51,7 @@
     var t = 'auto';
     try {
       var s = JSON.parse(localStorage.getItem('ll.settings') || 'null');
-      t = (s && s.theme) || localStorage.getItem('appearance') || 'auto';
+      t = (s && s.theme) || 'auto';
     } catch (e) {}
     if (t !== 'light' && t !== 'dark') {
       t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -82,7 +82,6 @@
   --label: #1d1d1f;
   --label-2: #6e6e73;
   --label-3: #747479;
-  --label-4: #c2c2c7;
   --sep: rgb(0 0 0 / .08);
   --hover: rgb(0 0 0 / .05);
   --press: rgb(0 0 0 / .09);
@@ -103,7 +102,6 @@
   --shadow-inactive: 0 14px 34px rgb(0 0 0 / .09), 0 2px 8px rgb(0 0 0 / .04);
   --cap-bg: rgb(255 255 255 / .78);
   --cap-edge: rgb(0 0 0 / .08);
-  --seg-on: rgb(0 0 0 / .075);
   --light-off: rgb(0 0 0 / .12);
 
   /* Prompt box (Rare UI) */
@@ -137,7 +135,6 @@
   --label: #f5f5f7;
   --label-2: #a1a1a6;
   --label-3: #8a8a8f;
-  --label-4: #4c4c50;
   --sep: rgb(255 255 255 / .09);
   --hover: rgb(255 255 255 / .07);
   --press: rgb(255 255 255 / .12);
@@ -157,7 +154,6 @@
   --shadow-inactive: 0 14px 36px rgb(0 0 0 / .5);
   --cap-bg: rgb(255 255 255 / .08);
   --cap-edge: rgb(255 255 255 / .11);
-  --seg-on: rgb(255 255 255 / .15);
   --light-off: rgb(255 255 255 / .16);
 
   --pb-bg: #0f0f0f;
@@ -263,7 +259,7 @@ html.has-cursor .rz[data-d="e"], html.has-cursor .rz[data-d="w"] { cursor: ew-re
 html.has-cursor .rz[data-d="ne"], html.has-cursor .rz[data-d="sw"] { cursor: nesw-resize !important; }
 html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nwse-resize !important; }
 .has-cursor .side-i:hover:not([aria-current="true"]),
-.has-cursor .tb-btn:hover:not([aria-checked="true"]):not(:active),
+.has-cursor .tb-btn:hover:not(:active),
 .has-cursor .pb-act:hover,
 .has-cursor a.entry:hover,
 .has-cursor .gha-list a:hover { background: transparent; }
@@ -364,8 +360,8 @@ html:not(.js) .credit { position: static; transform: none; }
 .credit:hover { color: var(--label-2); text-decoration: none; }
 
 /* =========================================================
-   Folder (Rare UI). Three cards behind a frosted flap; the
-   springs live in app.js.
+   Folder (Rare UI). Three cards behind a frosted flap,
+   moved by springs.
    ========================================================= */
 /* The cards and flap are Rare UI's artwork saved as small images. Drawn live, its filters froze iPhones
    for seconds when seven folders appeared at once. */
@@ -479,7 +475,6 @@ html:not(.js) .credit { position: static; transform: none; }
 .tb-btn:hover:not(:disabled) { background: var(--hover); color: var(--label); }
 .tb-btn:active:not(:disabled) { transform: scale(.94); background: var(--press); }
 .tb-btn:disabled { opacity: .3; }
-.tb-btn[aria-checked="true"] { background: var(--seg-on); color: var(--label); }
 .tb-title {
   font-size: 15px; font-weight: 700; letter-spacing: -.012em;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -680,7 +675,6 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 .mi .arrow { margin-left: auto; padding-left: 28px; width: 10px; height: 10px; box-sizing: content-box; color: var(--label-2); }
 .mi.on { background: var(--accent); color: #fff; }
 .mi.on .arrow { color: rgb(255 255 255 / .85); }
-.mi[aria-disabled="true"] { color: var(--label-4); }
 .mi.blink { background: transparent; color: var(--label); }
 .msep { height: 1px; margin: 5px 10px; background: var(--sep); }
 
@@ -814,7 +808,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
     <section class="stage" id="stage" aria-label="Ask about Lucian">
       <h1 class="stage-q">What should we know about Lucian?</h1>
       <form class="pb" id="pb" autocomplete="off">
-        <div class="pb-field" id="pbField">
+        <div class="pb-field">
           <span class="pb-ph" id="pbPh" aria-hidden="true"></span>
           <textarea class="pb-input" id="pbInput" rows="1" enterkeyhint="go" aria-label="What should we know about Lucian?" spellcheck="false"></textarea>
           <div class="pb-ghost" id="pbGhost" aria-hidden="true"></div>
@@ -824,7 +818,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
             <button type="button" class="pb-act" data-go="resume" aria-label="Open resume" title="Resume"></button>
             <button type="button" class="pb-act" data-go="contact" aria-label="Open contact" title="Contact"></button>
           </div>
-          <span class="pb-hint" id="pbHint" aria-hidden="true">Return to open</span>
+          <span class="pb-hint" aria-hidden="true">Return to open</span>
           <button type="submit" class="pb-send" id="pbSend" aria-label="Open">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
@@ -1149,14 +1143,12 @@ function h(html) {
 var bus = {};
 function on(n, f) { (bus[n] = bus[n] || []).push(f); }
 function emit(n, d) { (bus[n] || []).forEach(function (f) { f(d); }); }
-function onMq(m, f) { if (m.addEventListener) m.addEventListener('change', f); else if (m.addListener) m.addListener(f); }
 
 /* =========================================================
    Glyphs: one stroke family (24 grid, 2px, round joins)
    ========================================================= */
 var G = {
   home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-  user: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
   briefcase: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
   code: '<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>',
   candles: '<path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v2"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/><path d="M3 3v16a2 2 0 0 0 2 2h16"/>',
@@ -1164,10 +1156,7 @@ var G = {
   pen: '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
   heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
   mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
-  sparkle: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-  grid: '<rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>',
-  list: '<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
   chevL: '<path d="m15 18-6-6 6-6"/>',
   chevR: '<path d="m9 18 6-6-6-6"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
@@ -1175,8 +1164,8 @@ var G = {
   globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>'
 };
-function gl(name, cls) {
-  return '<svg class="gl' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + G[name] + '</svg>';
+function gl(name) {
+  return '<svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + G[name] + '</svg>';
 }
 var LIGHT_X = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.7 1.7l4.6 4.6M6.3 1.7 1.7 6.3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
 var LIGHT_MIN = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.3 4h5.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
@@ -1231,7 +1220,7 @@ function ghAvatar(full) {
   return '<span class="gha-av">' + (icon || esc(name.charAt(0))) + '</span>';
 }
 /* the graph as of a known day, for when the service can't be reached: date, count, level */
-var GH_SAVED = { user: 'LUCLO5', until: '2026-12-28', days: [
+var GH_SAVED = { until: '2026-12-28', days: [
   ['2026-03-23', 4, 2], ['2026-03-25', 2, 1], ['2026-03-30', 4, 2], ['2026-04-21', 4, 2], ['2026-04-27', 3, 1], ['2026-04-28', 2, 1], ['2026-04-30', 6, 2],
   ['2026-06-23', 3, 1], ['2026-10-07', 3, 1], ['2026-10-25', 1, 1], ['2026-11-03', 5, 2], ['2026-11-18', 4, 2], ['2026-12-11', 7, 2], ['2026-12-14', 1, 1],
   ['2026-12-16', 2, 1], ['2026-12-18', 14, 4], ['2026-12-19', 4, 2], ['2026-12-21', 1, 1], ['2026-12-22', 1, 1], ['2026-12-23', 1, 1], ['2026-12-27', 1, 1]
@@ -1239,7 +1228,7 @@ var GH_SAVED = { user: 'LUCLO5', until: '2026-12-28', days: [
 /* every day of the year up to `until`, starting on a Sunday because columns are weeks */
 function ghYear(until, counts) {
   var by = {}, days = [], end = new Date(until + 'T00:00:00Z'), t = new Date(end);
-  (counts || []).forEach(function (d) { by[d[0]] = d; });
+  counts.forEach(function (d) { by[d[0]] = d; });
   t.setUTCDate(t.getUTCDate() - 370);
   while (t.getUTCDay() !== 0) t.setUTCDate(t.getUTCDate() + 1);
   for (; t <= end; t.setUTCDate(t.getUTCDate() + 1)) { var k = t.toISOString().slice(0, 10); days.push(by[k] || [k, 0, 0]); }
@@ -1258,14 +1247,14 @@ var Contrib = {
     return { days: days, repos: repos, total: d.total == null ? null : d.total | 0 };
   },
   featured: function (el) {
-    return (el.dataset.repos || '').split(',').filter(Boolean).map(function (f) { return { full: f, count: null }; });
+    return el.dataset.repos.split(',').map(function (f) { return { full: f, count: null }; });
   },
   last: function () { return this.data.days[this.data.days.length - 1][0]; },
   mount: function (el) {
     var self = this, user = el.dataset.user, key = 'll.gha.' + user;
     if (!this.data) { try { this.data = this.clean(JSON.parse(localStorage.getItem(key) || 'null')); } catch (e) {} }
-    if (user === GH_SAVED.user && (!this.data || this.last() < GH_SAVED.until)) this.data = { days: ghYear(GH_SAVED.until, GH_SAVED.days), repos: this.data ? this.data.repos : [], total: null };
-    this.build(el, this.data, true);
+    if (!this.data || this.last() < GH_SAVED.until) this.data = { days: ghYear(GH_SAVED.until, GH_SAVED.days), repos: this.data ? this.data.repos : [], total: null };
+    this.build(el, true);
     if (this.fresh) return;
     var cal = fetch('https://github-contributions-api.jogruber.de/v4/' + encodeURIComponent(user) + '?y=last')
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -1287,57 +1276,51 @@ var Contrib = {
       var repos = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 3)
         .map(function (full) { return { full: full, count: counts[full] }; });
       /* public events can be rate-limited; keep the last known repos */
-      if (!repos.length && self.data) repos = self.data.repos;
+      if (!repos.length) repos = self.data.repos;
       var data = self.clean({ days: days.map(function (x) { return [x.date, x.count, x.level]; }), repos: repos, total: d.total && d.total.lastYear });
       if (!data) throw new Error('empty');
       self.data = data;
       self.fresh = true;
       self.failed = false;
       try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
-      if (el.isConnected) self.build(el, data, false);
+      if (el.isConnected) self.build(el, false);
     }).catch(function () {
       self.failed = true;
-      if (el.isConnected) self.build(el, self.data, false);
+      if (el.isConnected) self.build(el, false);
     });
   },
-  build: function (el, data, first) {
-    var self = this, user = el.dataset.user;
-    var days = data && data.days;
-    /* an empty year while the counts load, so nothing jumps */
-    if (!days) days = ghYear(new Date().toISOString().slice(0, 10));
-    var repos = data && data.repos.length ? data.repos : this.featured(el);
+  build: function (el, first) {
+    var self = this, user = el.dataset.user, data = this.data, days = data.days;
+    var repos = data.repos.length ? data.repos : this.featured(el);
     var ranked = repos.some(function (r) { return r.count != null; });
-    var total = data && data.total != null ? data.total : days.reduce(function (n, d) { return n + d[1]; }, 0);
-    var heading = data ? total + ' contribution' + (total === 1 ? '' : 's') + (this.failed ? ' as of ' + ghDate(this.last()) : ' in the last year') :
-      this.failed ? 'Contributions are unavailable right now' : 'Contributions in the last year';
-    var open = el.classList.contains('open');
+    var total = data.total != null ? data.total : days.reduce(function (n, d) { return n + d[1]; }, 0);
+    var heading = total + ' contribution' + (total === 1 ? '' : 's') + (this.failed ? ' as of ' + ghDate(this.last()) : ' in the last year');
+    var open = el.classList.contains('open'), focused = !!document.activeElement.closest('.gha-btn') && el.contains(document.activeElement);
     el.innerHTML =
       '<div class="gha-head"><b>' + esc(heading) + '</b><a href="https://github.com/' + esc(user) + '" target="_blank" rel="noopener">Visit GitHub</a></div>' +
       '<div class="gha-grid" role="img" aria-label="' + esc(heading) + '"><div class="gha-months"></div><div class="gha-cols"></div></div>' +
-      (repos.length ?
         '<div class="gha-panel"><div class="gha-bar"><span>' + (ranked ? 'Top contributions in:' : 'Featured repositories:') + '</span><div class="gha-right"><div class="gha-stack">' +
           repos.map(function (r) { return ghAvatar(r.full); }).join('') +
-          '</div><button type="button" class="gha-btn" aria-expanded="' + open + '" aria-label="Show top repositories">' +
+          '</div><button type="button" class="gha-btn" aria-expanded="' + open + '" aria-label="' + (open ? 'Hide' : 'Show') + ' top repositories">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 10-4 4-4-4"/></svg>' +
           '</button></div></div><ul class="gha-list">' +
           repos.map(function (r, i) {
             return '<li style="--i:' + i + '"><a href="https://github.com/' + esc(r.full) + '" target="_blank" rel="noopener" tabindex="' + (open ? 0 : -1) + '">' + ghAvatar(r.full) + '<span class="gha-nm">' + esc(r.full.split('/')[1]) + '</span>' + (r.count != null ? '<em>' + r.count + '</em>' : '') + '</a></li>';
-          }).join('') + '</ul></div>' : '');
-    el.style.paddingBottom = repos.length ? '' : '16px';
+          }).join('') + '</ul></div>';
+    /* the button was just redrawn; someone on a keyboard should still be on it */
+    if (focused) $('.gha-btn', el).focus({ preventScroll: true });
     var weeks = [];
     for (var i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
     this.weeks = weeks;
     this.fit(el, first);
     if (!el._gha) {
       el._gha = true;
-      if (window.ResizeObserver) {
-        var lastW = 0;
-        new ResizeObserver(function () {
-          var w = el.clientWidth; if (w === lastW) return; lastW = w;
-          if (el.isConnected) { self.fit(el, false); self.place(el, true); }
-        }).observe(el);
-      }
-      el.addEventListener('pointerover', function (e) { var c = e.target.closest && e.target.closest('.gha-c'); if (c) self.show(c); });
+      var lastW = 0;
+      new ResizeObserver(function () {
+        var w = el.clientWidth; if (w === lastW) return; lastW = w;
+        if (el.isConnected) { self.fit(el, false); self.place(el, true); }
+      }).observe(el);
+      el.addEventListener('pointerover', function (e) { var c = e.target.closest('.gha-c'); if (c) self.show(c); });
       el.addEventListener('pointerleave', function () { self.hide(); });
       el.addEventListener('click', function (e) { if (e.target.closest('.gha-btn')) self.toggle(el); });
     }
@@ -1345,7 +1328,6 @@ var Contrib = {
   },
   fit: function (el, animate) {
     var cols = el.querySelector('.gha-cols'), months = el.querySelector('.gha-months');
-    if (!cols) return;
     var weeks = this.weeks;
     var fitN = Math.max(1, Math.floor((cols.clientWidth + 3) / 14));
     var vis = weeks.slice(-Math.min(weeks.length, fitN));
@@ -1368,7 +1350,6 @@ var Contrib = {
     if (animate) { el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }
   },
   show: function (c) {
-    if (!this.data) return;
     var n = +c.dataset.n;
     var t = this.tip || (this.tip = document.body.appendChild(document.createElement('div')));
     t.className = 'gha-tip';
@@ -1381,7 +1362,6 @@ var Contrib = {
   hide: function () { if (this.tip) this.tip.style.opacity = 0; },
   /* the panel rides a spring from the bottom bar up to the top of the card */
   place: function (el, jump) {
-    var p = el.querySelector('.gha-panel'); if (!p) return;
     var open = el.classList.contains('open');
     var closedTop = el.clientHeight - 12 - 52;
     var target = open ? 12 : closedTop;
@@ -1440,7 +1420,6 @@ Spring.prototype.to = function (target, delay) {
   if (!motionOK()) { this.x = target.slice(); this.v = this.v.map(function () { return 0; }); this.render(this.x); return; }
   Springs.add(this);
 };
-Spring.prototype.jump = function (values) { this.x = values.slice(); this.to_ = values.slice(); this.v = this.v.map(function () { return 0; }); this.render(this.x); };
 Spring.prototype.step = function (dt, now) {
   if (this.dead && this.dead()) return false;
   if (now < this.at) return true;
@@ -1529,7 +1508,6 @@ var Counter = {
       return sp;
     });
     var roll = function () { el._springs.forEach(function (sp) { sp.to([sp.goal]); }); };
-    if (!('IntersectionObserver' in window)) { roll(); return; }
     var io = new IntersectionObserver(function (en) {
       if (en.some(function (e) { return e.isIntersecting; })) { io.disconnect(); setTimeout(roll, 120); }
     }, { threshold: 0.6 });
@@ -1587,11 +1565,11 @@ var Theme = {
     var self = this;
     try {
       var saved = JSON.parse(localStorage.getItem('ll.settings') || 'null');
-      this.pref = (saved && saved.theme) || localStorage.getItem('appearance');
+      this.pref = saved && saved.theme;
     } catch (e) {}
     if (this.pref !== 'light' && this.pref !== 'dark') this.pref = 'auto';
     this.apply();
-    onMq(mqDark, function () { self.apply(); });
+    mqDark.addEventListener('change', function () { self.apply(); });
   },
   set: function (t) {
     this.pref = t;
@@ -1679,7 +1657,6 @@ var Refract = {
   },
   apply: function (el, o) {
     if (!this.ok) return;
-    o = o || {};
     this.release(el);
     var w = el.offsetWidth, hh = el.offsetHeight;
     if (!w || !hh) return;
@@ -1687,9 +1664,9 @@ var Refract = {
     var id = 'lg' + (++this.n);
     $('#lgDefs').insertAdjacentHTML('beforeend',
       '<filter id="' + id + '" x="0" y="0" width="' + w + '" height="' + hh + '" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">' +
-      '<feImage href="' + this.map(w, hh, r, o.bezel || 14) + '" x="0" y="0" width="' + w + '" height="' + hh + '" preserveAspectRatio="none" result="m"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="m" scale="' + (o.scale || 24) + '" xChannelSelector="R" yChannelSelector="G"/></filter>');
-    el.style.backdropFilter = 'blur(' + (o.blur || 16) + 'px) url(#' + id + ') saturate(1.8)';
+      '<feImage href="' + this.map(w, hh, r, o.bezel) + '" x="0" y="0" width="' + w + '" height="' + hh + '" preserveAspectRatio="none" result="m"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="m" scale="' + o.scale + '" xChannelSelector="R" yChannelSelector="G"/></filter>');
+    el.style.backdropFilter = 'blur(' + o.blur + 'px) url(#' + id + ') saturate(1.8)';
     el.dataset.lg = id;
   },
   release: function (el) {
@@ -1721,7 +1698,7 @@ var Menu = {
     if (top + r.height > innerHeight - 6) top = Math.max(6, innerHeight - 6 - r.height);
     el.style.left = Math.max(6, left) + 'px';
     el.style.top = Math.max(6, top) + 'px';
-    Refract.apply(el, { bezel: 12, scale: 20 });
+    Refract.apply(el, { bezel: 12, scale: 20, blur: 16 });
     if (!opts.sub) el.focus({ preventScroll: true });
     return level;
   },
@@ -1730,12 +1707,10 @@ var Menu = {
     el.innerHTML = '';
     level.nodes = [];
     level.items.forEach(function (it) {
-      if (!it) return;
       if (it.sep) { el.appendChild(h('<div class="msep" role="separator"></div>')); return; }
       var checkable = it.checked !== undefined;
       var node = h('<div class="mi" role="' + (checkable ? 'menuitemcheckbox' : 'menuitem') + '" tabindex="-1"></div>');
       if (checkable) node.setAttribute('aria-checked', it.checked ? 'true' : 'false');
-      if (it.disabled) node.setAttribute('aria-disabled', 'true');
       if (it.sub) node.setAttribute('aria-haspopup', 'menu');
       node.innerHTML =
         (it.checked ? '<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">' + G.check + '</svg>' : '') +
@@ -1754,12 +1729,12 @@ var Menu = {
     var li = this.stack.indexOf(level);
     var n = level.nodes[idx];
     clearTimeout(this.subT);
-    if (n.it.sub && !n.it.disabled) this.subT = setTimeout(function () { self.openSub(level, idx); }, 140);
+    if (n.it.sub) this.subT = setTimeout(function () { self.openSub(level, idx); }, 140);
     else while (this.stack.length > li + 1) this.pop();
   },
   setIdx: function (level, idx) {
     level.idx = idx;
-    level.nodes.forEach(function (n, i) { n.node.classList.toggle('on', i === idx && !n.it.disabled); });
+    level.nodes.forEach(function (n, i) { n.node.classList.toggle('on', i === idx); });
     if (level.nodes[idx]) level.nodes[idx].node.focus({ preventScroll: true });
   },
   openSub: function (level, idx) {
@@ -1768,14 +1743,14 @@ var Menu = {
     while (this.stack.length > li + 1) this.pop();
     var n = level.nodes[idx];
     var r = n.node.getBoundingClientRect();
-    var items = typeof n.it.sub === 'function' ? n.it.sub() : n.it.sub;
+    var items = n.it.sub();
     return this.open(items, r.right + 3, r.top - 5, { sub: true, subLeft: r.left - 3 });
   },
   pop: function () { var l = this.stack.pop(); if (l) { Refract.release(l.el); l.el.remove(); } },
   activate: function (level, idx) {
     var self = this, n = level.nodes[idx];
-    if (!n || n.it.disabled) return;
-    if (n.it.sub) { var s = this.openSub(level, idx); if (s) this.setIdx(s, firstEnabled(s)); return; }
+    if (!n) return;
+    if (n.it.sub) { var s = this.openSub(level, idx); if (s) this.setIdx(s, 0); return; }
     var run = function () { self.close(); if (n.it.action) n.it.action(); };
     if (!motionOK()) { run(); return; }
     n.node.classList.add('blink');
@@ -1791,34 +1766,22 @@ var Menu = {
   isOpen: function () { return this.stack.length > 0; },
   key: function (e) {
     var level = this.stack[this.stack.length - 1];
-    var enabled = [];
-    level.nodes.forEach(function (n, i) { if (!n.it.disabled) enabled.push(i); });
-    if (e.key === 'Escape') { e.preventDefault(); if (this.stack.length > 1) this.pop(); else this.close(); return true; }
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (e.key === 'Escape') { e.preventDefault(); if (this.stack.length > 1) this.pop(); else this.close(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      if (!enabled.length) return true;
-      var pos = enabled.indexOf(level.idx), next;
-      if (pos < 0) next = e.key === 'ArrowDown' ? enabled[0] : enabled[enabled.length - 1];
-      else next = enabled[(pos + (e.key === 'ArrowDown' ? 1 : enabled.length - 1)) % enabled.length];
-      this.setIdx(level, next);
-      return true;
+      var len = level.nodes.length, down = e.key === 'ArrowDown';
+      this.setIdx(level, level.idx < 0 ? (down ? 0 : len - 1) : (level.idx + (down ? 1 : len - 1)) % len);
     }
-    if (e.key === 'ArrowRight') {
+    else if (e.key === 'ArrowRight') {
       e.preventDefault();
       var n = level.nodes[level.idx];
-      if (n && n.it.sub) { var s = this.openSub(level, level.idx); if (s) this.setIdx(s, firstEnabled(s)); }
-      return true;
+      if (n && n.it.sub) { var s = this.openSub(level, level.idx); if (s) this.setIdx(s, 0); }
     }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); if (this.stack.length > 1) this.pop(); return true; }
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (level.idx >= 0) this.activate(level, level.idx); return true; }
-    if (e.key === 'Tab') { e.preventDefault(); this.close(); }
-    return true;
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); if (this.stack.length > 1) this.pop(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (level.idx >= 0) this.activate(level, level.idx); }
+    else if (e.key === 'Tab') { e.preventDefault(); this.close(); }
   }
 };
-function firstEnabled(level) {
-  for (var i = 0; i < level.nodes.length; i++) if (!level.nodes[i].it.disabled) return i;
-  return -1;
-}
 
 /* =========================================================
    Window manager
@@ -1843,8 +1806,9 @@ var WM = {
   z: 10,
   active: null,
   layer: null,
-  visible: function (w) { return w.state !== 'min'; },
-  showing: function () { return this.list.some(function (w) { return w.state !== 'min' && !w.closing; }); },
+  /* a window on its way out no longer counts, so a question asked meanwhile opens a new one */
+  visible: function (w) { return w.state !== 'min' && !w.closing; },
+  showing: function () { return this.list.some(this.visible); },
   topVisible: function () {
     var best = null;
     this.list.forEach(function (w) { if (WM.visible(w) && (!best || w.z > best.z)) best = w; });
@@ -1852,7 +1816,7 @@ var WM = {
   },
   create: function (o) {
     var self = this;
-    var el = h('<section class="window ' + (o.cls || '') + '" role="dialog"></section>');
+    var el = h('<section class="window" role="dialog"></section>');
     el.setAttribute('aria-label', o.title);
     var win = { el: el, o: o, state: 'normal', z: 0, sheet: small() };
     o.build(el, win);
@@ -1874,7 +1838,7 @@ var WM = {
     this.bindResize(win);
     this.focus(win);
     this.lens(win);
-    if (motionOK() && el.animate) {
+    if (motionOK()) {
       if (o.from) morphIn(el, o.from);
       else el.animate([{ opacity: 0, transform: 'scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 180, easing: 'ease-out' });
     }
@@ -1917,7 +1881,7 @@ var WM = {
       }
       emit('windows');
     };
-    if (motionOK() && win.el.animate) {
+    if (motionOK()) {
       done(box ? morphOut(win.el, box) : win.el.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.98)' }], { duration: 140, easing: 'ease-in', fill: 'forwards' })).then(finish);
     } else finish();
   },
@@ -1930,7 +1894,7 @@ var WM = {
     var box = this.showing() ? null : Stage.box(), el = win.el;
     emit('windows');
     var hide = function () { if (win.state === 'min') el.classList.add('is-min'); };
-    if (motionOK() && el.animate) {
+    if (motionOK()) {
       var a = box ? morphOut(el, box) : el.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.96)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' });
       done(a).then(function () { hide(); a.cancel(); });
     } else hide();
@@ -1940,7 +1904,7 @@ var WM = {
     win.state = win.prevState || 'normal';
     win.el.classList.remove('is-min');
     this.focus(win);
-    if (from && motionOK() && win.el.animate) morphIn(win.el, from);
+    if (from && motionOK()) morphIn(win.el, from);
     emit('windows');
   },
   toggleZoom: function (win) {
@@ -2092,9 +2056,8 @@ window.addEventListener('popstate', function () {
    Finder
    ========================================================= */
 function topFinder() {
-  var best = null;
-  WM.list.forEach(function (w) { if (w.finder && WM.visible(w) && (!best || w.z > best.z)) best = w; });
-  return best ? best.finder : null;
+  var w = WM.topVisible();
+  return w ? w.finder : null;
 }
 
 function Finder(route, o) {
@@ -2107,7 +2070,6 @@ function Finder(route, o) {
   this.query = o.query || '';
   WM.create({
     title: nameOf(route || ''),
-    cls: 'finder',
     minW: 560, minH: 400,
     from: o.from,
     size: function () { return { w: Math.min(960, innerWidth - 96), h: Math.max(400, Math.min(760, innerHeight - 120)) }; },
@@ -2184,7 +2146,7 @@ Finder.prototype = {
   },
   canBack: function () { return !!this.query || this.idx > 0; },
   canFwd: function () { return this.idx < this.hist.length - 1; },
-  clearSearch: function () { this.query = ''; if (this.searchEl) this.searchEl.value = ''; },
+  clearSearch: function () { this.query = ''; this.searchEl.value = ''; },
   render: function () {
     var r = this.route, q = this.query, el = this.el;
     var title = q ? 'Searching “' + q + '”' : nameOf(r);
@@ -2231,7 +2193,7 @@ Finder.prototype = {
       $$('.gha', c).forEach(function (n) { Contrib.mount(n); });
     }
     var first = c.firstElementChild;
-    if (first && motionOK() && first.animate) first.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (motionOK()) first.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
   },
   select: function (id, focus) {
     var self = this;
@@ -2239,7 +2201,7 @@ Finder.prototype = {
     $$('[data-id]', this.content).forEach(function (n) {
       var on = n.dataset.id === id;
       n.classList.toggle('sel', on);
-      var f = self.folders && self.folders[n.dataset.id];
+      var f = self.folders[n.dataset.id];
       if (f && f.state !== 'open') f.set(on || n.matches(':hover') ? 'hover' : 'rest');
       if (!on) return;
       n.scrollIntoView({ block: 'nearest' });
@@ -2497,7 +2459,7 @@ var Prompt = {
     this.phIdx = (this.phIdx + 1) % PLACEHOLDERS.length;
     var old = this.ph.firstElementChild, nu = h('<span>' + esc(PLACEHOLDERS[this.phIdx]) + '</span>');
     this.ph.appendChild(nu);
-    if (!motionOK() || !nu.animate) { if (old) old.remove(); return; }
+    if (!motionOK()) { if (old) old.remove(); return; }
     if (old) done(old.animate([{ transform: 'none', opacity: 1, filter: 'blur(0)' }, { transform: 'translateY(-6px)', opacity: 0, filter: 'blur(4px)' }], { duration: 320, easing: LIFT, fill: 'forwards' })).then(function () { old.remove(); });
     nu.animate([{ transform: 'translateY(6px)', opacity: 0, filter: 'blur(4px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], { duration: 450, easing: 'cubic-bezier(.34,1.25,.64,1)' });
   },
@@ -2517,7 +2479,7 @@ var Prompt = {
   fly: function (text) {
     var self = this;
     this.form.classList.remove('presenting');
-    if (!motionOK() || !this.ghost.animate) return;
+    if (!motionOK()) return;
     this.ghost.innerHTML = text.split(/(\s+)/).map(function (t) { return t.trim() ? '<span class="w">' + esc(t) + '</span>' : esc(t); }).join('');
     this.form.classList.add('flying');
     var ws = $$('.w', this.ghost), stagger = Math.min(30, 240 / Math.max(1, ws.length));
@@ -2530,7 +2492,7 @@ var Prompt = {
       self.flyingT = 0;
       self.form.classList.remove('flying');
       self.ghost.innerHTML = '';
-      if (self.ph.animate) self.ph.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+      self.ph.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
     }, 420 + ws.length * stagger);
   },
   launch: function (t) {
@@ -2673,7 +2635,7 @@ document.addEventListener('pointerdown', function (e) {
 }, true);
 
 document.addEventListener('keydown', function (e) {
-  if (Menu.isOpen() && Menu.key(e)) return;
+  if (Menu.isOpen()) { Menu.key(e); return; }
   var mod = e.metaKey || e.ctrlKey, k = e.key;
   var inField = e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA';
   /* on the empty desktop, typing goes straight into the prompt */
@@ -2743,7 +2705,7 @@ var Intro = {
     body.addEventListener('scroll', this.more, { passive: true });
     window.addEventListener('resize', this.more);
     this.more();
-    if (motionOK() && el.animate) $$('.iw', el).forEach(function (w, i) {
+    if (motionOK()) $$('.iw', el).forEach(function (w, i) {
       w.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: i * 60, easing: 'cubic-bezier(.34,1.3,.64,1)', fill: 'backwards' });
     });
   },
@@ -2757,7 +2719,7 @@ var Intro = {
     try { sessionStorage.setItem('ll.intro', '1'); } catch (e) {}
     $('#desktop').inert = false;
     openSection(route || '');
-    if (!motionOK() || !el.animate) { el.remove(); return; }
+    if (!motionOK()) { el.remove(); return; }
     el.classList.add('closing');
     Promise.all($$('.iw', el).reverse().map(function (w, i) {
       return done(w.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.9)' }], { duration: 200, delay: i * 32, easing: 'ease-in', fill: 'forwards' }));
