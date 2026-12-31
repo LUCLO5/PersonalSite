@@ -712,14 +712,14 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
    ========================================================= */
 #intro {
   --dx: clamp(8px, (100vw - 688px) / 7, 48px);
-  --w: min(640px, 100vw - 24px - 7 * var(--dx));
+  --w: min(640px, 100vw - 48px);
   --h: clamp(250px, 100dvh - 250px, 650px);
-  --dy: clamp(10px, (100dvh - 48px - var(--h)) / 7, 40px);
+  --dy: 40px;
   position: absolute; z-index: 500; inset: 0 0 auto; height: 100dvh; overflow: hidden;
   background: var(--win-solid);
-  /* where the middle stack starts; the copies set their own */
-  --x: calc(50vw - (var(--w) + 7 * var(--dx)) / 2);
-  --y: calc(50dvh - (var(--h) + 7 * var(--dy)) / 2);
+  /* where the middle stack starts, so its front window, the greeting, is centered; the copies set their own */
+  --x: calc(50vw - var(--w) / 2 - 7 * var(--dx));
+  --y: calc(50dvh - var(--h) / 2 - 7 * var(--dy));
 }
 .iw-hi:focus-visible { outline: none; }
 #intro.closing { pointer-events: none; background: none; }
@@ -785,7 +785,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   }
   .rz, .window .l-min, .window .l-zoom { display: none; }
   .window .l-close::after { inset: -14px; }
-  #intro { --w: min(640px, 100vw - 100px); --h: clamp(230px, 100dvh - 246px, 560px); }
+  #intro { --h: clamp(230px, 100dvh - 200px, 650px); --dy: 36px; }
   .f-side { display: none; }
   .f-toolbar { padding-left: 46px; gap: 8px; }
   .tb-search { display: none; }
@@ -799,7 +799,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 }
 /* a phone on its side: the greeting sits at the bottom and the stack runs off the top */
 @media (max-height: 480px) {
-  #intro { --h: calc(100dvh - 72px); --dy: 30px; --y: calc(100dvh - 14px - var(--h) - 7 * var(--dy)); }
+  #intro { --h: calc(100dvh - 72px); --dy: 30px; }
 }
 @media (max-width: 720px) {
   .f-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
