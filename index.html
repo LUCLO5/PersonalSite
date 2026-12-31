@@ -90,6 +90,7 @@
   /* Liquid Glass */
   --win-glass: rgb(253 253 254 / .74);
   --win-solid: #fbfbfc;
+  --omen: .2;
   --side-glass: rgb(236 237 241 / .5);
   --card-glass: rgb(255 255 255 / .7);
   --card-edge: rgb(0 0 0 / .06);
@@ -142,6 +143,7 @@
 
   --win-glass: rgb(28 28 30 / .74);
   --win-solid: #1c1c1e;
+  --omen: .3;
   --side-glass: rgb(255 255 255 / .035);
   --card-glass: rgb(255 255 255 / .055);
   --card-edge: rgb(255 255 255 / .08);
@@ -523,6 +525,20 @@ html:not(.js) .credit { position: static; transform: none; }
 .f-item.sel .nm { background: var(--accent); color: #fff; }
 .window.inactive .f-item.sel .nm { background: var(--fill-2); color: var(--label); }
 
+/* a red glow behind the last folder, only just there */
+.f-item[data-id=redacted] { position: relative; isolation: isolate; }
+.f-item[data-id=redacted]::before {
+  content: ''; position: absolute; z-index: -1; left: 50%; top: calc(15px + 135px * var(--s)); width: 150px; height: 130px; margin: -65px 0 0 -75px;
+  background: radial-gradient(closest-side, rgb(255 32 32 / var(--omen)), rgb(255 32 32 / 0));
+  animation: omen 7s ease-in-out infinite alternate; pointer-events: none;
+}
+@keyframes omen { from { opacity: .5; } }
+
+/* the 8-bit scene behind it fills the window */
+.g8 canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+.js .g8 { position: absolute; inset: 0; overflow: hidden; background: #0a090d; }
+.js .g8 > :not(canvas) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
 .f-empty { padding: 72px 24px; text-align: center; color: var(--label-3); font-size: 13px; line-height: 1.5; }
 .f-empty b { display: block; color: var(--label); font-size: 15px; font-weight: 600; margin-bottom: 4px; }
 
@@ -796,7 +812,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 }
 @media (prefers-reduced-motion: reduce) {
   .stage, .stage.away { transition: none; }
-  .pb-caret { animation: none; }
+  .pb-caret, .f-item[data-id=redacted]::before { animation: none; }
 }
 @media (hover: none) { .pb-hint { display: none; } }
 
@@ -1118,6 +1134,14 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
     </div>
   </article>
 </section>
+
+<section id="t-redacted">
+  <div class="g8">
+    <canvas aria-hidden="true"></canvas>
+    <h1>[redacted]</h1>
+    <p>Under Construction: Check Back Soon</p>
+  </div>
+</section>
 </div>
 </main>
 
@@ -1170,6 +1194,7 @@ var G = {
   pen: '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
   heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
   mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   chevL: '<path d="m15 18-6-6 6-6"/>',
   chevR: '<path d="m9 18 6-6-6-6"/>',
@@ -1530,6 +1555,172 @@ var Counter = {
 };
 
 /* =========================================================
+   [redacted]: a small 8-bit scene. One worker holds the sign,
+   the other climbs up, hammers it, knocks a nail out and
+   climbs back down. Drawn on a low-resolution grid and scaled
+   by whole pixels, so it stays sharp at any size.
+   ========================================================= */
+var Billboard = (function () {
+  var INK = {
+    sky: '#0a090d', star: '#4a4653', ground: '#1b181f', lip: '#322c38', post: '#4b3b35', postDark: '#33282a',
+    sign: '#f2b632', signDark: '#c98a1d', edge: '#17131a', nail: '#d9dde3', spark: '#fff3c4', rail: '#a3a9b5', rung: '#737a88',
+    S: '#e8b08a', k: '#4a2f26', K: '#17131a', P: '#39466b', B: '#17131a'
+  };
+  var HOLDER = { H: '#eceef2', T: '#3f9a5c' }, CLIMBER = { H: '#ff5f57', T: '#4a86d8' };
+  /* 5 x 7 letters, one number a row */
+  var FONT = {
+    U: [17, 17, 17, 17, 17, 17, 14], N: [17, 25, 21, 19, 17, 17, 17], D: [30, 17, 17, 17, 17, 17, 30], E: [31, 16, 16, 30, 16, 16, 31],
+    R: [30, 17, 17, 30, 20, 18, 17], C: [14, 17, 16, 16, 16, 17, 14], O: [14, 17, 17, 17, 17, 17, 14], S: [15, 16, 16, 14, 1, 1, 30],
+    T: [31, 4, 4, 4, 4, 4, 4], I: [14, 4, 4, 4, 4, 4, 14], H: [17, 17, 17, 31, 17, 17, 17], K: [17, 18, 20, 24, 20, 18, 17],
+    B: [30, 17, 17, 30, 17, 17, 30], A: [14, 17, 17, 31, 17, 17, 17], ':': [0, 4, 4, 0, 4, 4, 0], ' ': [0, 0, 0, 0, 0, 0, 0]
+  };
+  var LEGS = ['..TTTTTTT..', '..TTTTTTT..', '..PPPPPPP..', '..PPP.PPP..', '..PPP.PPP..', '..BBB.BBB..'];
+  var ART = {
+    hold: ['....HHH....', 'S..HHHHH..S', 'T.HHHHHHH.T', 'T..kkkkk..T', 'T..kSSSk..T', '.TTTTTTTTT.', '..TTTTTTT..'].concat(LEGS),
+    climb: ['....HHH....', 'S..HHHHH...', 'T.HHHHHHH..', 'T..kkkkk...', 'T..kSSSk..S', '.TTTTTTT..T', '..TTTTTTTTT', '..TTTTTTT..', '..PPPPPPP..', '..PPP.PPP..', '..PPP.PPP..', '..PPP.BBB..', '..BBB......'],
+    work: ['...HHHHH...', '..HHHHHHH..', '.HHHHHHHH..', '...SSSkk...', '...KSSSk...', '...SSSS....', '..TTTTTTT..'].concat(LEGS),
+    stand: ['...HHHHH...', '..HHHHHHH..', '.HHHHHHHHH.', '...SSSSS...', '...KSKSS...', '...SSSSS...', '..TTTTTTT..', '.TTTTTTTTT.', '.T.TTTTT.T.', '.S.PPPPP.S.', '...PP.PP...', '...PP.PP...', '..BBB.BBB..'],
+    blink: ['...HHHHH...', '..HHHHHHH..', '.HHHHHHHHH.', '...SSSSS...', '...SSSSS...', '...SSSSS...', '..TTTTTTT..', '.TTTTTTTTT.', '.T.TTTTT.T.', '.S.PPPPP.S.', '...PP.PP...', '...PP.PP...', '..BBB.BBB..'],
+    scratch: ['...HHHHH..S', '..HHHHHHH.T', '.HHHHHHHHHT', '...SSSSS..T', '...KSKSS..T', '...SSSSS.T.', '..TTTTTTTT.', '.TTTTTTTT..', '.T.TTTTT...', '.S.PPPPP...', '...PP.PP...', '...PP.PP...', '..BBB.BBB..']
+  };
+  var TALL = 13, HALF = 60, BOARD_H = 48, NAIL = 37, LADDER = 53, TICK = 60, SAG = 0.17;
+  /* when things happen, in seconds; the climb is as long as the ladder */
+  var WAIT = 0.9, HIT = 0.42, HITS = 3, STARE = 1.5, SPEED = 34;
+
+  function mount(el) {
+    var cv = $('canvas', el), g = cv.getContext('2d'), W, H, cx, G, top, rise, stars, t = 0, last = 0, ticked = -1;
+    var face = document.createElement('canvas'), fg = face.getContext('2d');
+    face.width = HALF * 2 + 1; face.height = BOARD_H;
+
+    function box(c, x, y, w, h, ink) { c.fillStyle = ink; c.fillRect(Math.round(x), Math.round(y), w, h); }
+    function words(text, y) {
+      var x = Math.round((face.width - text.length * 6 + 1) / 2);
+      text.split('').forEach(function (ch, n) {
+        FONT[ch].forEach(function (row, r) { for (var b = 0; b < 5; b++) if (row & (16 >> b)) box(fg, x + n * 6 + b, y + r, 1, 1, INK.edge); });
+      });
+    }
+    box(fg, 0, 0, face.width, BOARD_H, INK.edge);
+    box(fg, 1, 1, face.width - 2, BOARD_H - 2, INK.signDark);
+    box(fg, 1, 1, face.width - 2, BOARD_H - 4, INK.sign);
+    words('UNDER', 8);
+    words('CONSTRUCTION:', 19);
+    words('CHECK BACK SOON', 32);
+
+    function size() {
+      var r = el.getBoundingClientRect(), d = window.devicePixelRatio || 1, w = el.clientWidth * d, hh = el.clientHeight * d;
+      if (!r.width || !r.height) return;
+      var s = Math.max(1, Math.floor(Math.min(w / 136, hh / 138)));
+      W = Math.ceil(w / s); H = Math.ceil(hh / s);
+      cv.width = W; cv.height = H;
+      cv.style.width = W * s / d + 'px'; cv.style.height = H * s / d + 'px';
+      var tall = clamp(Math.round(H * 0.6), 96, 140);
+      cx = Math.round(W / 2);
+      G = H - Math.max(16, Math.round((H - tall) * 0.36));
+      top = G - tall;
+      rise = tall - 11;
+      stars = [];
+      /* the same sky every time */
+      for (var i = 0, n = 7; i < W * H / 900; i++) { n = (n * 16807) % 2147483647; stars.push([n % W, (n >> 8) % Math.max(1, G - 8), n % 5]); }
+      ticked = -1;
+    }
+    function man(art, ink, x, y, flip) {
+      ART[art].forEach(function (row, r) {
+        for (var c = 0; c < 11; c++) {
+          var ch = row.charAt(flip ? 10 - c : c);
+          if (ch !== '.') box(g, x - 5 + c, y + r, 1, 1, ink[ch] || INK[ch]);
+        }
+      });
+    }
+    function ladder(x) {
+      for (var y = top + 5; y < G; y += 5) box(g, x - 5, y, 11, 1, INK.rung);
+      box(g, x - 6, top + 1, 1, G - top - 1, INK.rail);
+      box(g, x + 6, top + 1, 1, G - top - 1, INK.rail);
+    }
+    function draw() {
+      var climb = rise / SPEED, up = WAIT + climb, broke = up + HIT * HITS, down = broke + STARE, home = down + climb;
+      var since = t - broke, i;
+      box(g, 0, 0, W, H, INK.sky);
+      /* a faint red haze behind the sign, in steps like an old palette */
+      [[96, '#0f0a0e'], [80, '#140b0f'], [62, '#1a0c10'], [42, '#200d11']].forEach(function (z) {
+        for (var y = -z[0]; y <= z[0]; y += 4) {
+          var half = Math.round(Math.sqrt(z[0] * z[0] - y * y) * 1.25 / 4) * 4;
+          if (top + 20 + y < G) box(g, cx - half, top + 20 + y, half * 2, 4, z[1]);
+        }
+      });
+      stars.forEach(function (s) { if (s[2] || Math.floor(t * 1.5 + s[0]) % 5) box(g, s[0], s[1], 1, 1, INK.star); });
+      box(g, 0, G, W, H - G, INK.ground);
+      box(g, 0, G, W, 1, INK.lip);
+      for (i = 3; i < W; i += 17) box(g, i, G + 4 + (i * 7) % 9, 3, 1, INK.lip);
+
+      [-NAIL, NAIL].forEach(function (x) {
+        box(g, cx + x - 2, top - 5, 5, G - top + 5, INK.post);
+        box(g, cx + x + 2, top - 5, 1, G - top + 5, INK.postDark);
+      });
+      box(g, cx + NAIL, top + 5, 1, 1, INK.edge);
+
+      /* the board hangs from the left nail: each column drops by its distance from it */
+      var slope = since < 0 ? 0 : SAG * (1 - Math.exp(-2.6 * since) * Math.cos(9 * since));
+      var strike = t > up && since < 0 ? (t - up) % HIT / HIT : 0;
+      var shake = strike > 0.5 && strike < 0.68 ? 1 : 0;
+      for (i = 0; i < face.width; i++) {
+        g.drawImage(face, i, 0, 1, BOARD_H, cx - HALF + i, top + shake + Math.round((i - HALF + NAIL) * slope), 1, BOARD_H);
+      }
+      box(g, cx - NAIL - 1, top + 4 + shake, 2, 2, INK.nail);
+      if (since < 0) box(g, cx + NAIL - 1 - Math.floor(clamp((t - up) / HIT, 0, 2)), top + 4 + shake, 2, 2, INK.nail);
+      else {
+        var fall = Math.min(since, 3), ny = top + 5 - 46 * fall + 95 * fall * fall, nx = cx + NAIL - 22 * fall;
+        var land = (46 + Math.sqrt(46 * 46 + 4 * 95 * (G - top - 6))) / 190;
+        if (since > land) { ny = G - 1; nx = cx + NAIL - 22 * land; }
+        box(g, nx, ny, since > land ? 3 : 1, since > land ? 1 : 3, INK.nail);
+        /* the hole it left behind */
+        box(g, cx + NAIL - 1, top + 5 + Math.round(2 * NAIL * slope), 2, 2, INK.edge);
+      }
+
+      ladder(cx - LADDER);
+      ladder(cx + LADDER);
+      man('hold', HOLDER, cx - LADDER, top + 9 + (since > 0 && since < 0.5 ? 1 : 0));
+
+      var x = cx + LADDER, hi = top - 2, lo = G - TALL, y;
+      if (t < WAIT) man('stand', CLIMBER, x, lo);
+      else if (t < up || (t >= down && t < home)) {
+        y = t < up ? lo - (t - WAIT) * SPEED : hi + (t - down) * SPEED;
+        y = clamp(Math.round(y), hi, lo);
+        man('climb', CLIMBER, x, y, Math.floor((lo - y) / 5) % 2);
+      } else if (t < broke) {
+        man('work', CLIMBER, x, hi);
+        if (strike < 0.5) {
+          box(g, x - 6, hi + 2, 2, 5, CLIMBER.T); box(g, x - 6, hi, 2, 2, INK.S);
+          box(g, x - 5, hi - 5, 1, 5, INK.post); box(g, x - 7, hi - 7, 5, 3, INK.rail);
+        } else {
+          box(g, x - 8, hi + 7, 5, 2, CLIMBER.T); box(g, x - 10, hi + 7, 2, 2, INK.S);
+          box(g, x - 13, hi + 7, 3, 1, INK.post); box(g, x - 15, hi + 5, 3, 5, INK.rail);
+          if (strike < 0.68) [[-18, 2], [-20, 7], [-18, 12], [-14, 1]].forEach(function (p) { box(g, x + p[0], hi + p[1], 1, 1, INK.spark); });
+        }
+      } else if (t < down) {
+        man(since > 0.9 ? 'scratch' : 'work', CLIMBER, x, hi);
+        if (since < 0.9) { box(g, x, hi - 9, 2, 5, '#ff5f57'); box(g, x, hi - 3, 2, 2, '#ff5f57'); }
+      } else {
+        /* back on the ground, and staying there */
+        var idle = (t - home) % 7;
+        man(idle > 4.6 && idle < 6 ? 'scratch' : idle % 2.6 > 2.45 ? 'blink' : 'stand', CLIMBER, x, lo);
+      }
+    }
+    size();
+    if (window.ResizeObserver) new ResizeObserver(function () { if (el.isConnected) { size(); if (W) draw(); } }).observe(el);
+    if (!motionOK()) { t = 60; if (W) draw(); return; }
+    requestAnimationFrame(function frame(now) {
+      if (!el.isConnected) return;
+      t += Math.min(100, last ? now - last : 0) / 1000;
+      last = now;
+      var n = Math.floor(t * 1000 / TICK);
+      if (W && n !== ticked) { ticked = n; draw(); }
+      requestAnimationFrame(frame);
+    });
+  }
+  return { mount: mount };
+})();
+
+/* =========================================================
    Content model
    ========================================================= */
 var OWNER = 'Lucian Lonsdale', HOME_TITLE = document.title;
@@ -1545,7 +1736,8 @@ var SECTIONS = [
   { id: 'research', name: 'Research', glyph: 'flask' },
   { id: 'writing',  name: 'Writing',  glyph: 'pen' },
   { id: 'support',  name: 'Support',  glyph: 'heart' },
-  { id: 'contact',  name: 'Contact',  glyph: 'mail' }
+  { id: 'contact',  name: 'Contact',  glyph: 'mail' },
+  { id: 'redacted', name: '[redacted]', glyph: 'lock' }
 ];
 var byId = Object.create(null);
 SECTIONS.forEach(function (s) { byId[s.id] = s; });
@@ -2211,6 +2403,7 @@ Finder.prototype = {
       c.appendChild(page(this.route));
       $$('.ac', c).forEach(function (n) { Counter.mount(n); });
       $$('.gha', c).forEach(function (n) { Contrib.mount(n); });
+      $$('.g8', c).forEach(function (n) { Billboard.mount(n); });
     }
     var first = c.firstElementChild;
     if (motionOK()) first.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' });
@@ -2690,6 +2883,8 @@ window.addEventListener('blur', function () { Menu.close(); });
    clears them all to the main window. Shown once per tab.
    ========================================================= */
 /* where each copy's front window starts, in % of the screen; the ones marked 1 are enough on a phone */
+/* the redacted folder is left for people to find */
+var SHOWN = SECTIONS.filter(function (s) { return s.id !== 'redacted'; });
 var STACKS = [[-4, -34, 1], [34, -38], [64, 5, 1], [92, 24], [3, 22, 1], [86, 62, 1], [3, 56, 1], [36, 90, 1], [3, 91]];
 var Intro = {
   el: null,
@@ -2707,25 +2902,25 @@ var Intro = {
        Phones get fewer and shorter ones: most would be hidden, and they are slow to draw. */
     var phone = small(), stacks = phone ? STACKS.filter(function (at) { return at[2]; }) : STACKS, from = phone ? 3 : 0;
     stacks.forEach(function (at, g) {
-      for (var i = from; i < SECTIONS.length; i++) {
-        var s = SECTIONS[(g * 3 + i) % SECTIONS.length];
+      for (var i = from; i < SHOWN.length; i++) {
+        var s = SHOWN[(g * 3 + i) % SHOWN.length];
         var w = h('<div class="iw iw-copy" data-go="' + s.id + '" aria-hidden="true" style="--i:' + i + ';--x:calc(' + at[0] + 'vw - 6 * var(--dx));--y:calc(' + at[1] + 'dvh - 6 * var(--dy))"><div class="iw-bar">' + s.name + '</div><div class="iw-body" inert></div>' + lights + '</div>');
         $('.l-close', w).tabIndex = -1;
         /* only the front window of a copy shows enough to need its page */
-        if (i === SECTIONS.length - 1) {
+        if (i === SHOWN.length - 1) {
           $('.iw-body', w).appendChild(page(s.id));
           if (s.id === 'projects') $('.gha', w).remove();
         }
         el.appendChild(w);
       }
     });
-    SECTIONS.slice().reverse().forEach(function (s, i) {
+    SHOWN.slice().reverse().forEach(function (s, i) {
       var w = h('<div class="iw" data-go="' + s.id + '" aria-hidden="true" style="--i:' + i + '"><div class="iw-bar">' + s.name + '</div><div class="iw-body" inert></div>' + lights + '</div>');
       $('.l-close', w).tabIndex = -1;
       $('.iw-body', w).appendChild(page(s.id));
       el.appendChild(w);
     });
-    el.appendChild(h('<div class="iw" style="--i:' + SECTIONS.length + '"><div class="iw-bar">' + OWNER + '</div>' + lights +
+    el.appendChild(h('<div class="iw" style="--i:' + SHOWN.length + '"><div class="iw-bar">' + OWNER + '</div>' + lights +
       '<div class="iw-body iw-hi" tabindex="0"></div></div>'));
     var body = $('.iw-hi', el);
     body.appendChild(page('intro'));
@@ -2751,7 +2946,7 @@ var Intro = {
     body.addEventListener('scroll', this.more, { passive: true });
     window.addEventListener('resize', this.more);
     this.more();
-    var step = phone ? 16 : 13, copies = stacks.length * (SECTIONS.length - from);
+    var step = phone ? 16 : 13, copies = stacks.length * (SHOWN.length - from);
     if (motionOK()) el.animate([{ backgroundColor: 'transparent' }, {}], { duration: 500, easing: 'ease-in' });
     if (motionOK()) $$('.iw', el).forEach(function (w, i) {
       w.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: i < copies ? i * step : copies * step + (i - copies) * 50, easing: 'cubic-bezier(.34,1.3,.64,1)', fill: 'backwards' });
