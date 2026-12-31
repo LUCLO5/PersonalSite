@@ -90,7 +90,6 @@
   /* Liquid Glass */
   --win-glass: rgb(253 253 254 / .74);
   --win-solid: #fbfbfc;
-  --omen: .2;
   --side-glass: rgb(236 237 241 / .5);
   --card-glass: rgb(255 255 255 / .7);
   --card-edge: rgb(0 0 0 / .06);
@@ -143,7 +142,6 @@
 
   --win-glass: rgb(28 28 30 / .74);
   --win-solid: #1c1c1e;
-  --omen: .3;
   --side-glass: rgb(255 255 255 / .035);
   --card-glass: rgb(255 255 255 / .055);
   --card-edge: rgb(255 255 255 / .08);
@@ -525,19 +523,13 @@ html:not(.js) .credit { position: static; transform: none; }
 .f-item.sel .nm { background: var(--accent); color: #fff; }
 .window.inactive .f-item.sel .nm { background: var(--fill-2); color: var(--label); }
 
-/* a red glow behind the last folder, only just there */
-.f-item[data-id=redacted] { position: relative; isolation: isolate; }
-.f-item[data-id=redacted]::before {
-  content: ''; position: absolute; z-index: -1; left: 50%; top: calc(15px + 135px * var(--s)); width: 150px; height: 130px; margin: -65px 0 0 -75px;
-  background: radial-gradient(closest-side, rgb(255 32 32 / var(--omen)), rgb(255 32 32 / 0));
-  animation: omen 7s ease-in-out infinite alternate; pointer-events: none;
-}
-@keyframes omen { from { opacity: .5; } }
-
-/* the 8-bit scene behind it fills the window */
-.g8 canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
-.js .g8 { position: absolute; inset: 0; overflow: hidden; background: #0a090d; }
-.js .g8 > :not(canvas) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* the construction scene fills the window */
+.js .g8 { position: absolute; inset: 0; overflow: hidden; background: var(--win-solid); }
+.g8 canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; opacity: 0; transition: opacity .35s ease; }
+.g8 canvas.on { opacity: 1; }
+.js .g8 :is(h1, p) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.g8 a { display: none; position: absolute; right: 14px; bottom: 9px; font-size: 10px; color: rgb(255 255 255 / .75); text-shadow: 0 1px 2px rgb(0 0 0 / .7); }
+.g8 a.on { display: block; }
 
 .f-empty { padding: 72px 24px; text-align: center; color: var(--label-3); font-size: 13px; line-height: 1.5; }
 .f-empty b { display: block; color: var(--label); font-size: 15px; font-weight: 600; margin-bottom: 4px; }
@@ -812,7 +804,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 }
 @media (prefers-reduced-motion: reduce) {
   .stage, .stage.away { transition: none; }
-  .pb-caret, .f-item[data-id=redacted]::before { animation: none; }
+  .pb-caret { animation: none; }
 }
 @media (hover: none) { .pb-hint { display: none; } }
 
@@ -1135,11 +1127,12 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   </article>
 </section>
 
-<section id="t-redacted">
+<section id="t-wip">
   <div class="g8">
     <canvas aria-hidden="true"></canvas>
-    <h1>[redacted]</h1>
-    <p>Under Construction: Check Back Soon</p>
+    <h1>Under Construction</h1>
+    <p>Check Back Soon</p>
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather: Open-Meteo</a>
   </div>
 </section>
 </div>
@@ -1194,7 +1187,7 @@ var G = {
   pen: '<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
   heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
   mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
-  lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  cone: '<path d="M9.3 6.2a4.6 4.6 0 0 0 5.4 0"/><path d="M7.9 10.7c.9.8 2.4 1.3 4.1 1.3s3.2-.5 4.1-1.3"/><path d="m13.9 3.5 4.7 14.1"/><path d="m10.1 3.5-4.7 14.1"/><path d="M10.1 3.5a2 1 0 0 1 3.8 0"/><path d="M5.4 17.6c0 1.9 3 3.4 6.6 3.4s6.6-1.5 6.6-3.4"/>',
   search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
   chevL: '<path d="m15 18-6-6 6-6"/>',
   chevR: '<path d="m9 18 6-6-6-6"/>',
@@ -1555,169 +1548,707 @@ var Counter = {
 };
 
 /* =========================================================
-   [redacted]: a small 8-bit scene. One worker holds the sign,
-   the other climbs up, hammers it, knocks a nail out and
-   climbs back down. Drawn on a low-resolution grid and scaled
-   by whole pixels, so it stays sharp at any size.
+   The construction folder: a pixel-art scene. Dallas, a
+   billboard and two workers on ladders. One holds the sign,
+   the other climbs up, hammers a nail loose and climbs back
+   down. The light and the weather are the visitor's own.
+   Everything is drawn here on a small grid and scaled by
+   whole pixels, so it stays sharp at any size.
    ========================================================= */
 var Billboard = (function () {
-  var INK = {
-    sky: '#0a090d', star: '#4a4653', ground: '#1b181f', lip: '#322c38', post: '#4b3b35', postDark: '#33282a',
-    sign: '#f2b632', signDark: '#c98a1d', edge: '#17131a', nail: '#d9dde3', spark: '#fff3c4', rail: '#a3a9b5', rung: '#737a88',
-    S: '#e8b08a', k: '#4a2f26', K: '#17131a', P: '#39466b', B: '#17131a'
+  var TAU = Math.PI * 2, INK = '#231a26';
+  var HALF = 72, BOARD = 60, LAMPS = 14, NAIL = 52, LADDER = 70, TALL = 130, DEPTH = 10, LEAN = 0.45, RUNG = 6;
+
+  /* ---- small helpers ---- */
+  function layer(w, hh) { var c = document.createElement('canvas'); c.width = w; c.height = hh; var g = c.getContext('2d'); g.imageSmoothingEnabled = false; return { c: c, g: g, w: w, h: hh }; }
+  function px(g, x, y, w, hh, ink) { g.fillStyle = ink; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(hh)); }
+  function rgb(c) { return [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); }); }
+  function mix(a, b, k) { var p = rgb(a), q = rgb(b); k = clamp(k, 0, 1); return '#' + p.map(function (v, i) { return ('0' + Math.round(v + (q[i] - v) * k).toString(16)).slice(-2); }).join(''); }
+  function dice(n) { return function () { n = n + 0x6D2B79F5 | 0; var q = Math.imul(n ^ n >>> 15, 1 | n); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; }; }
+  function hash(n) { var v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); }
+  function lerp(a, b, k) { return a + (b - a) * k; }
+  function part01(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+  function smooth(k) { return k * k * (3 - 2 * k); }
+  /* colour a finished layer without touching what is transparent */
+  function tint(l, ink, k, how) { l.g.save(); l.g.globalCompositeOperation = how || 'source-atop'; l.g.globalAlpha = k; l.g.fillStyle = ink; l.g.fillRect(0, 0, l.w, l.h); l.g.restore(); }
+  var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  function bayer(x, y) { return BAYER[(y & 3) * 4 + (x & 3)] / 16 - 0.5; }
+
+  /* =======================================================
+     The visitor's sky. The hour comes from their own clock.
+     The weather comes from /api/weather, which knows only the
+     city their connection is in; without it the sky is clear
+     ======================================================= */
+  var LIGHT = {
+    night: { sky: ['#070a1f', '#0a1030', '#0f1740', '#16204f', '#1f2a5e', '#2a356c', '#374379', '#475186', '#5a6192'], lamp: 1, day: 0, wash: '#0b1036', k: 0.3, edge: '#6674b8', land: '#6f7fc0', man: '#1b2466', mk: 0.26 },
+    dawn: { sky: ['#27407f', '#3d5595', '#5f6faa', '#8a87b8', '#b89bbb', '#dfa9ae', '#f7bd9f', '#ffd3a0', '#ffe6b5'], lamp: 0.6, day: 0.6, wash: '#c0a2c4', k: 0.28, edge: '#ffe0b8', land: '#ffe2d8', man: '#ffb48a', mk: 0.08 },
+    day: { sky: ['#2f7fd6', '#3f8fe0', '#529ee8', '#68aeee', '#80bdf2', '#99cbf5', '#b2d8f7', '#cae5f9', '#e0f0fa'], lamp: 0, day: 1, wash: '#a9c3de', k: 0.6, edge: '#ffffff', land: '#ffffff', man: '#ffffff', mk: 0 },
+    dusk: { sky: ['#141a45', '#1f2560', '#343080', '#5a3d94', '#8c4f9c', '#c4688f', '#ee8d7c', '#ffb877', '#ffd79a'], lamp: 0.95, day: 0.3, wash: '#8a5a8e', k: 0.05, edge: '#ffb27a', land: '#e2bcc6', man: '#5a2a7a', mk: 0.12 }
   };
-  var HOLDER = { H: '#eceef2', T: '#3f9a5c' }, CLIMBER = { H: '#ff5f57', T: '#4a86d8' };
-  /* 5 x 7 letters, one number a row */
-  var FONT = {
-    U: [17, 17, 17, 17, 17, 17, 14], N: [17, 25, 21, 19, 17, 17, 17], D: [30, 17, 17, 17, 17, 17, 30], E: [31, 16, 16, 30, 16, 16, 31],
-    R: [30, 17, 17, 30, 20, 18, 17], C: [14, 17, 16, 16, 16, 17, 14], O: [14, 17, 17, 17, 17, 17, 14], S: [15, 16, 16, 14, 1, 1, 30],
-    T: [31, 4, 4, 4, 4, 4, 4], I: [14, 4, 4, 4, 4, 4, 14], H: [17, 17, 17, 31, 17, 17, 17], K: [17, 18, 20, 24, 20, 18, 17],
-    B: [30, 17, 17, 30, 17, 17, 30], A: [14, 17, 17, 31, 17, 17, 17], ':': [0, 4, 4, 0, 4, 4, 0], ' ': [0, 0, 0, 0, 0, 0, 0]
+  function blend(a, b, k) {
+    var o = {};
+    Object.keys(a).forEach(function (n) { o[n] = typeof a[n] === 'number' ? lerp(a[n], b[n], k) : typeof a[n] === 'string' ? mix(a[n], b[n], k) : a[n].map(function (c, i) { return mix(c, b[n][i], k); }); });
+    return o;
+  }
+  var found = null, asked = null, forced = {};
+  function hourOf(d) { return d.getHours() + d.getMinutes() / 60; }
+  function ask() {
+    if (asked) return asked;
+    if (!window.fetch || /github\.io$|^localhost$|^$/.test(location.hostname)) return (asked = Promise.resolve());
+    asked = fetch('/api/weather').then(function (r) { return r.ok ? r.json() : null; }).then(function (w) { if (w && typeof w.code === 'number') found = w; }).catch(function () {});
+    setTimeout(function () { asked = null; }, 18e5);
+    return asked;
+  }
+  function around() {
+    var w = found || {}, code = forced.code !== undefined ? forced.code : w.code || 0;
+    var h = forced.hour !== undefined ? forced.hour : hourOf(new Date());
+    var rise = w.sunrise ? hourOf(new Date(w.sunrise * 1000)) : 0, set = w.sunset ? hourOf(new Date(w.sunset * 1000)) : 0;
+    /* a connection from another part of the world would put the sun in the wrong place */
+    if (!(rise > 3 && rise < 10 && set > 15 && set < 23)) { rise = 6.8; set = 18.4; }
+    var keys = [[rise - 1.3, 'night'], [rise - 0.1, 'dawn'], [rise + 1.4, 'day'], [set - 1.5, 'day'], [set + 0.1, 'dusk'], [set + 1.3, 'night']], o = LIGHT.night;
+    for (var i = 0; i < 5; i++) if (h >= keys[i][0] && h <= keys[i + 1][0]) o = blend(LIGHT[keys[i][1]], LIGHT[keys[i + 1][1]], (h - keys[i][0]) / (keys[i + 1][0] - keys[i][0]));
+    o = blend(o, o, 0);
+    var drizzle = code >= 51 && code <= 57, shower = code >= 80 && code <= 82, rain = code >= 61 && code <= 67, snow = code >= 71 && code <= 77 || code === 85 || code === 86;
+    var heavy = [1, 1, 1, 0.75, 0.75, 1][code % 10] || 0.7;
+    o.rain = drizzle ? 0.3 : rain || shower ? (code % 10 < 2 ? 0.5 : heavy) : code >= 95 ? 1 : 0;
+    o.snow = snow ? (code === 71 || code === 77 || code === 85 ? 0.45 : code === 73 ? 0.75 : 1) : 0;
+    o.fog = code === 45 || code === 48 ? 1 : 0;
+    o.storm = code >= 95;
+    o.cover = code === 0 ? 0.12 : code === 1 ? 0.25 : code === 2 ? 0.5 : 1;
+    o.gray = code < 2 ? 0 : code === 2 ? 0.12 : code === 3 ? 0.62 : o.fog ? 0.6 : o.storm ? 0.95 : o.snow ? 0.7 : 0.82;
+    o.wind = forced.code !== undefined ? (o.storm ? 34 : 12) : clamp(w.wind || 8, 0, 70);
+    var flat = mix('#1b2136', o.rain ? '#8693a5' : '#a9b3c0', o.day);
+    o.sky = o.sky.map(function (c, n) { return mix(c, mix(flat, o.day > 0.5 ? '#ffffff' : '#7680a0', n * 0.035), o.gray * 0.94); });
+    o.land = mix(o.land, '#b4bccd', o.gray * 0.55 * o.day);
+    o.edge = mix(o.edge, flat, o.gray * 0.7);
+    o.lit = o.lamp + o.gray * 0.55 > 0.5;
+    o.lamp = Math.max(o.lamp, o.gray * 0.55);
+    o.sun = h > rise - 0.3 && h < set + 0.3 ? (h - rise) / (set - rise) : null;
+    o.moon = o.sun === null ? ((h - set + 24) % 24) / (24 - set + rise) : null;
+    return o;
+  }
+
+  /* =======================================================
+     The workers: parts drawn one at a time, each with its own
+     shading and outline, posed by where the hands and feet are
+     ======================================================= */
+  var BW = 60, BH = 64, OX = 30, OY = 54;
+  var HAT = ['.....112222.....', '...1122222233...', '..112222222233..', '..122222222333..', '.12222222222333.', '1111222222222233'];
+  var HEAD = {
+    front: HAT.concat(['..kzzzzzzzzzzk..', '..kswessssewsk..', '..kswessssewsk..', '..kspsssssspsk..', '...szssmmsszs...', '....zssssssz....']),
+    blink: HAT.concat(['..kzzzzzzzzzzk..', '..kssssssssssk..', '..skksssssskks..', '..kspsssssspsk..', '...szssmmsszs...', '....zssssssz....']),
+    shock: HAT.concat(['..kzwwzzzzwwzk..', '..kswessssewsk..', '..kswwsssswwsk..', '..kspssmmsspsk..', '...szsmmmmszs...', '....zssmmssz....']),
+    up: HAT.slice(0, 5).concat(['.11222222222233.', '..kswessssewsk..', '..kssssssssssk..', '..kspsszzsspsk..', '...szssmmsszs...', '....zssssssz....', '.....zzzzzz.....']),
+    back: HAT.concat(['..kkkkkkkkkkkk..', '..kKkkKkkkKkkk..', '..kkKkkkKkkkkk..', '..zkkkkkkkkkkz..', '...kkkkkkkkkk...', '.....szzzzs.....']),
+    side: ['......12222.....', '....1122222233..', '...112222222233.', '...122222222333.', '..1222222222333.', '11112222222233..', '..zzzzzzkkkkkk..', '..swesssszkkk...', '..swesssszkkk...', '.sssssssszkkk...', '..smmssssskk....', '...zssssszz.....']
   };
-  var LEGS = ['..TTTTTTT..', '..TTTTTTT..', '..PPPPPPP..', '..PPP.PPP..', '..PPP.PPP..', '..BBB.BBB..'];
-  var ART = {
-    hold: ['....HHH....', 'S..HHHHH..S', 'T.HHHHHHH.T', 'T..kkkkk..T', 'T..kSSSk..T', '.TTTTTTTTT.', '..TTTTTTT..'].concat(LEGS),
-    climb: ['....HHH....', 'S..HHHHH...', 'T.HHHHHHH..', 'T..kkkkk...', 'T..kSSSk..S', '.TTTTTTT..T', '..TTTTTTTTT', '..TTTTTTT..', '..PPPPPPP..', '..PPP.PPP..', '..PPP.PPP..', '..PPP.BBB..', '..BBB......'],
-    work: ['...HHHHH...', '..HHHHHHH..', '.HHHHHHHH..', '...SSSkk...', '...KSSSk...', '...SSSS....', '..TTTTTTT..'].concat(LEGS),
-    stand: ['...HHHHH...', '..HHHHHHH..', '.HHHHHHHHH.', '...SSSSS...', '...KSKSS...', '...SSSSS...', '..TTTTTTT..', '.TTTTTTTTT.', '.T.TTTTT.T.', '.S.PPPPP.S.', '...PP.PP...', '...PP.PP...', '..BBB.BBB..'],
-    blink: ['...HHHHH...', '..HHHHHHH..', '.HHHHHHHHH.', '...SSSSS...', '...SSSSS...', '...SSSSS...', '..TTTTTTT..', '.TTTTTTTTT.', '.T.TTTTT.T.', '.S.PPPPP.S.', '...PP.PP...', '...PP.PP...', '..BBB.BBB..'],
-    scratch: ['...HHHHH..S', '..HHHHHHH.T', '.HHHHHHHHHT', '...SSSSS..T', '...KSKSS..T', '...SSSSS.T.', '..TTTTTTTT.', '.TTTTTTTT..', '.T.TTTTT...', '.S.PPPPP...', '...PP.PP...', '...PP.PP...', '..BBB.BBB..']
+  /* capitals are the vest, the shirt and the belt; q is the middle of the trousers */
+  var TORSO = {
+    back: ['..Vvvvvvvx..', '.VvvvvvvvvX.', '.VyvvvvvvYX.', '.VyvvvvvvYX.', '.VyvvvvvvYX.', '.yyyyyyyyYY.', '.VvvvvvvvvX.', '.bbbbddbbbb.', '.PqqqqqqqqQ.', '.PqqqqqqqqQ.'],
+    front: ['..VvtttTvx..', '.VvvttTTvvX.', '.VyvttTTvYX.', '.VyvttTTvYX.', '.VyvttTTvYX.', '.yyyttTTyYY.', '.VvvttTTvvX.', '.bbbbddbbbb.', '.PqqqqqqqqQ.', '.PqqqqqqqqQ.'],
+    side: ['...Vvvvvx...', '..VvvvvvvX..', '..VvvyvvvX..', '..VvvyvvvX..', '..VvvyvvvX..', '..yyyyyyYY..', '..VvvvvvvX..', '..bbdbbbbb..', '..PqqqqqqQ..', '..PqqqqqqQ..']
   };
-  var TALL = 13, HALF = 60, BOARD_H = 48, NAIL = 37, LADDER = 53, TICK = 60, SAG = 0.17;
-  /* when things happen, in seconds; the climb is as long as the ladder */
-  var WAIT = 0.9, HIT = 0.42, HITS = 3, STARE = 1.5, SPEED = 34;
+  function look(o) { return Object.assign({ s: '#f2bd92', z: '#c98662', p: '#ee9a80', m: '#8c3b35', w: '#ffffff', e: '#2c2333', V: '#ffa04a', v: '#f47b20', x: '#c9570f', X: '#a8430c', y: '#f7f3b0', Y: '#cfc979', b: '#4a2f24', d: '#e0b04a' }, o); }
+  var RED = look({ 1: '#fff0a8', 2: '#ffc93c', 3: '#d98f1c', k: '#7a3f22', K: '#a65c30', t: '#6fb0ea', T: '#3f7fc4', P: '#6f8bbd', q: '#4d659a', Q: '#33456f', arm: ['#8cc4f2', '#569bdc', '#2f68ab'], leg: ['#6f8bbd', '#4d659a', '#33456f'] });
+  var GRAY = look({ 1: '#ffffff', 2: '#dfe5ee', 3: '#9aa6bb', k: '#33303f', K: '#53506a', s: '#c98a5e', z: '#985f3f', p: '#c4775a', t: '#d0584f', T: '#9c3a3a', P: '#8d7a63', q: '#6b5a49', Q: '#483b33', arm: ['#e87e70', '#c94c47', '#8f3136'], leg: ['#8d7a63', '#6b5a49', '#483b33'] });
+  var GLOVE = ['#e9d6b0', '#c9a876', '#94744b'], BOOT = ['#8a5a38', '#613b26', '#3d2418'];
 
-  function mount(el) {
-    var cv = $('canvas', el), g = cv.getContext('2d'), W, H, cx, G, top, rise, stars, t = 0, last = 0, ticked = -1;
-    var face = document.createElement('canvas'), fg = face.getContext('2d');
-    face.width = HALF * 2 + 1; face.height = BOARD_H;
-
-    function box(c, x, y, w, h, ink) { c.fillStyle = ink; c.fillRect(Math.round(x), Math.round(y), w, h); }
-    function words(text, y) {
-      var x = Math.round((face.width - text.length * 6 + 1) / 2);
-      text.split('').forEach(function (ch, n) {
-        FONT[ch].forEach(function (row, r) { for (var b = 0; b < 5; b++) if (row & (16 >> b)) box(fg, x + n * 6 + b, y + r, 1, 1, INK.edge); });
-      });
+  var body = new Array(BW * BH), piece = new Array(BW * BH), sprite = layer(BW, BH), shade = null;
+  function dot(x, y, ink) { x = Math.round(x) + OX; y = Math.round(y) + OY; if (x >= 0 && y >= 0 && x < BW && y < BH) piece[y * BW + x] = ink; }
+  /* settle the piece just drawn onto the body, with a dark line around it */
+  function settle(ramp) {
+    var i, x, n = BW * BH, ring = [];
+    for (i = 0; i < n; i++) {
+      x = i % BW;
+      if (piece[i]) { if (ramp) piece[i] = ramp[!piece[i - 1] ? 0 : !piece[i + 1] ? 2 : 1]; continue; }
+      if ((x && piece[i - 1]) || (x < BW - 1 && piece[i + 1]) || piece[i - BW] || piece[i + BW]) ring.push(i);
     }
-    box(fg, 0, 0, face.width, BOARD_H, INK.edge);
-    box(fg, 1, 1, face.width - 2, BOARD_H - 2, INK.signDark);
-    box(fg, 1, 1, face.width - 2, BOARD_H - 4, INK.sign);
-    words('UNDER', 8);
-    words('CONSTRUCTION:', 19);
-    words('CHECK BACK SOON', 32);
-
-    function size() {
-      var r = el.getBoundingClientRect(), d = window.devicePixelRatio || 1, w = el.clientWidth * d, hh = el.clientHeight * d;
-      if (!r.width || !r.height) return;
-      var s = Math.max(1, Math.floor(Math.min(w / 136, hh / 138)));
-      W = Math.ceil(w / s); H = Math.ceil(hh / s);
-      cv.width = W; cv.height = H;
-      cv.style.width = W * s / d + 'px'; cv.style.height = H * s / d + 'px';
-      var tall = clamp(Math.round(H * 0.6), 96, 140);
-      cx = Math.round(W / 2);
-      G = H - Math.max(16, Math.round((H - tall) * 0.36));
-      top = G - tall;
-      rise = tall - 11;
-      stars = [];
-      /* the same sky every time */
-      for (var i = 0, n = 7; i < W * H / 900; i++) { n = (n * 16807) % 2147483647; stars.push([n % W, (n >> 8) % Math.max(1, G - 8), n % 5]); }
-      ticked = -1;
-    }
-    function man(art, ink, x, y, flip) {
-      ART[art].forEach(function (row, r) {
-        for (var c = 0; c < 11; c++) {
-          var ch = row.charAt(flip ? 10 - c : c);
-          if (ch !== '.') box(g, x - 5 + c, y + r, 1, 1, ink[ch] || INK[ch]);
-        }
-      });
-    }
-    function ladder(x) {
-      for (var y = top + 5; y < G; y += 5) box(g, x - 5, y, 11, 1, INK.rung);
-      box(g, x - 6, top + 1, 1, G - top - 1, INK.rail);
-      box(g, x + 6, top + 1, 1, G - top - 1, INK.rail);
-    }
-    function draw() {
-      var climb = rise / SPEED, up = WAIT + climb, broke = up + HIT * HITS, down = broke + STARE, home = down + climb;
-      var since = t - broke, i;
-      box(g, 0, 0, W, H, INK.sky);
-      /* a faint red haze behind the sign, in steps like an old palette */
-      [[96, '#0f0a0e'], [80, '#140b0f'], [62, '#1a0c10'], [42, '#200d11']].forEach(function (z) {
-        for (var y = -z[0]; y <= z[0]; y += 4) {
-          var half = Math.round(Math.sqrt(z[0] * z[0] - y * y) * 1.25 / 4) * 4;
-          if (top + 20 + y < G) box(g, cx - half, top + 20 + y, half * 2, 4, z[1]);
-        }
-      });
-      stars.forEach(function (s) { if (s[2] || Math.floor(t * 1.5 + s[0]) % 5) box(g, s[0], s[1], 1, 1, INK.star); });
-      box(g, 0, G, W, H - G, INK.ground);
-      box(g, 0, G, W, 1, INK.lip);
-      for (i = 3; i < W; i += 17) box(g, i, G + 4 + (i * 7) % 9, 3, 1, INK.lip);
-
-      [-NAIL, NAIL].forEach(function (x) {
-        box(g, cx + x - 2, top - 5, 5, G - top + 5, INK.post);
-        box(g, cx + x + 2, top - 5, 1, G - top + 5, INK.postDark);
-      });
-      box(g, cx + NAIL, top + 5, 1, 1, INK.edge);
-
-      /* the board hangs from the left nail: each column drops by its distance from it */
-      var slope = since < 0 ? 0 : SAG * (1 - Math.exp(-2.6 * since) * Math.cos(9 * since));
-      var strike = t > up && since < 0 ? (t - up) % HIT / HIT : 0;
-      var shake = strike > 0.5 && strike < 0.68 ? 1 : 0;
-      for (i = 0; i < face.width; i++) {
-        g.drawImage(face, i, 0, 1, BOARD_H, cx - HALF + i, top + shake + Math.round((i - HALF + NAIL) * slope), 1, BOARD_H);
-      }
-      box(g, cx - NAIL - 1, top + 4 + shake, 2, 2, INK.nail);
-      if (since < 0) box(g, cx + NAIL - 1 - Math.floor(clamp((t - up) / HIT, 0, 2)), top + 4 + shake, 2, 2, INK.nail);
-      else {
-        var fall = Math.min(since, 3), ny = top + 5 - 46 * fall + 95 * fall * fall, nx = cx + NAIL - 22 * fall;
-        var land = (46 + Math.sqrt(46 * 46 + 4 * 95 * (G - top - 6))) / 190;
-        if (since > land) { ny = G - 1; nx = cx + NAIL - 22 * land; }
-        box(g, nx, ny, since > land ? 3 : 1, since > land ? 1 : 3, INK.nail);
-        /* the hole it left behind */
-        box(g, cx + NAIL - 1, top + 5 + Math.round(2 * NAIL * slope), 2, 2, INK.edge);
-      }
-
-      ladder(cx - LADDER);
-      ladder(cx + LADDER);
-      man('hold', HOLDER, cx - LADDER, top + 9 + (since > 0 && since < 0.5 ? 1 : 0));
-
-      var x = cx + LADDER, hi = top - 2, lo = G - TALL, y;
-      if (t < WAIT) man('stand', CLIMBER, x, lo);
-      else if (t < up || (t >= down && t < home)) {
-        y = t < up ? lo - (t - WAIT) * SPEED : hi + (t - down) * SPEED;
-        y = clamp(Math.round(y), hi, lo);
-        man('climb', CLIMBER, x, y, Math.floor((lo - y) / 5) % 2);
-      } else if (t < broke) {
-        man('work', CLIMBER, x, hi);
-        if (strike < 0.5) {
-          box(g, x - 6, hi + 2, 2, 5, CLIMBER.T); box(g, x - 6, hi, 2, 2, INK.S);
-          box(g, x - 5, hi - 5, 1, 5, INK.post); box(g, x - 7, hi - 7, 5, 3, INK.rail);
-        } else {
-          box(g, x - 8, hi + 7, 5, 2, CLIMBER.T); box(g, x - 10, hi + 7, 2, 2, INK.S);
-          box(g, x - 13, hi + 7, 3, 1, INK.post); box(g, x - 15, hi + 5, 3, 5, INK.rail);
-          if (strike < 0.68) [[-18, 2], [-20, 7], [-18, 12], [-14, 1]].forEach(function (p) { box(g, x + p[0], hi + p[1], 1, 1, INK.spark); });
-        }
-      } else if (t < down) {
-        man(since > 0.9 ? 'scratch' : 'work', CLIMBER, x, hi);
-        if (since < 0.9) { box(g, x, hi - 9, 2, 5, '#ff5f57'); box(g, x, hi - 3, 2, 2, '#ff5f57'); }
-      } else {
-        /* back on the ground, and staying there */
-        var idle = (t - home) % 7;
-        man(idle > 4.6 && idle < 6 ? 'scratch' : idle % 2.6 > 2.45 ? 'blink' : 'stand', CLIMBER, x, lo);
-      }
-    }
-    size();
-    if (window.ResizeObserver) new ResizeObserver(function () { if (el.isConnected) { size(); if (W) draw(); } }).observe(el);
-    if (!motionOK()) { t = 60; if (W) draw(); return; }
-    requestAnimationFrame(function frame(now) {
-      if (!el.isConnected) return;
-      t += Math.min(100, last ? now - last : 0) / 1000;
-      last = now;
-      var n = Math.floor(t * 1000 / TICK);
-      if (W && n !== ticked) { ticked = n; draw(); }
-      requestAnimationFrame(frame);
+    for (i = 0; i < n; i++) { if (piece[i]) body[i] = piece[i]; piece[i] = 0; }
+    ring.forEach(function (k) { body[k] = INK; });
+  }
+  function stamp(map, x, y, ink, flip) {
+    map.forEach(function (row, r) {
+      for (var c = 0, w = row.length; c < w; c++) { var ch = row.charAt(flip ? w - 1 - c : c); if (ch !== '.') dot(x + c, y + r, ink[ch]); }
     });
   }
-  return { mount: mount };
+  function line(x0, y0, x1, y1, w) {
+    var n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1));
+    for (var i = 0; i <= n; i++) for (var a = 0; a < w; a++) for (var b = 0; b < w; b++) dot(lerp(x0, x1, i / n) - (w - 1) / 2 + a, lerp(y0, y1, i / n) - (w - 1) / 2 + b, 1);
+  }
+  function limb(x0, y0, x1, y1, bend, w, ramp) {
+    var dx = x1 - x0, dy = y1 - y0, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var ex = (x0 + x1) / 2 - dy / len * bend, ey = (y0 + y1) / 2 + dx / len * bend;
+    line(x0, y0, ex, ey, w); line(ex, ey, x1, y1, w); settle(ramp);
+  }
+  function hand(p) { for (var a = -1; a < 2; a++) for (var b = -1; b < 2; b++) dot(p[0] + a, p[1] + b, 1); settle(GLOVE); }
+  function boot(p, view) {
+    var l = view === 'side' ? -3 : -2;
+    for (var a = l; a < 2; a++) for (var b = -3; b < 0; b++) if (b > -3 || a > l) dot(p[0] + a, p[1] + b, 1);
+    settle(BOOT);
+  }
+  function hammer(p, ang) {
+    var s = Math.sin(ang), c = -Math.cos(ang), i, j;
+    for (i = -2; i < 9; i++) dot(p[0] + s * i, p[1] + c * i, '#b9824a');
+    for (i = 8; i < 11.5; i += 0.5) for (j = -3; j < 3.5; j += 0.5) dot(p[0] + s * i - c * j, p[1] + c * i + s * j, i < 9 ? '#6d7689' : j < -1.5 ? '#ffffff' : '#aeb8c9');
+    settle();
+  }
+  function man(g, x, y, ink, o) {
+    var i, v = o.view, bob = o.bob || 0, lean = o.lean || 0, hip = -9 + bob, sh = hip - 7;
+    for (i = 0; i < body.length; i++) body[i] = 0;
+    var feet = o.feet || [[-3, 0], [3, 0]], hands = o.hands, wide = v === 'side' ? 1 : 5;
+    function arm(n) { limb(lean + (n ? wide : -wide), sh, hands[n][0], hands[n][1], (o.bend || [2, -2])[n], 3, ink.arm); if (o.hammer && o.hammer[0] === n) hammer(hands[n], o.hammer[1]); hand(hands[n]); }
+    if (v === 'side') arm(1);
+    [0, 1].forEach(function (n) { limb(n ? 2 : -2, hip, feet[n][0], feet[n][1] - 3, (o.knee || [0, 0])[n], 3, ink.leg); boot(feet[n], v); });
+    stamp(TORSO[v], Math.round(lean * 0.5) - 6, hip - 9, ink); settle();
+    if (v !== 'side' && !o.over) { arm(0); arm(1); }
+    stamp(HEAD[o.head || v], lean - 8, hip - 20 + (o.nod || 0), ink, o.flip); settle();
+    if (v === 'side') arm(0); else if (o.over) { arm(0); arm(1); }
+    sprite.g.clearRect(0, 0, BW, BH);
+    for (i = 0; i < body.length; i++) if (body[i]) { sprite.g.fillStyle = body[i]; sprite.g.fillRect(i % BW, (i / BW) | 0, 1, 1); }
+    if (shade && shade.mk) tint(sprite, shade.man, shade.mk);
+    g.drawImage(sprite.c, Math.round(x) - OX, Math.round(y) - OY);
+  }
+  /* hands and feet stay on their rungs while the body moves past them */
+  function climbing(dist) {
+    var p = dist / (RUNG * 2);
+    function turn(off) { return ((p + off) % 1 + 1) % 1; }
+    function grip(off) { var u = turn(off); return RUNG * 2 * (u < 0.66 ? u : 0.66 * (1 - smooth((u - 0.66) / 0.34))); }
+    function lift(off) { var u = turn(off); return u < 0.66 ? 0 : Math.sin((u - 0.66) / 0.34 * Math.PI); }
+    var a = grip(0), b = grip(0.5);
+    return {
+      view: 'back', bob: -Math.round(Math.abs(Math.sin(p * TAU))), lean: Math.round(Math.sin(p * TAU)), nod: -1,
+      hands: [[-6 - lift(0) * 2, -28 + a], [6 + lift(0.5) * 2, -28 + b]], bend: [-2, 2],
+      feet: [[-4, Math.min(dist, -4 + b)], [4, Math.min(dist, -4 + a)]], knee: [2, -2]
+    };
+  }
+
+  /* =======================================================
+     The sign: a lit front, layers of thickness behind
+     it, and a tilt made of two pixel-perfect shears
+     ======================================================= */
+  var FONT = {
+    U: [99, 99, 99, 99, 99, 99, 99, 127, 62], N: [99, 115, 123, 127, 111, 103, 99, 99, 99], D: [126, 127, 99, 99, 99, 99, 99, 127, 126],
+    E: [127, 127, 96, 124, 124, 96, 96, 127, 127], R: [126, 127, 99, 99, 127, 126, 108, 102, 99], C: [62, 127, 99, 96, 96, 96, 99, 127, 62],
+    O: [62, 127, 99, 99, 99, 99, 99, 127, 62], S: [62, 127, 99, 112, 62, 7, 99, 127, 62], T: [127, 127, 28, 28, 28, 28, 28, 28, 28],
+    I: [7, 7, 7, 7, 7, 7, 7, 7, 7], H: [99, 99, 99, 127, 127, 99, 99, 99, 99], K: [99, 102, 108, 120, 112, 120, 108, 102, 99],
+    B: [126, 127, 99, 126, 126, 99, 99, 127, 126], A: [62, 127, 99, 99, 127, 127, 99, 99, 99], ':': [0, 0, 3, 3, 0, 0, 3, 3, 0], ' ': [0]
+  };
+  var WIDE = { I: 3, ':': 2, ' ': 3 }, SW = HALF * 2 + 1, SH = BOARD + LAMPS;
+  /* each letter is its own piece, so it stays crisp when the sign tilts: a shade, the letter,
+     then the light along its top edge, standing off the panel */
+  var LETTERS = [];
+  function spell(text, y) {
+    var all = text.split(''), x = Math.round((SW - all.reduce(function (n, ch) { return n + (WIDE[ch] || 7) + 1; }, -1)) / 2);
+    all.forEach(function (ch) {
+      var n = WIDE[ch] || 7, l = layer(n + 2, 11);
+      function on(b, r) { return r >= 0 && FONT[ch][r] >> (n - 1 - b) & 1; }
+      [[2, '#c47a17'], [1, '#9a5a12'], [0, '#2c1e1c']].forEach(function (pass) {
+        for (var r = 0; r < FONT[ch].length; r++) for (var b = 0; b < n; b++) if (on(b, r)) px(l.g, b + pass[0], r + pass[0], 1, 1, !pass[0] && !on(b, r - 1) ? '#5b4037' : pass[1]);
+      });
+      if (ch !== ' ') LETTERS.push({ l: l, x: x, y: y, mid: x + n / 2 });
+      x += n + 1;
+    });
+  }
+  function signFace(lit, day) {
+    var f = layer(SW, SH), g = f.g, T = LAMPS, x, y, i;
+    for (y = 0; y < BOARD; y++) for (x = 0; x < SW; x++) {
+      /* pools of light under the three lamps */
+      var glow = 0;
+      if (lit) [24, 72, 120].forEach(function (lx) { var dx = (x - lx) / 25, dy = (y + 2) / 44; glow = Math.max(glow, 1 - Math.sqrt(dx * dx + dy * dy)); });
+      var k = (lit ? 0.2 : day * 0.5) + glow * 1.05 + bayer(x, y) * 0.16 - y / BOARD * 0.14;
+      px(g, x, T + y, 1, 1, k > 0.78 ? '#fff0ae' : k > 0.52 ? '#ffdf77' : k > 0.27 ? '#fccb4d' : k > 0.02 ? '#f0b233' : '#dc9826');
+    }
+    /* sheet joints */
+    [48, 96].forEach(function (jx) { px(g, jx, T + 9, 1, BOARD - 18, '#d3922a'); px(g, jx + 1, T + 9, 1, BOARD - 18, '#ffe59a'); });
+    /* hazard stripes, top and bottom */
+    [2, BOARD - 9].forEach(function (sy) {
+      for (y = 0; y < 7; y++) for (x = 2; x < SW - 2; x++) px(g, x, T + sy + y, 1, 1, (x + y) % 14 < 7 ? (y ? '#2f2423' : '#54423b') : (y === 6 ? '#d08e22' : y ? '#f7bf3f' : '#ffe08a'));
+      px(g, 2, T + sy + 7, SW - 4, 1, '#b9781c');
+    });
+    /* a bevelled steel frame */
+    px(g, 0, T, SW, 2, '#fff3c2'); px(g, 0, T, 2, BOARD, '#ffe9a6');
+    px(g, 0, T + BOARD - 2, SW, 2, '#a9661a'); px(g, SW - 2, T, 2, BOARD, '#b87322'); px(g, SW - 2, T, 2, 1, '#ffe9a6');
+    /* three gooseneck lamps */
+    [24, 72, 120].forEach(function (lx) {
+      px(g, lx, 3, 1, T - 2, '#7f88a6'); px(g, lx + 1, 4, 1, T - 3, '#2f3247');
+      px(g, lx - 4, 2, 5, 1, '#8f98b8'); px(g, lx - 5, 3, 1, 1, '#59607a');
+      px(g, lx - 8, 4, 7, 2, '#3d4a63'); px(g, lx - 9, 6, 9, 2, '#2c3549'); px(g, lx - 8, 4, 3, 1, '#8fa0c0');
+      px(g, lx - 7, 8, 5, 1, lit ? '#fffbe0' : '#8b8478'); if (lit) px(g, lx - 6, 9, 3, 1, '#ffe48f');
+    });
+    for (i = 0; i < 4; i++) px(g, i % 2 ? SW - 5 : 4, T + (i < 2 ? 12 : BOARD - 13), 1, 1, '#a9661a');
+    if (!lit) tint(f, '#1b2466', (1 - day) * 0.45);
+    return f;
+  }
+  function signSide() {
+    var f = layer(SW, SH), g = f.g, x, y;
+    px(g, 0, LAMPS, SW, BOARD, '#7a4517'); px(g, 0, SH - 2, SW, 2, '#5a3014');
+    for (x = 6; x < SW; x += 12) px(g, x, SH - 2, 1, 2, '#3f200f');
+    px(g, SW - 2, LAMPS, 2, BOARD, '#8f541c');
+    for (y = LAMPS + 6; y < SH; y += 12) px(g, SW - 2, y, 2, 1, '#6b3b15');
+    px(g, SW - 2, LAMPS, 2, 1, '#c98a35');
+    return f;
+  }
+  /* turned about the left nail. Moving whole columns, then whole rows, keeps every pixel */
+  var PAD = 34, spare = layer(SW + PAD * 2, SH + PAD * 2);
+  spell('UNDER', LAMPS + 12); spell('CONSTRUCTION:', LAMPS + 24); spell('CHECK BACK SOON', LAMPS + 38);
+  function tilt(from, to, slope, letters) {
+    var i, px0 = HALF - NAIL, py0 = LAMPS + 5;
+    spare.g.clearRect(0, 0, spare.w, spare.h); to.g.clearRect(0, 0, to.w, to.h);
+    for (i = 0; i < SW; i++) spare.g.drawImage(from.c, i, 0, 1, SH, PAD + i, PAD + Math.round((i - px0) * slope), 1, SH);
+    for (i = 0; i < spare.h; i++) to.g.drawImage(spare.c, 0, i, spare.w, 1, -Math.round((i - PAD - py0) * slope * LEAN), i, spare.w, 1);
+    if (letters) LETTERS.forEach(function (n) { var dy = Math.round((n.mid - px0) * slope); to.g.drawImage(n.l.c, PAD + n.x - Math.round((n.y + 4 + dy - py0) * slope * LEAN), PAD + n.y + dy); });
+  }
+
+  /* =======================================================
+     Dallas
+     ======================================================= */
+  function sky(g, W, H, hz, stops) {
+    var ink = stops.map(rgb), im = g.createImageData(W, H), d = im.data;
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var k = Math.pow(clamp(y / hz, 0, 1), 1.25) * (ink.length - 1) + bayer(x, y);
+      var c = ink[clamp(Math.round(k), 0, ink.length - 1)], i = (y * W + x) * 4;
+      d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
+    }
+    g.putImageData(im, 0, 0);
+  }
+  /* one tower: glass that fades into the haze, a bright edge toward the sun, and lit windows */
+  function tower(s, x, w, h, o) {
+    var g = s.g, e = s.env, rnd = s.rnd, y, i, base = mix(o.ink || '#262a55', e.wash, e.k), y0 = s.hz - h, on = (o.on || 0.36) * (0.12 + 0.88 * e.lamp);
+    x = Math.round(x - w / 2);
+    for (y = 0; y < h; y++) {
+      var cut = o.cut ? o.cut(y, w, h) : [0, 0], l = cut[0], r = cut[1], n = w - l - r;
+      if (n < 1) continue;
+      var c = mix(base, e.sky[7], Math.pow(y / h, 2) * 0.3 + (o.far || 0)), dark = Math.max(1, Math.round(n * 0.3));
+      px(g, x + l, y0 + y, n, 1, c);
+      px(g, x + l, y0 + y, 1, 1, mix(c, e.edge, o.far ? 0.25 : 0.5));
+      px(g, x + w - r - dark, y0 + y, dark, 1, mix(c, '#12143a', 0.26));
+      if (o.plain || y < 3 || y % (o.fh || 3) !== 1) continue;
+      for (i = l + 2; i < w - r - 1; i += o.fw || 2) {
+        var lit = rnd(), q = lit / on;
+        if (q < 1) { var ink = q < 0.15 ? '#fff6cf' : q < 0.65 ? '#ffd27a' : '#e59a62'; ink = mix(ink, c, o.far ? 0.55 : 0.12); px(g, x + i, y0 + y, 1, 1, ink); if (q < 0.09 && !o.far) s.blink.push([x + i, y0 + y, c, rnd()]); }
+        else px(g, x + i, y0 + y, 1, 1, mix(c, lit > 0.8 ? mix('#5a6fb0', '#ffffff', e.day) : '#1a1f4a', lit > 0.8 ? 0.35 : 0.16 + e.day * 0.12));
+      }
+    }
+    return { x: x, y: y0, w: w, h: h };
+  }
+  var CITY = {
+    /* Bank of America Plaza, outlined in green */
+    plaza: function (s, x, h) {
+      function step(y) { return y < 6 ? 6 : y < 12 ? 3 : y < 18 ? 1 : 0; }
+      var b = tower(s, x, 28, h, { ink: '#1c2350', cut: function (y) { return [step(y), step(y)]; }, on: 0.3 }), G = s.glow('#4dffa6', '#5d8a8c'), D = s.glow('#1f8f74', '#4a6d80'), y;
+      for (y = 0; y < h; y++) {
+        var n = step(y);
+        px(s.g, b.x + n, b.y + y, 1, 1, G); px(s.g, b.x + b.w - 1 - n, b.y + y, 1, 1, G);
+        px(s.g, b.x + n + 1, b.y + y, 1, 1, D); px(s.g, b.x + b.w - 2 - n, b.y + y, 1, 1, D);
+        if (y > 18 && y % 2) { px(s.g, b.x + 9, b.y + y, 1, 1, D); px(s.g, b.x + 18, b.y + y, 1, 1, D); }
+      }
+      [[0, 6], [6, 3], [12, 1]].forEach(function (r) { px(s.g, b.x + r[1], b.y + r[0], b.w - r[1] * 2, 1, G); });
+    },
+    /* Renaissance Tower: the crossed lights and the spires */
+    renaissance: function (s, x, h) {
+      var b = tower(s, x, 26, h, { ink: '#2a2f66', on: 0.26 }), y, c = s.glow('#bcd2ff', '#8ea6c6');
+      for (y = 0; y < h - 8; y++) { var u = y % 52, p = u < 26 ? u : 51 - u; px(s.g, b.x + p, b.y + y, 1, 1, c); px(s.g, b.x + 25 - p, b.y + y, 1, 1, c); }
+      px(s.g, b.x, b.y, b.w, 1, c);
+      px(s.g, x - 1, b.y - 20, 2, 20, '#aab4dc'); px(s.g, x - 1, b.y - 26, 1, 6, '#dfe6ff');
+      [[-10, 9], [-6, 12], [5, 12], [9, 9]].forEach(function (a) { px(s.g, x + a[0], b.y - a[1], 1, a[1], '#8590c4'); });
+      s.beacons.push([x - 1, b.y - 27]);
+    },
+    /* Fountain Place: a glass prism */
+    fountain: function (s, x, h) {
+      var e = s.env, x0 = Math.round(x - 12), y0 = s.hz - h, A = mix('#7cc6cf', e.sky[6], 0.3), B = mix('#2f5f86', e.wash, e.k * 0.6), dull = (1 - e.day) * 0.35 * e.lamp;
+      for (var y = 0; y < h; y++) {
+        var l = y < 34 ? Math.round((34 - y) * 0.62) : 0, m = y < 34 ? 23 : Math.max(4, Math.round(23 - (y - 34) * 0.36));
+        if (m > l) px(s.g, x0 + l, y0 + y, m - l, 1, mix(mix(A, '#1c2a58', dull), e.sky[7], y / h * 0.3));
+        px(s.g, x0 + m, y0 + y, 24 - m, 1, mix(mix(B, '#12183f', dull), e.sky[7], y / h * 0.2));
+        px(s.g, x0 + l, y0 + y, 1, 1, e.edge);
+        if (y % 5 === 2) px(s.g, x0 + l + 1, y0 + y, 22 - l, 1, 'rgba(20,30,70,.22)');
+      }
+    },
+    /* Comerica Bank Tower: barrel-vaulted top */
+    comerica: function (s, x, h) {
+      function arch(y) { var n = y < 9 ? Math.round(11 - Math.sqrt(81 - (9 - y) * (9 - y)) * 0.95) : y < 22 ? 2 : 0; return [n, n]; }
+      var b = tower(s, x, 22, h, { ink: '#4a4478', cut: arch, on: 0.42 }), c = s.glow('#ffe2a0', '#cdd3dc');
+      px(s.g, b.x + 7, b.y + 4, 8, 1, c); px(s.g, b.x + 6, b.y + 5, 1, 5, c); px(s.g, b.x + 15, b.y + 5, 1, 5, c);
+    },
+    /* 2200 Ross: the curved shoulder */
+    ross: function (s, x, h) { tower(s, x, 24, h, { ink: '#353a72', on: 0.34, cut: function (y) { return y < 20 ? [0, Math.round(20 - Math.sqrt(400 - (20 - y) * (20 - y)))] : [0, 0]; } }); },
+    /* the Magnolia, with its red Pegasus */
+    magnolia: function (s, x, h) {
+      var b = tower(s, x, 20, h, { ink: '#6a5468', on: 0.4, fh: 4 }), frame = mix('#3a2f4c', '#6b7690', s.env.day * 0.6);
+      px(s.g, b.x + 2, b.y - 3, 16, 3, frame); px(s.g, x - 2, b.y - 7, 1, 4, frame); px(s.g, x + 3, b.y - 7, 1, 4, frame);
+      ['.......rr..', '...r..rrrr.', '..rr.rrr.r.', '.rrrrrrr...', 'r.rrrrr....', '..r...rr...', '.r.....r...'].forEach(function (row, r) { for (var c = 0; c < 11; c++) if (row.charAt(c) === 'r') px(s.g, x - 5 + c, b.y - 13 + r, 1, 1, s.glow('#ff4d45', '#c9443f')); });
+    },
+    omni: function (s, x, h) { var b = tower(s, x, 34, h, { ink: '#2b2850', on: 0.2 }); if (s.env.lamp > 0.4) s.strips.push([b.x + 2, b.y + 3, 30, h - 6]); },
+    /* Reunion Tower: the ball of lights on its shafts */
+    reunion: function (s, x, h) {
+      var e = s.env, y0 = s.hz - h, y, i;
+      function c(v, k) { return mix(mix(v, e.wash, e.k * 0.75), e.sky[7], k || 0); }
+      for (y = 20; y < h; y++) [[-4, 2, '#7a6a9a'], [-1, 3, '#a58fb4'], [3, 2, '#554c80']].forEach(function (n) { px(s.g, x + n[0], y0 + y, n[1], 1, c(n[2], y / h * 0.3)); });
+      for (y = 28; y < h; y += 9) px(s.g, x - 4, y0 + y, 9, 1, c('#4a4274'));
+      for (y = -11; y <= 11; y++) { i = Math.round(Math.sqrt(125 - y * y)); px(s.g, x - i, y0 + 11 + y, i * 2 + 1, 1, c(y < -3 ? '#5a5794' : y < 4 ? '#3f3d76' : '#2b2a58')); px(s.g, x - i, y0 + 11 + y, 2, 1, c('#8a84bd')); }
+      px(s.g, x - 9, y0 + 13, 19, 2, s.glow('#ffd98c', '#dfe6ee')); px(s.g, x - 7, y0 + 21, 15, 2, c('#6a5a90'));
+      for (y = -10; y <= 10; y += 4) { i = Math.sqrt(118 - y * y); for (var a = 0; a <= 6; a++) s.ball.push([Math.round(x - Math.cos(a / 6 * Math.PI) * i), y0 + 11 + y, a + y]); }
+      s.beacons.push([x, y0 - 5]); px(s.g, x, y0 - 4, 1, 4, '#8590c4');
+    },
+    /* Margaret Hunt Hill Bridge */
+    bridge: function (s, x, h) {
+      var i, k, y0 = s.hz - h, deck = s.hz - 16;
+      px(s.g, x - 70, deck, 140, 2, '#d9c8dd'); px(s.g, x - 70, deck + 2, 140, 1, '#6d5b86');
+      for (i = -34; i <= 34; i++) {
+        var ay = y0 + Math.round(i * i / 1156 * (h - 16));
+        px(s.g, x + i, ay, 1, i % 34 ? 3 : 5, '#fff4ea');
+        if (i % 4 === 0) for (k = 0; k < 1; k += 0.03) px(s.g, x + i + i * 0.8 * k, ay + (deck - ay) * k, 1, 1, 'rgba(255,238,230,.38)');
+      }
+    }
+  };
+  /* where each landmark stands: beside the sign when the window is wide, above it when it is tall */
+  var WIDE_CITY = [['bridge', -212, 78], ['omni', -146, 58], ['reunion', -102, 122], ['comerica', -62, 116], ['ross', -30, 124], ['renaissance', 24, 126], ['magnolia', 58, 84], ['plaza', 95, 138], ['fountain', 121, 116], ['comerica', 160, 96], ['ross', 190, 108], ['magnolia', 222, 70]];
+  var TALL_CITY = [['omni', -84, 74], ['comerica', -44, 178], ['ross', 46, 166], ['reunion', -73, 196], ['renaissance', -12, 180], ['plaza', 22, 206], ['magnolia', 84, 140], ['fountain', 62, 184]];
+
+  /* =======================================================
+     The ground
+     ======================================================= */
+  function flower(g, x, y, ink) { px(g, x - 1, y, 3, 1, ink); px(g, x, y - 1, 1, 3, ink); px(g, x, y, 1, 1, '#ffcf4a'); }
+  function bush(g, x, y, r, rnd, bloom) {
+    var tones = ['#1f4a35', '#2f6b3c', '#4a9147', '#7cbd58'], i, a, d;
+    for (i = -r - 1; i <= r + 1; i++) { a = Math.round(Math.sqrt((r + 1) * (r + 1) - i * i) * 0.8); px(g, x + i, y - a, 1, a * 1.5 + 1, INK); }
+    for (i = -r; i <= r; i++) { a = Math.round(Math.sqrt(r * r - i * i) * 0.78); px(g, x + i, y - a, 1, a * 1.5, tones[0]); }
+    for (i = 0; i < r * r * 1.7; i++) {
+      a = rnd() * TAU; d = Math.sqrt(rnd()) * r * 0.9;
+      var bx = Math.cos(a) * d, by = Math.sin(a) * d * 0.7, k = clamp(Math.floor(2 - (by + bx * 0.5) / r * 2.3 + rnd() * 0.9), 0, 3);
+      px(g, x + bx, y + by, 2, 1, tones[k]); if (k > 1) px(g, x + bx, y + by + 1, 1, 1, tones[k - 1]);
+    }
+    if (bloom) for (i = 0; i < r * 0.8; i++) { a = rnd() * TAU; d = Math.sqrt(rnd()) * r * 0.72; flower(g, x + Math.cos(a) * d, y - 1 + Math.sin(a) * d * 0.6, bloom); }
+  }
+  function cone(g, x, y) {
+    px(g, x - 7, y - 2, 14, 3, INK); px(g, x - 6, y - 2, 12, 2, '#d85a1c');
+    for (var i = 0; i < 12; i++) {
+      var w = 1 + Math.floor(i * 0.36), band = i > 3 && i < 7, r = Math.ceil(w * 0.6);
+      px(g, x - w - 1, y - 14 + i, w * 2 + 2, 1, INK); px(g, x - w, y - 14 + i, w * 2, 1, band ? '#fff6ea' : '#ff7a2c');
+      px(g, x + w - r, y - 14 + i, r, 1, band ? '#cdbccb' : '#cc4c17'); px(g, x - w, y - 14 + i, 1, 1, band ? '#ffffff' : '#ffb070');
+    }
+    px(g, x - 1, y - 15, 2, 1, INK);
+  }
+  function crate(g, x, y) {
+    px(g, x - 1, y - 17, 22, 18, INK); px(g, x, y - 16, 20, 5, '#d79a58'); px(g, x, y - 11, 20, 11, '#a8683a');
+    for (var i = 0; i < 20; i += 5) { px(g, x + i, y - 11, 1, 11, '#7a4627'); px(g, x + i + 1, y - 11, 1, 11, '#c07f48'); px(g, x + i, y - 16, 1, 5, '#b67a42'); }
+    px(g, x, y - 11, 20, 1, '#e8b273'); px(g, x, y - 2, 20, 2, '#85502d');
+    /* a red toolbox on top */
+    px(g, x + 3, y - 24, 14, 9, INK); px(g, x + 4, y - 23, 12, 7, '#d8453b'); px(g, x + 4, y - 23, 12, 2, '#f47a66'); px(g, x + 4, y - 18, 12, 2, '#9c2a2e'); px(g, x + 9, y - 20, 2, 2, '#ffd76b');
+    px(g, x + 7, y - 27, 6, 1, INK); px(g, x + 6, y - 26, 1, 2, INK); px(g, x + 13, y - 26, 1, 2, INK);
+  }
+  function rock(g, x, y) { px(g, x + 1, y - 5, 7, 6, INK); px(g, x, y - 3, 9, 4, INK); px(g, x + 2, y - 4, 5, 4, '#8d8798'); px(g, x + 1, y - 2, 7, 2, '#6a6478'); px(g, x + 2, y - 4, 3, 1, '#c3bccb'); }
+  function land(g, W, H, G, rnd, e) {
+    var x, y, i, cx = Math.round(W / 2), top = G - 9, white = e.snow, dusk = mix(e.sky[8], '#1c3a38', 0.62);
+    /* trees between the city and the site */
+    for (x = -4; x < W + 6; x += 7) { var r = 6 + rnd() * 6; for (i = -Math.floor(r); i <= r; i++) { var a = Math.sqrt(r * r - i * i); px(g, x + i, top - a - 1, 1, a * 2 + 4, mix('#27503f', dusk, 0.35)); } }
+    for (i = 0; i < W * 1.8; i++) px(g, rnd() * W, top - 11 + rnd() * 12, 2, 1, mix(rnd() < 0.5 ? '#35694a' : '#4a8455', white && rnd() < 0.6 ? '#ffffff' : dusk, 0.35 + white * 0.3));
+    for (y = top; y < H; y++) px(g, 0, y, W, 1, mix(mix('#6ca34a', '#467c3a', (y - top) / (H - top)), '#dfe8f6', white * 0.85));
+    /* blades of grass */
+    ['#86bd55', '#9bcf64', '#3d6f3a', '#33602f', '#74ad4e'].forEach(function (ink, n) {
+      for (i = 0; i < W * (H - top) / 24; i++) { x = Math.floor(rnd() * W); y = top + Math.floor(rnd() * (H - top)); var c = mix(ink, n === 2 || n === 3 ? '#aebfdc' : '#ffffff', white * (rnd() < 0.72 + white * 0.22 ? 0.92 : 0.25)); px(g, x, y, 1, 2, c); if (rnd() < 0.4) px(g, x + 1, y - 1, 1, 1, c); }
+    });
+    for (x = 0; x < W; x++) if (rnd() < 0.6) px(g, x, top - 1 - Math.floor(rnd() * 2), 1, 2, mix(rnd() < 0.5 ? '#74ad4e' : '#9bcf64', '#f4f8ff', white * 0.9));
+    /* the worn stone path under the sign */
+    for (y = G + 8; y < H; y += 6) {
+      var half = 26 + (y - G) * 0.35, shift = ((y - G) / 6 | 0) % 2 * 6;
+      for (x = cx - half + shift + rnd() * 5; x < cx + half; x += 13) {
+        if (rnd() < 0.1) continue;
+        var tone = rnd(); px(g, x, y, 12, 5, '#57505f'); px(g, x, y, 11, 4, mix(tone < 0.4 ? '#c2b4ae' : tone < 0.75 ? '#b0a2a2' : '#9c8f96', '#f1f5fd', white * 0.6)); px(g, x, y, 11, 1, mix('#e2d5c9', '#ffffff', white));
+        if (rnd() < 0.3) px(g, x + rnd() * 8, y + 2, 3, 1, '#83767f');
+      }
+    }
+    /* puddles */
+    if (e.rain > 0.4) [[-58, 14, 15], [52, 19, 18], [-8, 33, 13], [-96, 24, 14], [102, 22, 15]].forEach(function (p) {
+      if (G + p[1] + 4 > H) return;
+      for (i = -3; i <= 3; i++) { var w = Math.round(p[2] * Math.sqrt(1 - i * i / 12)); px(g, cx + p[0] - w, G + p[1] + i, w * 2, 1, i < -1 ? '#4d5f78' : mix('#7c93b5', e.sky[7], 0.4)); }
+      px(g, cx + p[0] - 5, G + p[1], 7, 1, mix('#ffffff', e.sky[6], 0.35));
+    });
+  }
+  function props(g, W, H, G, rnd, e) {
+    var cx = Math.round(W / 2), edge = Math.min(W / 2 - 14, 118), i, low = H - G > 45;
+    bush(g, cx - edge, G + 5, 13, rnd, '#fff8ee'); bush(g, cx + edge + 3, G + 2, 12, rnd, '#ffb3c7');
+    if (W > 230) { bush(g, cx - edge - 30, G + 2, 16, rnd); bush(g, cx + edge + 34, G + 4, 15, rnd, '#fff8ee'); }
+    if (low) { crate(g, cx - 78, G + 40); cone(g, cx + 60, G + 34); cone(g, cx + 78, G + 43); rock(g, cx - 42, G + 24); rock(g, cx + 40, G + 53); }
+    else { crate(g, cx - 40, G + 22); cone(g, cx + 87, G + 15); cone(g, cx + 73, G + 23); rock(g, cx - 92, G + 21); }
+    if (e.snow < 0.6) for (i = 0; i < W / 7; i++) {
+      var x = rnd() * W, y = G + 10 + rnd() * (H - G - 14), d = Math.abs(x - cx);
+      if (d > 42 && (d > 92 || !low || y < G + 14)) flower(g, x, y, ['#fff8ee', '#ff7f6e', '#ffd257', '#c9a2ff'][Math.floor(rnd() * 4)]);
+    }
+  }
+  /* snow settles on whatever is topmost */
+  function frost(l, deep) {
+    var d = l.g.getImageData(0, 0, l.w, l.h).data, x, y;
+    for (x = 0; x < l.w; x++) for (y = 0; y < l.h; y++) if (d[(y * l.w + x) * 4 + 3]) { px(l.g, x, y - 1, 1, 1 + Math.round(deep * 2 + hash(x) * 0.9), '#f7faff'); break; }
+  }
+
+  /* =======================================================
+     The scene
+     ======================================================= */
+  function mount(el) {
+    var cv = $('canvas', el), g = cv.getContext('2d'), W = 0, H, G, cx, top, t = 0, last = 0, ticked = -1, slot;
+    var back, city, front, stage, ladders, s, e, clouds, face, dim, side;
+    var a = layer(spare.w, spare.h), b = layer(spare.w, spare.h), c = layer(spare.w, spare.h), leaned = null;
+    var FEET = 24, rise = TALL - FEET;
+    /* the story, in seconds */
+    var PACE = 25, WAIT = 1.3, up = WAIT + rise / PACE, ready = up + 0.45, HIT = 0.72, crack = ready + HIT * 3 - 0.2, fall = crack + 0.42, down = fall + 3.1, home = down + rise / (PACE + 5);
+    function minutes() { return Math.floor(Date.now() / 3e5); }
+
+    function size() {
+      var d = window.devicePixelRatio || 1, w = el.clientWidth * d, hh = el.clientHeight * d;
+      if (!w || !hh) return;
+      var z = Math.max(1, Math.floor(Math.min(w / 184, hh / 186)));
+      W = Math.ceil(w / z); H = Math.ceil(hh / z);
+      cv.width = W; cv.height = H; g.imageSmoothingEnabled = false;
+      cv.style.width = W * z / d + 'px'; cv.style.height = H * z / d + 'px';
+      cx = Math.round(W / 2);
+      G = H - Math.round(clamp((H - 150) * 0.4, 30, 62));
+      top = G - TALL;
+      build();
+    }
+    /* everything that stays still is drawn once, for this hour and this weather */
+    function build() {
+      slot = minutes(); e = shade = around();
+      back = layer(W, H); city = layer(W, H); front = layer(W, H); stage = layer(W, H); ladders = layer(W, H);
+      s = { g: city.g, env: e, hz: G - 10, rnd: dice(77), blink: [], beacons: [], strips: [], ball: [], stars: [], glow: function (on, off) { return mix(mix(off, e.wash, e.k * 0.4), on, 0.12 + 0.88 * e.lamp); } };
+      sky(back.g, W, H, s.hz, e.sky);
+      var i, tall = W < 230;
+      if (e.lamp > 0.5 && e.gray < 0.5) for (i = 0; i < W * H / 700; i++) s.stars.push([Math.floor(s.rnd() * W), Math.floor(s.rnd() * s.rnd() * s.hz * (e.day ? 0.4 : 0.8)), s.rnd()]);
+      heavens();
+      for (i = -W / 2; i < W / 2 + 20; i += 13 + s.rnd() * 8) tower(s, cx + i, 12 + Math.round(s.rnd() * 10), Math.round((tall ? 70 : 44) + s.rnd() * (tall ? 72 : 44)), { ink: '#4a4584', far: 0.24, on: 0.3 });
+      (tall ? TALL_CITY : WIDE_CITY).forEach(function (n) { CITY[n[0]](s, cx + n[1], n[2]); });
+      for (i = -W / 2; i < W / 2 + 20; i += 17 + s.rnd() * 9) tower(s, cx + i, 14 + Math.round(s.rnd() * 9), Math.round(16 + s.rnd() * 26), { ink: '#25244e', on: 0.34 });
+      /* rain, snow and fog hide the city a little */
+      var veil = e.fog * 0.78 + e.rain * 0.2 + e.snow * 0.3;
+      if (veil) tint(city, mix(e.sky[6], e.sky[3], 0.4), veil);
+
+      var r = dice(4242), things = layer(W, H);
+      land(front.g, W, H, G, r, e); props(things.g, W, H, G, r, e);
+      if (e.snow) frost(things, e.snow);
+      front.g.drawImage(things.c, 0, 0);
+      [[-LADDER, 13], [LADDER, 13], [4 - NAIL, 8], [NAIL - 4, 8]].forEach(function (n) { px(front.g, cx + n[0] - n[1], G - 1, n[1] * 2, 3, 'rgba(18,34,40,.45)'); px(front.g, cx + n[0] - n[1] + 3, G + 2, n[1] * 2 - 6, 1, 'rgba(18,34,40,.3)'); });
+      tint(front, e.land, 1, 'multiply'); mask(front, W, H);
+      brace(stage.g); post(stage.g, cx - NAIL); post(stage.g, cx + NAIL);
+      ladder(ladders.g, cx - LADDER); ladder(ladders.g, cx + LADDER);
+      [stage, ladders].forEach(function (l) { tint(l, e.man, e.mk * 1.3); });
+
+      face = signFace(e.lit, e.day); dim = e.lit ? signFace(false, e.day) : face; side = signSide(); tint(side, '#1b2466', (1 - e.day) * 0.3);
+      clouds = [];
+      for (i = 0; i < 2 + Math.round(e.cover * 9 * Math.max(1, W / 260)); i++) clouds.push(cloud(dice(91 + i * 37), 30 + (i * 17 % 40) + e.gray * 26));
+      leaned = null; ticked = -1;
+    }
+    /* multiply also paints the empty part of a layer, so the shape is cut out again */
+    function mask(l, w, hh) { var r = dice(4242), k = layer(w, hh), th = layer(w, hh); land(k.g, w, hh, G, r, e); props(th.g, w, hh, G, r, e); if (e.snow) frost(th, e.snow); k.g.drawImage(th.c, 0, 0); l.g.globalCompositeOperation = 'destination-in'; l.g.drawImage(k.c, 0, 0); l.g.globalCompositeOperation = 'source-over'; }
+    function heavens() {
+      var u = e.sun === null ? e.moon : e.sun, R = e.sun === null ? 7 : 9, x, y, i, j;
+      if (e.gray > 0.5) return;
+      x = Math.round(lerp(W * 0.1, W * 0.9, clamp(u, 0, 1))); y = Math.round(lerp(s.hz * 0.62, 20, Math.sin(clamp(u, 0, 1) * Math.PI)));
+      for (i = -R * 3; i <= R * 3; i++) for (j = -R * 3; j <= R * 3; j++) {
+        var q = Math.sqrt(i * i + j * j), ink = null;
+        if (q <= R) {
+          if (e.sun !== null) ink = q > R - 1.5 ? '#ffe9a0' : '#fffbe2';
+          else ink = Math.sqrt((i - 3) * (i - 3) + (j + 2) * (j + 2)) < R - 1 ? null : '#f3f1ff';
+        } else if ((1 - (q - R) / (R * 2)) * 0.45 > bayer(i, j) + 0.5) ink = e.sun !== null ? mix(e.sky[5], '#fff3c0', 0.45) : mix(e.sky[3], '#c9d0ff', 0.22);
+        if (ink) px(back.g, x + i, y + j, 1, 1, ink);
+      }
+    }
+    function cloud(r, w) {
+      var l = layer(Math.round(w) + 12, 18), n, i, lift = e.day * (1 - e.gray), A = mix(e.sky[6], '#ffffff', 0.15 + lift * 0.85), B = mix(e.sky[4], '#ffffff', lift * 0.55), C = e.day > 0.75 ? mix(e.sky[3], '#ffffff', lift * 0.45) : e.sky[7];
+      for (n = 0; n < 11; n++) { var q = 3 + r() * 6, x = 6 + q + r() * (w - q * 2); for (i = -Math.floor(q); i <= q; i++) { var hh = Math.sqrt(q * q - i * i); px(l.g, x + i, 13 - hh, 1, hh, B); } }
+      var d = l.g.getImageData(0, 0, l.w, l.h).data;
+      for (i = 0; i < l.w; i++) for (n = 0; n < l.h; n++) if (d[(n * l.w + i) * 4 + 3]) { px(l.g, i, n, 1, Math.max(1, (13 - n) * 0.45), e.day > 0.75 ? A : mix(B, e.sky[1], 0.4)); break; }
+      for (i = 0; i < l.w; i++) if (d[(11 * l.w + i) * 4 + 3]) px(l.g, i, 11, 1, 2, C);
+      return l;
+    }
+    function ladder(g, x) {
+      var y, y0 = top - 4;
+      for (y = G - 4; y > y0; y -= RUNG) { px(g, x - 7, y, 14, 3, INK); px(g, x - 6, y, 12, 1, '#ffd98a'); px(g, x - 6, y + 1, 12, 1, '#b67a35'); }
+      [-9, 6].forEach(function (o) { px(g, x + o - 1, y0 - 1, 5, G - y0 + 2, INK); px(g, x + o, y0, 1, G - y0, '#ffe3a3'); px(g, x + o + 1, y0, 1, G - y0, '#d59a4c'); px(g, x + o + 2, y0, 1, G - y0, '#8d5a2b'); });
+    }
+    function post(g, x) {
+      px(g, x - 5, top - 6, 10, TALL + 8, INK); px(g, x - 4, top - 5, 2, TALL + 6, '#b98460'); px(g, x - 2, top - 5, 3, TALL + 6, '#8f5d41'); px(g, x + 1, top - 5, 3, TALL + 6, '#5f3d32');
+      px(g, x - 4, top - 5, 8, 1, '#d8a273');
+      for (var y = top + 2; y < G - 6; y += 9) { px(g, x - 2 + y % 3, y, 1, 5, '#6b4433'); px(g, x - 3, y + 4, 1, 3, '#c9946a'); }
+      px(g, x - 4, top + BOARD, 8, 13, 'rgba(24,14,40,.5)'); px(g, x - 4, top + BOARD + 13, 8, 4, 'rgba(24,14,40,.25)');
+    }
+    function brace(g) {
+      for (var i = 0; i <= 96; i++) [cx - 48 + i, cx + 48 - i].forEach(function (x) { var y = top + BOARD + 12 + i / 96 * 44; px(g, x, y - 1, 1, 5, INK); px(g, x, y, 1, 1, '#a87450'); px(g, x, y + 1, 1, 2, '#6b4433'); });
+    }
+    function spark(x, y, ink, n) { px(g, x, y, n || 1, n || 1, ink); }
+    /* a point on the sign, measured from its left nail, after the tilt */
+    function onSign(x, y, k) { y += Math.round(x * k); return [cx - NAIL + x - Math.round(y * k * LEAN), top + 5 + y]; }
+    function sweat(x, y, q) { var dy = Math.round(q * 1.4 % 1 * 9); px(g, x - 1, y + dy - 1, 4, 5, INK); px(g, x, y + dy, 2, 3, '#8fd8ff'); px(g, x, y + dy, 1, 1, '#ffffff'); }
+
+    function weather(since) {
+      var i, k, x, y, blow = clamp(e.wind / 30, 0.1, 1.2), n;
+      if (e.rain) {
+        for (i = 0, n = W * H / 330 * e.rain; i < n; i++) {
+          k = t * (2.1 + hash(i) * 0.7) + hash(i + 0.5); y = (k % 1) * (H + 10) - 8; x = (hash(i * 3.3 + Math.floor(k)) * (W + 60) + y * blow * 0.35) % (W + 30) - 10;
+          x = Math.floor(x); y = Math.floor(y); k = i % 3 ? 'rgba(186,212,248,.5)' : 'rgba(230,240,255,.8)'; px(g, x, y, 1, 3, k); px(g, x + (blow > 0.3 ? 1 : 0), y + 3, 1, 3, k);
+        }
+        for (i = 0; i < W / 9 * e.rain; i++) {
+          k = t * 2.6 + hash(i + 9); n = k % 1; if (n > 0.45) continue;
+          x = hash(i * 5.1 + Math.floor(k)) * W; y = i % 4 || since > 0 || Math.abs(x - cx) > HALF ? G + hash(i * 2.7 + Math.floor(k)) * (H - G) : top;
+          px(g, x - 1 - n * 5, y - n * 4, 1, 1, '#dcebff'); px(g, x + 1 + n * 5, y - n * 4, 1, 1, '#dcebff'); if (n < 0.2) px(g, x - 1, y, 3, 1, 'rgba(220,235,255,.6)');
+        }
+      }
+      if (e.snow) for (i = 0, n = W * H / 300 * e.snow; i < n; i++) {
+        k = t * (0.1 + hash(i) * 0.14) + hash(i + 0.5); y = (k % 1) * (H + 6) - 3;
+        x = (hash(i * 3.3 + Math.floor(k)) * W + Math.sin(t * 1.1 + i) * 5 + t * blow * 14) % W; px(g, x, y, i % 5 ? 1 : 2, i % 5 ? 1 : 2, i % 3 ? '#ffffff' : '#d5e2f7');
+      }
+      if (e.fog) for (i = 0; i < 9; i++) {
+        k = 90 + i * 23 % 70; x = (i * 97 + t * (3 + i % 4 * 2)) % (W + k) - k; y = H * 0.24 + i * 71 % Math.round(H * 0.7);
+        g.globalAlpha = 0.2; px(g, x, y, k, 5, '#ffffff'); px(g, x + 9, y - 3, k - 26, 3, '#ffffff'); px(g, x + 15, y + 5, k - 24, 3, '#ffffff'); g.globalAlpha = 1;
+      }
+    }
+
+    function storm() {
+      var x, y, i = Math.floor(t / 5.3), q = t - i * 5.3 - 1 - hash(i) * 2.6;
+      if (q < 0 || q > 0.34) return;
+      g.globalAlpha = q < 0.07 ? 0.5 : 0.22 * (1 - q / 0.34); px(g, 0, 0, W, H, '#dfe6ff'); g.globalAlpha = 1;
+      if (q < 0.2) for (x = W * (0.15 + hash(i + 3) * 0.7), y = 0; y < s.hz - 30; y += 3) { x += (hash(i * 9 + y) - 0.5) * 9; px(g, x - 1, y, 3, 4, '#b7c4ff'); px(g, x, y, 1, 4, '#ffffff'); }
+    }
+
+    function draw() {
+      var i, k, x, y, q, since = t - fall, hitAt = (t - ready) / HIT, hits = Math.floor(hitAt), v = hitAt - hits;
+      if (slot !== minutes()) build();
+      g.drawImage(back.c, 0, 0);
+      s.stars.forEach(function (n) { q = Math.sin(t * 1.7 + n[2] * 40); if (q > -0.5) px(g, n[0], n[1], 1, 1, q > 0.6 ? '#ffffff' : '#a9a6e0'); });
+      clouds.forEach(function (l, n) {
+        var span = W + l.w;
+        g.globalAlpha = e.gray > 0.5 ? 0.85 : 0.75;
+        g.drawImage(l.c, Math.round(((n * 0.618 % 1) * span + t * (1.2 + n % 3 * 0.5) * (0.6 + e.wind / 14)) % span - l.w), Math.round(2 + (n * 0.382 % 1) * s.hz * (e.gray > 0.5 ? 0.42 : 0.34)));
+        g.globalAlpha = 1;
+      });
+      if (e.storm) storm();
+      g.drawImage(city.c, 0, 0);
+      s.blink.forEach(function (n) { if (Math.sin(t * 0.7 + n[3] * 60) > 0.55) px(g, n[0], n[1], 1, 1, n[2]); });
+      s.beacons.forEach(function (n, j) { if ((t * 0.8 + j * 0.4) % 1 < 0.5) px(g, n[0], n[1], 1, 1, '#ff6a5e'); });
+      s.ball.forEach(function (n) { q = Math.sin(n[2] * 0.9 - t * 2.6); px(g, n[0], n[1], 1, 1, e.lamp > 0.4 ? (q > 0.3 ? '#fffbe6' : q > -0.5 ? '#ffd27a' : '#a87f9a') : q > 0.75 ? '#ffffff' : '#c3cfe2'); });
+      s.strips.forEach(function (n) { for (i = 0; i < n[3]; i += 5) for (var j = 0; j < n[2]; j += 2) { q = Math.sin(j * 0.16 + i * 0.12 - t * 1.4); px(g, n[0] + j, n[1] + i, 1, 1, q > 0.35 ? '#7fd6ff' : q > -0.35 ? '#8f8cff' : '#5a4aa0'); } });
+      if (e.gray < 0.8 && !e.fog) {
+        if (e.day > 0.5) for (i = 0; i < 5; i++) { x = (t * 9 + 40 - Math.abs(i - 2) * 8) % (W + 90) - 20; y = 26 + i * 4 + Math.sin(t * 0.8 + i) * 2; k = Math.floor(t * 5 + i * 1.3) % 4; k = k === 3 ? 1 : k; px(g, x - 2, y + 1 - k, 2, 1, '#33415e'); px(g, x, y, 1, 1, '#33415e'); px(g, x + 1, y + 1 - k, 2, 1, '#33415e'); }
+        /* a plane on its way into Love Field */
+        else { x = (t * 7) % (W + 160) - 30; y = 14 + x * 0.05; px(g, x, y, 5, 1, '#d9dcf5'); px(g, x + 1, y - 1, 1, 1, '#d9dcf5'); if (t % 1 < 0.15) px(g, x + 2, y + 1, 1, 1, '#ff8a80'); }
+      }
+      g.drawImage(front.c, 0, 0);
+      g.drawImage(stage.c, 0, 0);
+
+      /* the sign: it jolts with each blow, hangs on for a moment, then drops and swings */
+      var struck = hits >= 0 && hits < 3 && v > 0.62, jolt = struck ? Math.exp(-(v - 0.62) * 22) : 0;
+      k = since < 0 ? (t > crack ? Math.sin(t * 60) * 0.006 : jolt * 0.014) : 0.175 * (1 - Math.exp(-1.35 * since) * Math.cos(6.4 * since)) + Math.sin(t * 1.5) * 0.004 * clamp(e.wind / 14, 0, 2.5) * part01(since, 2, 4);
+      k = Math.round(k * 250) / 250;
+      if (k !== leaned) { leaned = k; tilt(side, a, k); tilt(face, b, k, true); if (dim !== face) tilt(dim, c, k, true); }
+      var bx = cx - HALF - PAD, by = top - LAMPS - PAD + (jolt > 0.4 ? 1 : 0), slant = k;
+      for (i = DEPTH; i > 0; i--) g.drawImage(a.c, bx + i, by + Math.round(i * 0.75));
+      var off = e.lit && (since > 0 && since < 1.5 && Math.sin(since * 47) * Math.sin(since * 13) > 0.1 || since > 3 && t % 5.3 < 0.09);
+      g.drawImage((off ? c : b).c, bx, by);
+      if (e.snow && since < 0) for (i = -HALF; i <= HALF; i++) px(g, cx + i, top - 1 - Math.round(e.snow * 1.5 + hash(i >> 2) * 1.2), 1, 4, '#f7faff');
+      var nail = function (x, y) { px(g, x - 2, y - 2, 5, 5, INK); px(g, x - 1, y - 1, 3, 3, '#aab4c8'); px(g, x - 1, y - 1, 2, 1, '#ffffff'); px(g, x + 1, y + 1, 1, 1, '#5e677e'); };
+      nail(cx - NAIL, top + 5);
+      if (t < crack) nail(cx + NAIL - clamp(hits + (v > 0.62 ? 1 : 0), 0, 2), top + 5);
+      else { var hole = onSign(NAIL * 2, 0, slant); px(g, hole[0] - 1, hole[1] - 1, 3, 3, '#4a2a14'); px(g, hole[0], hole[1], 1, 1, INK); px(g, hole[0] + 2, hole[1] + 1, 3, 1, '#8a5418'); px(g, hole[0] - 3, hole[1] + 2, 2, 1, '#8a5418'); }
+      g.drawImage(ladders.c, 0, 0);
+
+      /* the one who holds: hands on the frame, whatever the frame does */
+      var breath = Math.sin(t * 2.4), strain = since > 0 ? Math.exp(-since * 0.7) : 0, wob = Math.round(Math.sin(since * 13) * 1.6 * strain), hx = cx - LADDER, hy = G - TALL + FEET + 26;
+      hy = G - 4 - RUNG * Math.round((G - 4 - hy) / RUNG);
+      var h1 = onSign(-9, 24, slant), h2 = onSign(-1, 22, slant), looks = since > 0.25 && since < 5.5 || struck || t > up && t < fall && t % 1.4 < 0.5;
+      man(g, hx + wob, hy + (jolt > 0.5 ? 1 : 0), GRAY, {
+        view: 'back', head: looks ? 'side' : 'back', flip: true,
+        bob: breath > 0.3 ? -1 : 0, lean: since > 0 && since < 1.2 ? -1 : 0, nod: jolt > 0.5 ? 1 : 0,
+        hands: [[h1[0] - hx - wob - 1, h1[1] - hy], [h2[0] - hx - wob, h2[1] - hy]], bend: [3, -3],
+        feet: [[-4, 0], [4, since > 0.1 && since < 1.4 ? -4 - Math.round(2 * Math.abs(Math.sin(since * 9))) : -6]], knee: [1, -2]
+      });
+      if (since > 0.4 && since < 2.6) sweat(hx + 9, hy - 28, since);
+
+      /* the one who hammers */
+      var lo = G, hi = G - rise, idle = t - home; x = cx + LADDER;
+      if (t < WAIT) {
+        q = t > WAIT - 0.18;
+        man(g, x, lo, RED, { view: q ? 'back' : 'front', head: q ? 'back' : t > 0.35 ? 'up' : 'front', bob: breath > 0 ? -1 : 0, hands: [[-8, -9], [8, -10]], hammer: [1, 0.5 + breath * 0.05] });
+      } else if (t < up || t >= down && t < home) {
+        var gone = t < up ? (t - WAIT) * PACE : rise - (t - down) * (PACE + 5);
+        gone = clamp(gone + Math.sin(gone / RUNG * Math.PI) * 0.9, 0, rise);
+        man(g, x, lo - gone, RED, climbing(gone));
+      } else if (t < crack) {
+        var w = smooth(part01(t, up, ready)), ax = lerp(6, 0, w), ay = lerp(-20, -29, w), ang = lerp(0.2, 1.05, w), lean = 0;
+        if (hits >= 0) {
+          var wind = hits ? smooth(part01(v, 0.08, 0.48)) : 1, hit = Math.pow(part01(v, 0.54, 0.62), 2), rec = Math.sin(part01(v, 0.62, 0.95) * Math.PI) * 0.22;
+          k = hit > 0 ? 1 - hit + rec : wind;
+          ax = lerp(-7, 0, k); ay = lerp(-19, -29, k); ang = lerp(-1.6, 1.05, k); lean = Math.round(lerp(-1.6, 1.4, k));
+        }
+        man(g, x, hi, RED, { view: 'side', lean: lean, bob: lean > 0 ? -1 : 0, hands: [[ax, ay], [-6, -13]], bend: [-2, 2], hammer: [0, ang] });
+        if (struck && v < 0.86) {
+          k = (v - 0.62) * HIT;
+          for (i = 0; i < 9; i++) { q = -2.6 + i * 0.62; y = (34 + i * 37 % 23) * k * 1.6; spark(cx + NAIL + Math.cos(q) * y, top + 5 + Math.sin(q) * y + 90 * k * k, k < 0.05 ? '#ffffff' : i % 2 ? '#ffe27a' : '#ff9d3c', k < 0.07 ? 2 : 1); }
+          if (k < 0.05) { px(g, cx + NAIL - 5, top + 5, 11, 1, '#ffffff'); px(g, cx + NAIL, top, 1, 11, '#ffffff'); }
+        }
+      } else if (since < 0.02) man(g, x, hi, RED, { view: 'side', lean: -1, hands: [[-6, -19], [-6, -13]], bend: [-2, 2], hammer: [0, -1.5] });
+      else if (since < 1.15) {
+        q = since; var jump = q < 0.36 ? Math.sin(q / 0.36 * Math.PI) * 4 : 0;
+        man(g, x, hi - jump, RED, { view: 'front', head: 'shock', nod: -Math.round(jump * 0.5), hands: [[-11, -25 + Math.round(Math.sin(q * 34))], [11, -25 - Math.round(Math.sin(q * 34))]], bend: [-3, 3], hammer: [1, 0.3 + Math.sin(q * 30) * 0.12], over: true });
+        y = Math.max(5, hi - 40 - Math.round(4 * Math.sin(Math.min(1, q * 5) * Math.PI / 2)));
+        px(g, x - 14, y - 3, 7, 13, INK); px(g, x - 13, y - 2, 5, 11, '#ffffff'); px(g, x - 12, y - 1, 3, 5, '#ff4d45'); px(g, x - 11, y + 4, 1, 1, '#ff4d45'); px(g, x - 12, y + 6, 3, 2, '#ff4d45');
+      } else if (since < 2.1) {
+        man(g, x, hi, RED, { view: 'side', bob: breath > 0 ? -1 : 0, hands: [[-6, -9], [2, -9]], hammer: [0, -2.7] }); sweat(x + 9, hi - 28, since - 1);
+      } else if (t < down) {
+        man(g, x, hi, RED, { view: 'front', head: since < 2.3 || since > 2.75 ? 'front' : 'blink', hands: [[-8, -9], [9, -27 + Math.round(Math.sin(since * 22))]], bend: [2, 4], hammer: [0, 2.7], over: true });
+      } else {
+        /* down again, and staying there */
+        var u = idle % 9, scratch = u > 5.6 && u < 7.2, turn = idle < 0.16;
+        man(g, x, lo, RED, { view: turn ? 'back' : 'front', head: turn ? 'back' : u % 2.9 > 2.75 ? 'blink' : u > 2.2 && u < 4.4 ? 'up' : 'front', bob: breath > 0 ? -1 : 0, over: scratch, hands: [[-8, breath > 0.5 ? -10 : -9], scratch ? [9, -27 + Math.round(Math.sin(u * 20))] : [8, breath > 0.5 ? -10 : -9]], bend: scratch ? [2, 4] : [2, -2], hammer: [0, 2.75 + breath * 0.04] });
+      }
+
+      /* the nail, splinters and dust */
+      if (t > crack) {
+        q = t - crack; var floor = G + 5 - top - 5, first = 1.13, nx, ny, after = Math.min(q - first, 0.42);
+        if (q < first) { nx = -16 * q; ny = -62 * q + 170 * q * q; } else { nx = -16 * first - 14 * after; ny = floor - 42 * after + 100 * after * after; }
+        nx += cx + NAIL; ny = Math.min(ny, floor) + top + 5;
+        i = q > first + 0.42 ? 0 : Math.floor(q * 22) % 4;
+        var bits = [[[-3, 0, 6, 1]], [[-2, -2, 2, 2], [0, 0, 2, 2]], [[0, -3, 1, 6]], [[0, -2, 2, 2], [-2, 0, 2, 2]]][i];
+        bits.forEach(function (r) { px(g, nx + r[0] - 1, ny + r[1] - 1, r[2] + 2, r[3] + 2, INK); }); bits.forEach(function (r) { px(g, nx + r[0], ny + r[1], r[2], r[3], '#d5deee'); });
+        if (!i) px(g, nx + 2, ny - 1, 1, 3, '#ffffff');
+        if (q > first && q < first + 0.5) for (i = 0; i < 6; i++) { k = q - first; spark(cx + NAIL - 18 + (i - 2.5) * 22 * k, G + 4 - Math.abs(Math.sin(i + 1)) * 26 * k + 60 * k * k, i % 2 ? '#cfe39a' : '#a8c873', k < 0.2 ? 2 : 1); }
+      }
+      if (since > 0 && since < 1.7) for (i = 0; i < (e.snow ? 60 : 20); i++) {
+        k = since - i % 4 * 0.05; if (k < 0) continue;
+        y = (i < 20 ? top + BOARD + 6 + i * 29 % 16 : top) + 12 * k + 95 * k * k;
+        if (y < G + 4) spark(cx - (i < 20 ? 30 : 60) + i * 53 % (i < 20 ? 100 : 125) + (i * 31 % 40 - 20) * k, y, i < 20 ? ['#ffd98a', '#c98a35', '#8f541c', '#efe3d0'][i % 4] : '#ffffff', i % 3 ? 1 : 2);
+      }
+      weather(since);
+      /* fireflies over the grass on a clear night */
+      if (e.lamp > 0.7 && !e.rain && !e.snow) for (i = 0; i < 7; i++) {
+        k = Math.sin(t * 1.3 + i * 2.1); if (k < -0.1) continue;
+        x = cx + Math.sin(t * 0.21 + i * 1.9) * W * 0.46; y = G + 2 + Math.sin(t * 0.5 + i * 2.7) * 13 - i % 3 * 7;
+        if (k > 0.5) { g.globalAlpha = 0.25; px(g, x - 1, y - 1, 3, 3, '#eaff8a'); g.globalAlpha = 1; } px(g, x, y, 1, 1, '#f6ffb8');
+      }
+    }
+
+    function start() {
+      if (!el.isConnected) return;
+      size();
+      if (window.ResizeObserver) new ResizeObserver(function () { if (el.isConnected) { size(); if (W) draw(); } }).observe(el);
+      el.redo = function () { if (W) { build(); draw(); } };
+      cv.classList.add('on');
+      credit();
+      if (!motionOK()) { t = home + 1; if (W) draw(); return; }
+      requestAnimationFrame(function frame(now) {
+        if (!el.isConnected) return;
+        t += Math.min(100, last ? now - last : 0) / 1000;
+        last = now;
+        var n = Math.floor(t * 30);
+        if (W && n !== ticked) { ticked = n; draw(); }
+        requestAnimationFrame(frame);
+      });
+    }
+    /* a moment for the weather to arrive, so the sky does not change in front of the visitor */
+    function credit() { var link = $('a', el); if (link) link.classList.toggle('on', !!found); }
+    var begun = false, begin = function () { if (!begun) { begun = true; start(); } else if (found && el.redo && el.isConnected) { el.redo(); credit(); } };
+    ask().then(begin);
+    setTimeout(begin, 700);
+  }
+  return { mount: mount, ask: ask, force: function (o) { forced = o; } };
 })();
 
 /* =========================================================
@@ -1737,7 +2268,7 @@ var SECTIONS = [
   { id: 'writing',  name: 'Writing',  glyph: 'pen' },
   { id: 'support',  name: 'Support',  glyph: 'heart' },
   { id: 'contact',  name: 'Contact',  glyph: 'mail' },
-  { id: 'redacted', name: '[redacted]', glyph: 'lock' }
+  { id: 'wip',      name: '🔩🔧🚧', glyph: 'cone', say: 'Under construction' }
 ];
 var byId = Object.create(null);
 SECTIONS.forEach(function (s) { byId[s.id] = s; });
@@ -2302,7 +2833,7 @@ Finder.prototype = {
         '<div class="side-h">Favorites</div>' +
         '<button class="side-i" type="button" data-route="">' + gl('home') + '<span>' + OWNER + '</span></button>' +
         '<div class="side-h">Folders</div>' +
-        SECTIONS.map(function (s) { return '<button class="side-i" type="button" data-route="' + s.id + '">' + gl(s.glyph) + '<span>' + s.name + '</span></button>'; }).join('') +
+        SECTIONS.map(function (s) { return '<button class="side-i" type="button" data-route="' + s.id + '"' + (s.say ? ' aria-label="' + s.say + '"' : '') + '>' + gl(s.glyph) + '<span>' + s.name + '</span></button>'; }).join('') +
         '<div class="side-h">Links</div>' +
         '<a class="side-i" href="' + LINKS.linkedin + '" target="_blank" rel="noopener">' + gl('link') + '<span>LinkedIn</span></a>' +
         '<a class="side-i" href="' + LINKS.github + '" target="_blank" rel="noopener">' + gl('link') + '<span>GitHub</span></a>' +
@@ -2389,7 +2920,7 @@ Finder.prototype = {
       var grid = h('<div class="f-grid" role="group" aria-label="' + (this.query ? 'Results' : 'Folders') + '"></div>');
       items.forEach(function (s) {
         var on = self.sel === s.id;
-        var it = h('<button type="button" class="f-item' + (on ? ' sel' : '') + '" data-id="' + s.id + '"><span class="nm">' + s.name + '</span></button>');
+        var it = h('<button type="button" class="f-item' + (on ? ' sel' : '') + '" data-id="' + s.id + '"' + (s.say ? ' aria-label="' + s.say + '"' : '') + '><span class="nm">' + s.name + '</span></button>');
         var f = new Folder();
         it.insertBefore(f.el, it.firstChild);
         self.folders[s.id] = f;
@@ -2883,8 +3414,8 @@ window.addEventListener('blur', function () { Menu.close(); });
    clears them all to the main window. Shown once per tab.
    ========================================================= */
 /* where each copy's front window starts, in % of the screen; the ones marked 1 are enough on a phone */
-/* the redacted folder is left for people to find */
-var SHOWN = SECTIONS.filter(function (s) { return s.id !== 'redacted'; });
+/* the construction folder is left for people to find */
+var SHOWN = SECTIONS.filter(function (s) { return s.id !== 'wip'; });
 var STACKS = [[-4, -34, 1], [34, -38], [64, 5, 1], [92, 24], [3, 22, 1], [86, 62, 1], [3, 56, 1], [36, 90, 1], [3, 91]];
 var Intro = {
   el: null,
