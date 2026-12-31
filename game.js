@@ -596,7 +596,7 @@
       S.flags[0] = 1;
       skins = frames(S.gold ? golden(CREW[who].ink) : CREW[who].ink);
       if (selecting) { selecting.remove(); selecting = null; }
-      mode = 'play'; zone = -1; P.hearts = 3; P.safe = 1; P.dir = 'down'; bits = []; notes = []; T.gates.forEach(function (q) { q.lift = 0; });
+      mode = 'play'; zone = -1; P.hearts = 3; P.safe = 0; P.dir = 'down'; bits = []; notes = []; T.gates.forEach(function (q) { q.lift = 0; });
       spawn(); controls(); hud(); wrap.classList.remove('hush');
       if (!old) help(); else wrap.focus({ preventScroll: true });
     }
