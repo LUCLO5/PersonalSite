@@ -267,12 +267,16 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
 /* =========================================================
    Desktop and the prompt (Rare UI prompt box)
    ========================================================= */
-#desktop { position: fixed; inset: 0; background: var(--desk); }
+/* not fixed, here and below: iPhone Safari paints the areas behind its own bars with the first color it
+   finds on a full-screen fixed layer and then keeps it. With none, it uses the body's background. */
+#desktop { position: absolute; inset: 0 0 auto; height: 100dvh; isolation: isolate; background: var(--desk); }
+.in-intro body { background: var(--win-solid); }
 
 /* the content lives in the page; the windows show copies of it */
 .js #pages { display: none; }
 html:not(.js), html:not(.js) body { height: auto; overflow: auto; }
 html:not(.js) :is(#desktop, .desk, .stage) { position: static; }
+html:not(.js) #desktop { height: auto; }
 html:not(.js) .stage { padding: 48px 24px 24px; }
 html:not(.js) .pb { display: none; }
 html:not(.js) .credit { position: static; transform: none; }
@@ -390,7 +394,7 @@ html:not(.js) .credit { position: static; transform: none; }
 /* =========================================================
    Windows (Liquid Glass)
    ========================================================= */
-#winLayer { position: fixed; inset: 0; pointer-events: none; }
+#winLayer { position: absolute; inset: 0 0 auto; height: 100dvh; isolation: isolate; pointer-events: none; }
 .window {
   position: absolute; pointer-events: auto;
   display: flex;
@@ -699,9 +703,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   --w: min(640px, 100vw - 24px - 7 * var(--dx));
   --h: clamp(250px, 100dvh - 258px, 615px);
   --dy: clamp(10px, (100dvh - 48px - var(--h)) / 7, 40px);
-  position: fixed; z-index: 500; inset: 0; overflow: hidden;
-  /* iPhone Safari fills the areas behind its own bars with the colour of the front full-screen layer;
-     without one it would show the desktop, a black band above and below the windows */
+  position: absolute; z-index: 500; inset: 0 0 auto; height: 100dvh; overflow: hidden;
   background: var(--win-solid);
   /* where the middle stack starts; the copies set their own */
   --x: calc(50vw - (var(--w) + 7 * var(--dx)) / 2);
@@ -742,6 +744,8 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
    at 16px, below which iOS zooms the page on focus
    ========================================================= */
 @media (pointer: coarse) {
+  /* the windows carry on behind iPhone Safari's bottom bar */
+  #intro { height: calc(100dvh + 140px); }
   .window .lights { gap: 16px; }
   .light::after { inset: -14px -8px; }
   .tb-btn::after { content: ""; position: absolute; inset: -6px 0; }
@@ -1595,6 +1599,7 @@ var Theme = {
   bars: function (full) {
     if (full !== undefined) this.full = full;
     var c = getComputedStyle(root).getPropertyValue(this.full ? '--win-solid' : '--desk').trim();
+    root.classList.toggle('in-intro', !!this.full);
     $$('meta[name="theme-color"]').forEach(function (m) { m.content = c; });
   }
 };
