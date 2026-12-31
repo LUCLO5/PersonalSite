@@ -274,6 +274,8 @@ html.has-cursor .rz[data-d="nw"], html.has-cursor .rz[data-d="se"] { cursor: nws
 /* not fixed, here and below: iPhone Safari paints the areas behind its own bars with the first color it
    finds on a full-screen fixed layer and then keeps it. With none, it uses the body's background. */
 #desktop { position: absolute; inset: 0 0 auto; height: 100dvh; isolation: isolate; background: var(--desk); }
+/* a window dragged past the edge must not let the keyboard scroll the whole page after it */
+@media (min-width: 721px) and (min-height: 481px) { .js #desktop { overflow: clip; } }
 .in-intro body { background: var(--win-solid); }
 
 /* the content lives in the page; the windows show copies of it */
@@ -809,6 +811,33 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   .pb-caret { animation: none; }
 }
 @media (hover: none) { .pb-hint { display: none; } }
+
+/* =========================================================
+   For people who ask for more contrast, and for paper
+   ========================================================= */
+@media (prefers-contrast: more) {
+  [data-theme="light"] { --label-2: #3c3c43; --label-3: #48484f; --muted: #48484f; --link: #0040a0; --sep: rgb(0 0 0 / .45); --card-edge: rgb(0 0 0 / .45); --glass-edge: rgb(0 0 0 / .45); --cap-edge: rgb(0 0 0 / .45); --pb-edge: rgb(0 0 0 / .45); }
+  [data-theme="dark"] { --label-2: #d8d8dc; --label-3: #c7c7cc; --muted: #c7c7cc; --link: #7cc0ff; --sep: rgb(255 255 255 / .45); --card-edge: rgb(255 255 255 / .45); --glass-edge: rgb(255 255 255 / .45); --cap-edge: rgb(255 255 255 / .45); --pb-edge: rgb(255 255 255 / .45); }
+}
+/* Windows' high contrast themes drop shadows and backgrounds, so edges come back as borders */
+@media (forced-colors: active) {
+  .window, .iw, .group, .gha, .gha-panel, .capsule, .pb, .menu { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .light, .gha-c, .gha-c::after { forced-color-adjust: none; }
+  .side-i[aria-current="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+@media print {
+  [data-theme] { --label: #1d1d1f; --label-2: #55555a; --label-3: #55555a; --link: #0066cc; --sep: rgb(0 0 0 / .15); --card-edge: rgb(0 0 0 / .15); --card-glass: none; --desk: #fff; --pb-on: #000; --pb-on-ink: #fff; }
+  .js :is(html, body, #desktop, .desk, #winLayer, .window, .f-main, .f-content), .js { position: static !important; display: block !important; width: auto !important; height: auto !important; overflow: visible !important; }
+  .js .window::before, .js .window::after { display: none; }
+  .js .window { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .js :is(.window.inactive, .window.is-min, .f-side, .f-toolbar, .lights, .rz, .stage.away, #cursor, #intro, .gha, .dl) { display: none !important; }
+  .ac-vis { display: none; }
+  .ac .sr { position: static; clip: auto; overflow: visible; }
+  .js .g8 { position: relative; height: 6in; }
+  .doc { max-width: none; padding: 0; }
+  .row, .entry { break-inside: avoid; }
+  .doc h2 { break-after: avoid; }
+}
 
 </style>
 </head>
@@ -2074,7 +2103,7 @@ var Billboard = (function () {
      ======================================================= */
   function mount(el) {
     var cv = $('canvas', el), g = cv.getContext('2d'), W = 0, H, G, cx, top, t = 0, last = 0, ticked = -1, slot;
-    var back, city, front, stage, ladders, s, e, clouds, face, dim, side, plane;
+    var back, city, front, stage, ladders, s, e, clouds, face, dim, side, plane, made;
     var a = layer(spare.w, spare.h), b = layer(spare.w, spare.h), c = layer(spare.w, spare.h), leaned = null;
     var FEET = 24, rise = TALL - FEET;
     /* the story, in seconds */
@@ -2083,7 +2112,8 @@ var Billboard = (function () {
 
     function size() {
       var d = window.devicePixelRatio || 1, w = el.clientWidth * d, hh = el.clientHeight * d;
-      if (!w || !hh) return;
+      if (!w || !hh || made === [w, hh, d].join()) return;
+      made = [w, hh, d].join();
       var z = Math.max(1, Math.floor(Math.min(w / 184, hh / 186)));
       W = Math.ceil(w / z); H = Math.ceil(hh / z);
       cv.width = W; cv.height = H; g.imageSmoothingEnabled = false;
@@ -2329,7 +2359,8 @@ var Billboard = (function () {
     /* a moment for the weather to arrive, so the sky does not change in front of the visitor */
     function credit() { if (found && !$('a', el)) el.appendChild(h('<a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather: Open-Meteo</a>')); }
     var begun = false, begin = function () { if (!begun) { begun = true; start(); } else if (found && el.redo && el.isConnected) { el.redo(); credit(); } };
-    ask().then(begin);
+    /* the window shows first: drawing the scene takes a moment on a phone */
+    ask().then(function () { requestAnimationFrame(function () { setTimeout(begin); }); });
     setTimeout(begin, 700);
   }
   return { mount: mount, ask: ask, force: function (o) { forced = o; } };
@@ -2730,6 +2761,7 @@ var WM = {
     if (win.state !== 'min') return;
     win.state = win.prevState || 'normal';
     win.el.classList.remove('is-min');
+    this.fit(win);
     this.focus(win);
     if (from && motionOK()) morphIn(win.el, from);
     emit('windows');
@@ -2740,6 +2772,7 @@ var WM = {
     if (win.state === 'max' && win.restoreRect) {
       Object.assign(el.style, px(win.restoreRect));
       win.state = 'normal';
+      this.fit(win);
     } else {
       win.restoreRect = { left: el.offsetLeft, top: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight };
       Object.assign(el.style, px(this.maxRect()));
@@ -2759,7 +2792,7 @@ var WM = {
         var dx = ev.clientX - sx, dy = ev.clientY - sy;
         if (!moved) {
           if (Math.abs(dx) + Math.abs(dy) < 3) return;
-          moved = true;
+          moved = win.moved = true;
           if (win.state === 'max' && win.restoreRect) {
             var ratio = (sx - el.offsetLeft) / el.offsetWidth;
             win.state = 'normal';
@@ -2795,7 +2828,7 @@ var WM = {
         e.preventDefault(); e.stopPropagation();
         var d = hnd.dataset.d, sx = e.clientX, sy = e.clientY;
         var r0 = { left: el.offsetLeft, top: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight };
-        win.state = 'normal';
+        win.state = 'normal'; win.moved = true;
         Refract.release(el);
         var move = function (ev) {
           var dx = ev.clientX - sx, dy = ev.clientY - sy, r = Object.assign({}, r0);
@@ -2821,26 +2854,25 @@ var WM = {
       });
     });
   },
-  fit: function () {
-    var self = this;
-    this.list.forEach(function (w) {
-      var el = w.el;
-      if (small()) w.sheet = true;
-      else if (w.sheet) {
-        /* it was a full-height sheet until now, so it has no size of its own yet */
-        w.sheet = false; w.state = w.state === 'min' ? 'min' : 'normal'; w.prevState = 'normal';
-        self.place(w);
-      } else {
-        if (w.state === 'max') Object.assign(el.style, px(self.maxRect()));
-        else {
-          if (el.offsetWidth > innerWidth - 20) el.style.width = Math.max(w.o.minW, innerWidth - 20) + 'px';
-          if (el.offsetHeight > innerHeight - 20) el.style.height = Math.max(w.o.minH, innerHeight - 20) + 'px';
-          el.style.left = clamp(el.offsetLeft, 80 - el.offsetWidth, innerWidth - 80) + 'px';
-          el.style.top = clamp(el.offsetTop, 0, innerHeight - 48) + 'px';
-        }
+  /* when the screen changes size: a window nobody moved goes back to the middle, one that was moved is kept in view */
+  fit: function (w) {
+    if (!w) { this.list.forEach(this.fit, this); return; }
+    var el = w.el;
+    if (small()) w.sheet = true;
+    else if (w.sheet) {
+      /* it was a full-height sheet until now, so it has no size of its own yet */
+      w.sheet = w.moved = false; w.state = w.state === 'min' ? 'min' : 'normal'; w.prevState = 'normal';
+      this.place(w);
+    } else if (w.state === 'max') Object.assign(el.style, px(this.maxRect()));
+    /* a minimized one is measured when it comes back */
+    else if (w.state !== 'min') {
+      if (!w.moved) this.place(w);
+      else {
+        var ww = Math.min(el.offsetWidth, Math.max(w.o.minW, innerWidth - 20)), hh = Math.min(el.offsetHeight, Math.max(w.o.minH, innerHeight - 20));
+        Object.assign(el.style, px({ left: clamp(el.offsetLeft, 10, Math.max(10, innerWidth - ww - 10)), top: clamp(el.offsetTop, 10, Math.max(10, innerHeight - hh - 10)), width: ww, height: hh }));
       }
-      self.lens(w);
-    });
+    }
+    this.lens(w);
   }
 };
 function px(o) { return { left: o.left + 'px', top: o.top + 'px', width: o.width + 'px', height: o.height + 'px' }; }
