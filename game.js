@@ -168,7 +168,7 @@
   }
 
   /* everybody else. A hat makes a worker; without one it is hair */
-  var PLAIN, FOLKS, GUESTS;
+  var PLAIN, FOLKS, GUESTS, GUARD;
   function folk(shirt, hair, skin, legs, hat, glasses) {
     var up = function (c) { return K.mix(c, '#ffffff', 0.32); }, dn = function (c, k) { return K.mix(c, '#1a1030', k || 0.28); }, s = { s: skin, z: dn(skin), p: K.mix(skin, '#e06a5a', 0.4) };
     return K.look(Object.assign({ V: up(shirt), v: shirt, x: dn(shirt), X: dn(shirt, 0.42), y: dn(shirt), Y: dn(shirt, 0.42), t: '#ffffff', T: '#cfd8e6', b: '#3a2a20', d: '#e0b04a', k: hair, K: up(hair), 1: up(hat || '#ffffff'), 2: hat || '#ffffff', 3: dn(hat || '#ffffff'), P: up(legs), q: legs, Q: dn(legs), arm: [up(shirt), shirt, dn(shirt, 0.42)], leg: [up(legs), legs, dn(legs)], glove: [up(skin), skin, dn(skin)], body: PLAIN, hair: !hat, glasses: !!glasses }, s));
@@ -176,6 +176,7 @@
   function cast() {
     var A = '#f2bd92', B = '#c98a5e', C = '#8f5a3c', D = '#e0a77c';
     FOLKS = [folk('#d8453b', '#3a2418', B, '#4d659a', '#ffc93c'), folk('#4a9147', '#a65c30', A, '#5b5f6c'), folk('#6a5a90', '#2c2333', C, '#43464f', '#dfe5ee'), folk('#e0a01c', '#d8d8de', D, '#6b5a49', 0, 1)];
+    GUARD = folk('#2f3345', '#2c2333', B, '#23252f', 0, 1);
     GUESTS = [folk('#7a1626', '#2c2333', B, '#231a26'), folk('#2f3138', '#5a3322', A, '#231a26'), folk('#2f3138', '#d8a24a', C, '#231a26'), folk('#4a9147', '#33303f', A, '#6b5a49', '#d9b06a'), folk('#c94c47', '#e0c060', D, '#4d659a'), folk('#3f73c4', '#2c2333', C, '#43464f'), folk('#ff9ad0', '#6e3a20', A, '#5a3d94'), folk('#1a9ad6', '#d8d8de', D, '#5b5f6c'), folk('#8f7a5a', '#8a5a38', A, '#4d659a', '#c98a4c'), folk('#b98cff', '#2c2333', C, '#43464f'), folk('#4a9147', '#dfe3ea', D, '#6b5a49', 0, 1)];
   }
   /* two breaths each, drawn the first time they are seen */
@@ -203,11 +204,12 @@
     { name: 'THE JOB SITE', x: 0, y: 8, w: 7, h: 6, seed: 41, tag: 'ZONE 1' },
     { name: 'PROJECT MANAGEMENT', x: 14, y: 8, w: 7, h: 6, seed: 77, tag: 'ZONE 2' },
     { name: 'AUDIT AND INSPECTION', x: 28, y: 8, w: 7, h: 6, seed: 93, tag: 'ZONE 3' },
-    { name: 'SPECIAL DISCOVERIES', x: 14, y: 0, w: 7, h: 4, seed: 15, tag: 'ZONE 4' },
+    { name: 'SPECIAL PROJECTS', x: 14, y: 0, w: 7, h: 4, seed: 15, tag: 'ZONE 4' },
     { name: 'THE FINAL DESTINATION', x: 28, y: 0, w: 7, h: 4, seed: 62, tag: 'ZONE 5' },
-    { name: 'THE CASINO', x: 0, y: 0, w: 7, h: 4, tag: 'ROOM ONE' }
+    { name: 'THE CASINO', x: 0, y: 22, w: 7, h: 4, tag: 'ADAPTED FROM CLAUDE CASINO' }
   ];
-  var MW = 43, MH = 21, DOOR = [7, 8], HOME = [1, 19];
+  /* the casino floor is kept below the garden, at row IY, and its door leads there */
+  var MW = 43, MH = 21, IY = 22, ROWS = 31, DOOR = [21, 0], HOME = [1, 19];
   var MARKS = [
     { id: 'nail', z: 0, room: [2, 3, 2, 2], job: 1, name: 'SET THE NAILS', folk: 0, fact: 'General laborer in Phoenix, May 2024 to August 2025. Hands-on work on active job sites.' },
     { id: 'pour', z: 0, room: [0, 1, 2, 2], job: 1, name: 'POUR THE FOOTINGS', fact: 'Problems on site got solved on site, so the crew could keep moving.' },
@@ -218,17 +220,19 @@
     { id: 'tax', z: 2, room: [1, 2, 2, 2], job: 1, name: 'CHECK THE RETURN', folk: 3, art: 'clinic', fact: 'Volunteer tax preparer with IRS VITA. 20+ returns prepared and reviewed, $30,000+ saved for clients.' },
     { id: 'tie', z: 2, room: [4, 0, 2, 2], job: 1, name: 'MATCH THE RECEIPT', art: 'spot', fact: 'Accounting at Baylor, with six semesters on the Dean\'s List and the Baylor Distinction Award.' },
     { id: 'count', z: 2, room: [4, 4, 2, 2], job: 1, name: 'COUNT THE INVENTORY', fact: 'Next up: audit internship in Dallas, January to March 2027.' },
-    { id: 'bba', z: 3, room: [0, 0, 2, 2], name: 'DIPLOMA', art: 'frame', story: ['BBA IN ACCOUNTING', 'Baylor University, December 2026', 'Completed, with the Dean\'s List for six semesters and the Baylor Distinction Award along the way.'] },
-    { id: 'arcade', z: 3, room: [2, 0, 2, 2], name: 'PROJECT ARCADE' },
+    { id: 'birds', z: 0, room: [2, 0, 2, 2], name: 'A SMALL NEST' },
+    { id: 'arcade', z: 3, room: [0, 0, 2, 2], name: 'THE ARCADE' },
     { id: 'flip', z: 3, room: [5, 0, 2, 2], name: 'THE FLIPBOARD' },
-    { id: 'birds', z: 3, room: [0, 2, 2, 2], name: 'A SMALL NEST' },
+    { id: 'desk', z: 3, room: [0, 2, 2, 2], name: 'THE RESEARCH DESK' },
+    { id: 'shop', z: 3, room: [5, 2, 2, 2], name: 'THE WORKSHOP' },
+    { id: 'bba', z: 4, room: [3, 2, 2, 2], name: 'DIPLOMA', art: 'frame', story: ['BBA IN ACCOUNTING', 'Baylor University, December 2026', 'Completed, with the Dean\'s List for six semesters and the Baylor Distinction Award along the way.'] },
     { id: 'audit', z: 4, room: [5, 0, 2, 2], name: 'NEXT ASSIGNMENT', art: 'case', story: ['AUDIT INTERNSHIP', 'Dallas, January to March 2027', 'Public accounting, during busy season. This chapter is about to be written.'] },
     { id: 'macc', z: 4, room: [0, 1, 2, 2], name: 'STILL CLIMBING', art: 'stairs', story: ['MASTER OF ACCOUNTANCY', 'Expected August 2027', 'On the CPA track at Baylor. The next flight of stairs is already framed.'] },
     { id: 'exit', z: 4, room: [2, 0, 3, 2], name: 'THE WAY OUT' }
   ];
   /* inside the casino everything has its own spot */
   var TABLES = [
-    { id: 'cage', z: 5, x: 7, y: 1, name: 'CASHIER' }, { id: 'slot', z: 5, x: 3, y: 1, name: 'SLOTS' }, { id: 'cards', z: 5, x: 11, y: 2, name: 'BLACKJACK' }, { id: 'wheel', z: 5, x: 3, y: 5, name: 'ROULETTE' }, { id: 'poker', z: 5, x: 11, y: 5, name: 'POKER' }
+    { id: 'guard', z: 5, x: 7, y: 4, name: 'SECURITY' }, { id: 'cage', z: 5, x: 7, y: 1, name: 'CASHIER' }, { id: 'slot', z: 5, x: 3, y: 1, name: 'SLOTS' }, { id: 'cards', z: 5, x: 11, y: 2, name: 'BLACKJACK' }, { id: 'wheel', z: 5, x: 3, y: 5, name: 'ROULETTE' }, { id: 'poker', z: 5, x: 11, y: 5, name: 'POKER' }
   ];
   var CROWD = [
     { who: 0, x: 7, y: 1, dy: -3, view: 'front' }, { who: 1, x: 11, y: 1, dy: 4, view: 'front' }, { who: 2, x: 3, y: 4, dy: 4, view: 'front' },
@@ -236,6 +240,7 @@
     { who: 6, x: 1, y: 5, view: 'side', flip: 1, block: 1 }, { who: 7, x: 4, y: 6, view: 'back', block: 1 },
     { who: 8, x: 10, y: 4, dy: 4, view: 'front' }, { who: 9, x: 12, y: 4, dy: 4, view: 'front' }, { who: 10, x: 13, y: 5, view: 'side', block: 1 }
   ];
+  TABLES.concat(CROWD).forEach(function (o) { o.y += IY; });
   /* the question that opens each work zone: who asks, what, and answers worth 2, 1 or 0 */
   var ASKS = [
     ['FOREMAN', 'The concrete truck is an hour early and nobody has checked the forms.', [['Check the forms, then pour', 2, 'Ten minutes now beats a week later.'], ['Pour now, fix it later', 0, 'Later came. It was expensive.'], ['Send the truck away', 1, 'Safe, but the day is gone.']]],
@@ -251,12 +256,12 @@
 
   /* 0 path, 1 hedge, 3 gate */
   function build() {
-    var map = new Uint8Array(MW * MH).fill(1), zone = new Uint8Array(MW * MH), things = { marks: [], skills: [], ghosts: [], gates: [], rooms: [], folks: [], seats: [] }, i, j;
+    var map = new Uint8Array(MW * ROWS).fill(1), zone = new Uint8Array(MW * ROWS), things = { marks: [], skills: [], ghosts: [], gates: [], rooms: [], folks: [], seats: [] }, i, j;
     var at = function (x, y) { return y * MW + x; };
     ZONES.forEach(function (z, n) {
       var W = z.w, H = z.h, set = [], links = [], room = [], shutTop = [], deg = [], open = {}, rnd = K.dice(z.seed || 1);
       var X = function (c) { return z.x + 1 + c * 2; }, Y = function (r) { return z.y + 1 + r * 2; };
-      if (n === 5) { for (j = 1; j < 8; j++) for (i = 1; i < 14; i++) { map[at(i, j)] = 0; zone[at(i, j)] = 5; } map[at(DOOR[0], DOOR[1])] = 0; zone[at(DOOR[0], DOOR[1])] = 5; return; }
+      if (n === 5) { for (j = 1; j < 8; j++) for (i = 1; i < 14; i++) { map[at(i, IY + j)] = 0; zone[at(i, IY + j)] = 5; } map[at(7, IY + 8)] = 0; zone[at(7, IY + 8)] = 5; return; }
       for (j = z.y; j <= z.y + H * 2; j++) for (i = z.x; i <= z.x + W * 2; i++) if (map[at(i, j)] === 1) zone[at(i, j)] = n;
       for (i = 0; i < W * H; i++) { set[i] = i; deg[i] = 0; map[at(X(i % W), Y(i / W | 0))] = 0; }
       function find(a) { while (set[a] !== a) a = set[a] = set[set[a]]; return a; }
@@ -270,8 +275,8 @@
         var o = { x: X(r[0]), y: Y(r[1]), w: r[2] * 2 - 1, h: r[3] * 2 - 1, z: n }; things.rooms.push(o); return o;
       }
       /* the walk in front of the casino */
-      if (!n) clearing([2, 0, 3, 1]).red = 1;
-      MARKS.filter(function (m) { return m.z === n; }).forEach(function (m) { var o = clearing(m.room, 1); things.marks.push(Object.assign({ x: o.x + (o.w >> 1), y: o.y }, m)); if (m.folk !== undefined) things.folks.push({ who: m.folk, x: o.x + o.w - 1, y: o.y, id: m.id }); });
+      if (n === 3) { clearing([2, 0, 3, 1]).red = 1; things.marks.push({ id: 'about', z: 3, x: DOOR[0] + 2, y: DOOR[1], name: 'CLAUDE CASINO' }); }
+      MARKS.filter(function (m) { return m.z === n; }).forEach(function (m) { var o = clearing(m.room, m.id !== 'birds'); things.marks.push(Object.assign({ x: o.x + (o.w >> 1), y: o.y }, m)); if (m.folk !== undefined) things.folks.push({ who: m.folk, x: o.x + o.w - 1, y: o.y, id: m.id }); });
       for (i = 0; i < W * H; i++) { if (i % W < W - 1) links.push([i, i + 1]); if (i < W * (H - 1)) links.push([i, i + W]); }
       links = shuffle(links, rnd).filter(function (l) { return !shutTop[l[0]] && !shutTop[l[1]]; });
       links.forEach(function (l) { if (find(l[0]) !== find(l[1])) join(l[0], l[1]); });
@@ -295,12 +300,12 @@
       if (n < 4) things.linked = (things.linked || []).concat(Array.from(deg.keys()).every(function (c) { return find(c) === find(0); }));
     });
     [[14, 19, 0], [28, 9, 1], [41, 8, 2]].forEach(function (d) { map[at(d[0], d[1])] = 3; things.gates.push({ x: d[0], y: d[1], z: d[2] }); });
-    map[at(21, 8)] = 0; zone[at(21, 8)] = 3;
+    map[at(21, 8)] = 0; zone[at(21, 8)] = 3; map[at(DOOR[0], DOOR[1])] = 0;
     return { map: map, zone: zone, things: things };
   }
   /* how to get from here to there on foot */
   function route(map, blocked, sx, sy, tx, ty) {
-    var from = new Int16Array(MW * MH).fill(-1), q = [sy * MW + sx], goal = ty * MW + tx, i, near = q[0], best = 1e9;
+    var from = new Int16Array(map.length).fill(-1), q = [sy * MW + sx], goal = ty * MW + tx, i, near = q[0], best = 1e9;
     from[q[0]] = q[0];
     for (i = 0; i < q.length; i++) {
       var c = q[i], far = Math.abs(c % MW - tx) + Math.abs((c / MW | 0) - ty);
@@ -318,7 +323,7 @@
      hedges. A hedge has a top, seen from above, and a front.
      It rises LIFT pixels over whatever is behind it
      ======================================================= */
-  var LIFT = 7, EDGE = 60;
+  var LIFT = 7, EDGE = 130;
   var LOOK = [
     { top: ['#2c7a36', '#3f9a3f', '#5cb648', '#8ed45e'], face: ['#123a25', '#1b5130', '#277038', '#3b9142'], path: ['#c59a68', '#b3875a', '#d8b27f'], bloom: ['#ffffff', '#ffd257'] },
     { top: ['#25705a', '#33906a', '#4bb07a', '#83d397'], face: ['#0f3536', '#174b45', '#216751', '#338a63'], path: ['#d9ceb6', '#c4b798', '#ece3cf'], bloom: ['#9cc4f5', '#ffffff'] },
@@ -363,9 +368,14 @@
     }
     /* round trees outside the maze */
     function crown(cx, cy, r, z) { for (var y = -r; y <= r; y++) for (var x = -r; x <= r; x++) if (x * x + y * y * 1.25 < r * r) { var i = (cy + y) * W + cx + x; if (cy + y < 0 || cy + y >= H || cx + x < 0 || cx + x >= W || kind[i]) continue; kind[i] = y > r * 0.35 ? 2 : 1; home[i] = z; } }
-    var trees = []; for (i = 0; i < 26; i++) trees.push([14 + i * 44 + Math.floor(rnd() * 12), 26 + Math.floor(rnd() * 12), 17 + Math.floor(rnd() * 5), i]);
-    [[70, 104], [118, 92], [166, 98], [330, 94], [378, 106], [82, 164], [366, 166], [72, 224], [384, 226], [130, 140], [326, 146]].forEach(function (p, n) { trees.push([p[0], p[1], 17 + n % 3 * 2, n]); });
-    for (i = 0; i < 12; i++) { trees.push([20, 84 + i * 48, 18, i + 1]); trees.push([W - 20, 84 + i * 48, 18, i]); }
+    var trees = [], out = EDGE - 60;
+    for (i = 0; i < 26; i++) trees.push([14 + i * 44 + Math.floor(rnd() * 12), 26 + Math.floor(rnd() * 12), 17 + Math.floor(rnd() * 5), i]);
+    for (i = 0; i < 26; i++) trees.push([-8 + i * 44 + Math.floor(rnd() * 12), -26 + Math.floor(rnd() * 12), 18 + Math.floor(rnd() * 5), i + 2]);
+    /* the green corner over the job site, with a pond in it */
+    [[70, 104], [118, 88], [166, 92], [330, 94], [378, 106], [82, 164], [366, 166], [72, 224], [384, 226], [214, 84], [286, 88], [128, 222], [330, 222]].forEach(function (p, n) { trees.push([p[0], p[1], 17 + n % 3 * 2, n]); });
+    for (i = 0; i < 12; i++) { trees.push([20, 84 + i * 48, 18, i + 1]); trees.push([MW * TILE + 100, 84 + i * 48, 18, i]); }
+    trees = trees.map(function (t) { return [t[0] + out, t[1] + out, t[2], t[3]]; }).filter(function (t) { return Math.abs(t[0] - EDGE - FRONT.x) > 78 || t[1] > EDGE; });
+    pond(g, 180, 142);
     trees.sort(function (a, b) { return a[1] - b[1]; }).forEach(function (t) { g.globalAlpha = 0.22; for (var y = -6; y < 7; y++) { var h = Math.sqrt(Math.max(0, 1 - y * y / 40)) * t[2] * 1.05; K.px(g, t[0] - EDGE - h, t[1] - EDGE + t[2] + 5 + y, h * 2, 1, '#143a1c'); } g.globalAlpha = 1; K.px(g, t[0] - EDGE - 3, t[1] - EDGE + 6, 6, t[2], INK); K.px(g, t[0] - EDGE - 2, t[1] - EDGE + 6, 4, t[2] - 1, '#8a5a38'); K.px(g, t[0] - EDGE - 2, t[1] - EDGE + 6, 1, t[2] - 1, '#b07a4c'); crown(t[0], t[1], t[2], t[3] % 5 === 4 ? 2 : 0); });
     /* ragged edges, as leaves would leave them */
     var was = kind.slice();
@@ -396,6 +406,13 @@
     house(g);
     return { all: ground, hedge: hedge };
   }
+  function pond(g, cx, cy) {
+    for (var y = -36; y <= 36; y++) for (var x = -62; x <= 62; x++) {
+      var d = x * x / 3600 + y * y / 1200 + (K.hash((x >> 2) * 3.1 + (y >> 2) * 17) - 0.5) * 0.12; if (d > 1.1) continue;
+      K.px(g, cx + x, cy + y, 1, 1, d > 1 ? '#5c8f3a' : d > 0.9 ? '#d8c48a' : d > 0.84 ? '#2d6fa8' : y < -22 + x % 7 ? '#3a86c2' : (x * 3 + y * 11) % 37 === 0 ? '#bfe6ff' : (y + (x >> 4)) % 6 === 0 ? '#5aa9dd' : '#4596cf');
+    }
+    [[-30, 6, 0], [-18, 14, 1], [26, -8, 0], [34, 8, 1]].forEach(function (p) { K.px(g, cx + p[0] - 5, cy + p[1] - 2, 11, 5, '#1f5c33'); K.px(g, cx + p[0] - 4, cy + p[1] - 2, 9, 4, '#4faa4a'); K.px(g, cx + p[0], cy + p[1] - 2, 2, 2, '#4596cf'); if (p[2]) { K.px(g, cx + p[0] - 3, cy + p[1] - 5, 5, 3, '#ffb3d1'); K.px(g, cx + p[0] - 2, cy + p[1] - 6, 3, 3, '#ffffff'); K.px(g, cx + p[0] - 1, cy + p[1] - 4, 1, 1, '#ffd257'); } });
+  }
   /* a floor for each clearing, to suit the work done there */
   function pad(g, m, r) {
     var X = m.x * TILE, Y = m.y * TILE, W = m.w * TILE, H = m.h * TILE, i, j;
@@ -418,6 +435,8 @@
     K.px(g, -w, -111, w * 2, 2, '#c9566f'); [-44, 34].forEach(function (d) { K.px(g, d - 1, -98, 14, 13, INK); K.px(g, d, -97, 12, 4, '#c3ccdd'); K.px(g, d, -93, 12, 7, '#8d99b3'); K.px(g, d + 2, -91, 8, 1, '#4a5267'); K.px(g, d + 2, -89, 8, 1, '#4a5267'); });
     K.px(g, -w - 3, -62, w * 2 + 6, 62, INK); K.px(g, -w - 2, -61, w * 2 + 4, 61, '#a11f33'); for (j = -56; j < 0; j += 6) { K.px(g, -w - 2, j, w * 2 + 4, 1, '#84182a'); for (i = -w + (j / 6 & 1) * 6; i < w; i += 12) K.px(g, i, j, 1, 6, '#84182a'); }
     K.px(g, -w - 2, -61, w * 2 + 4, 3, '#ffd257'); K.px(g, -w - 2, -58, w * 2 + 4, 1, '#c47a17'); [-w - 2, -18, 13, w - 3].forEach(function (d) { K.px(g, d - 1, -57, 7, 57, INK); K.px(g, d, -57, 5, 57, '#f3dfa8'); K.px(g, d, -57, 1, 57, '#ffffff'); K.px(g, d + 4, -57, 1, 57, '#c9a25a'); K.px(g, d - 1, -4, 7, 4, '#c47a17'); });
+    /* whose casino it is */
+    K.px(g, -48, -57, 96, 21, INK); K.px(g, -47, -56, 94, 19, '#ffd257'); K.px(g, -46, -55, 92, 17, '#2a1020'); say(g, 'ADAPTED FROM', 1, -54, '#fff3c2', 0, 1); say(g, 'CLAUDE CASINO', 1, -46, '#ffd257', 0, 1);
     /* two lit windows */
     [-49, 25].forEach(function (d, n) { K.px(g, d - 1, -35, 26, 25, INK); K.px(g, d, -34, 24, 23, '#ffcf6b'); K.px(g, d, -34, 24, 6, '#ffe9ae'); K.px(g, d + 11, -34, 2, 23, '#c47a17'); K.px(g, d, -23, 24, 1, '#c47a17'); if (!n) { K.px(g, d + 3, -20, 5, 9, '#7a2444'); K.px(g, d + 4, -25, 3, 5, '#7a2444'); K.px(g, d + 15, -18, 5, 7, '#5a1a34'); K.px(g, d + 16, -22, 3, 4, '#5a1a34'); } else { K.px(g, d + 4, -19, 5, 8, '#5a1a34'); K.px(g, d + 5, -23, 3, 4, '#5a1a34'); K.px(g, d + 14, -17, 8, 6, '#1f7a4a'); } K.px(g, d - 2, -10, 28, 3, INK); K.px(g, d - 1, -10, 26, 2, '#f3dfa8'); });
     /* the way in */
@@ -446,6 +465,8 @@
     return l;
   }
 
+  var SUITS = [['.#.#.', '#####', '#####', '.###.', '..#..'], ['..#..', '.###.', '#####', '.###.', '..#..'], ['..#..', '.###.', '#####', '#.#.#', '..#..'], ['..#..', '.###.', '#####', '..#..', '.###.']];
+  function suit(q, x, y, s, z) { SUITS[s].forEach(function (r, j) { for (var i = 0; i < 5; i++) if (r.charAt(i) === '#') K.px(q, x + i * z, y + j * z, z, z, s < 2 ? '#d02c3a' : INK); }); }
   /* =======================================================
      Landmarks. Each is drawn on its tile: x is its middle, y
      its feet, t the time
@@ -475,6 +496,20 @@
       if (t % 1.4 < 0.9) K.px(g, x - 5, y - 16 + t % 1.4 * 8, 3, 3, '#b9b5ac');
     },
     bid: function (g, x, y, t) { box(g, x - 18, y - 13, 36, 6, '#a8683a', '#d79a58', '#7a4627'); [-16, 13].forEach(function (d) { K.px(g, x + d, y - 6, 3, 6, '#7a4627'); }); box(g, x - 15, y - 20, 17, 7, '#3f7fd6', '#7fb2f5', '#2c569c'); K.px(g, x - 13, y - 18, 6, 1, '#ffffff'); K.px(g, x - 13, y - 16, 10, 1, '#cfe3ff'); box(g, x + 4, y - 28, 12, 15, '#2f3550', '#5b6a96', '#1b2036'); K.px(g, x + 6, y - 26, 8, 4, '#b6ecc4'); K.px(g, x + 7 + Math.floor(t * 2) % 5, y - 25, 2, 2, '#2f6b3c'); for (var i = 0; i < 9; i++) K.px(g, x + 6 + i % 3 * 3, y - 20 + (i / 3 | 0) * 2, 2, 1, i === Math.floor(t * 3) % 9 ? '#ffd257' : '#8d99b3'); },
+    desk: function (g, x, y, t) {
+      var i, k; box(g, x - 20, y - 13, 40, 6, '#5b4a86', '#8f7ac4', '#3a2d5e'); [-18, 15].forEach(function (d) { K.px(g, x + d, y - 7, 3, 7, '#3a2d5e'); });
+      [-18, 1].forEach(function (d, n) { box(g, x + d, y - 31, 17, 14, '#1b1e2c', '#4a5267', '#0c0e16'); K.px(g, x + d + 2, y - 29, 13, 10, '#0f1a2c'); K.px(g, x + d + 7, y - 17, 3, 4, '#4a5267'); for (i = 0; i < 6; i++) { k = 2 + Math.round((Math.sin(t * 1.4 + i * 0.9 + n * 2) + 1) * 3); K.px(g, x + d + 2 + i * 2, y - 19 - k, 1, k, n ? '#ffd257' : i % 3 ? '#4dffa6' : '#ff8a80'); } });
+      K.px(g, x - 6, y - 15, 12, 2, '#cfe3ff');
+    },
+    shop: function (g, x, y, t) {
+      box(g, x - 20, y - 36, 40, 21, '#c98a4c', '#e0b987', '#8f541c'); for (var i = 0; i < 24; i++) K.px(g, x - 17 + i % 8 * 5, y - 33 + (i / 8 | 0) * 6, 1, 1, '#8f541c');
+      K.px(g, x - 15, y - 33, 6, 3, '#6d7689'); K.px(g, x - 13, y - 30, 2, 10, '#7a4627'); K.px(g, x - 4, y - 33, 2, 13, '#8d99b3'); K.px(g, x - 6, y - 34, 6, 4, '#8d99b3'); K.px(g, x - 4, y - 34, 2, 2, '#c98a4c'); K.px(g, x + 5, y - 32, 11, 5, '#aab4c8'); for (i = 0; i < 5; i++) K.px(g, x + 5 + i * 2, y - 27, 1, 1, '#6d7689'); K.px(g, x + 15, y - 33, 4, 7, '#c94c47');
+      box(g, x - 21, y - 13, 42, 6, '#a8683a', '#d79a58', '#7a4627'); [-19, 16].forEach(function (d) { K.px(g, x + d, y - 7, 3, 7, '#7a4627'); }); box(g, x - 7, y - 21, 14, 8, '#1b1e2c', '#4a5267', '#0c0e16'); K.px(g, x - 5, y - 19, 10, 5, t % 1.6 < 0.8 ? '#4dffa6' : '#2f9e6a');
+    },
+    about: function (g, x, y, t) {
+      [-10, 8].forEach(function (d) { K.px(g, x + d - 1, y - 9, 4, 10, INK); K.px(g, x + d, y - 9, 2, 9, '#a8683a'); }); box(g, x - 13, y - 33, 27, 25, '#ffd257', '#fff3a8', '#c47a17'); K.px(g, x - 11, y - 31, 23, 21, '#2a1020');
+      K.px(g, x - 8, y - 28, 8, 11, '#fffdf6'); suit(g, x - 6, y - 25, 3, 1); K.px(g, x + 1, y - 26, 8, 11, '#fffdf6'); suit(g, x + 3, y - 23, 0, 1); K.px(g, x - 8, y - 13, 17, 1, t % 1 < 0.5 ? '#ffd257' : '#ffffff');
+    },
     count: function (g, x, y, t) { K.px(g, x - 19, y - 4, 38, 4, INK); K.px(g, x - 18, y - 3, 36, 1, '#c98a35'); [[-17, 0], [-5, 0], [7, 0], [-11, 1], [1, 1], [-5, 2]].forEach(function (b, i) { crate(g, x + b[0], y - 14 - b[1] * 10, 11, 9, i); }); var s = Math.round(Math.sin(t * 2) * 5); K.px(g, x - 14, y - 12 + s, 28, 1, '#ff4d45'); },
     exit: function (g, x, y, t) {
       /* a garden arch with the city behind it */
@@ -483,6 +518,7 @@
       for (i = 0; i < 15; i++) { var b = i / 14 * Math.PI; K.px(g, x + Math.cos(b) * 19 - 1, y - 33 - Math.sin(b) * 15, 3, 3, Math.floor(t * 4 + i) % 3 ? '#ffd257' : '#ffffff'); }
       box(g, x - 17, y - 58, 34, 11, '#2a2140', '#fccb4d', '#9a5a12'); say(g, 'FINISH', x + 1, y - 56, GOLD, 0, 1);
     },
+    guard: function (g, x, y, t) { y -= 7; person(g, GUARD, 'front', x, y, 0, 20); K.px(g, x + 3, y - 15 - (Math.sin(performance.now() / 420 + 34) > 0 ? 1 : 0), 2, 2, '#ffd257'); if (t % 3 < 0.2) K.px(g, x + 4, y - 16, 1, 1, '#ffffff'); },
     cage: function (g, x, y, t) {
       box(g, x - 34, y - 52, 68, 12, '#2a1020', '#ffd257', '#c47a17'); say(g, 'CASHIER', x + 1, y - 50, Math.floor(t * 2) % 6 ? GOLD : '#ffffff', 0, 1);
       box(g, x - 34, y - 14, 68, 14, '#74402a', '#c98a35', '#3c1c10'); for (var i = 0; i < 4; i++) { K.px(g, x - 31 + i * 16, y - 11, 13, 8, '#5a2e1c'); K.px(g, x - 31 + i * 16, y - 11, 13, 1, '#96583a'); } K.px(g, x - 34, y - 16, 68, 2, '#ffe08a');
@@ -612,7 +648,7 @@
     function fresh(n) { return { who: n, seen: {}, jobs: {}, best: {}, asked: {}, skills: {}, awards: {}, chips: 0, time: 0, been: {}, at: null }; }
     function save() { try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) { /* private browsing */ } }
     function count(o) { return Object.keys(o).length; }
-    function percent() { return Math.round((count(S.jobs) * 2 + count(S.skills) + T.marks.filter(function (m) { return m.story && S.seen[m.id] || m.z === 3 && !m.story && S.seen[m.id]; }).length) / 29 * 100); }
+    function percent() { var more = T.marks.filter(function (m) { return !m.job && m.z < 5 && m.id !== 'exit'; }); return Math.round((count(S.jobs) * 2 + count(S.skills) + more.filter(function (m) { return S.seen[m.id]; }).length) / (23 + more.length) * 100); }
     function left(z) { return T.marks.filter(function (m) { return m.z === z && m.job && !S.jobs[m.id]; }).length; }
     function award(id) {
       if (S.awards[id]) return;
@@ -688,8 +724,8 @@
       if (world) return;
       world = build(); zoneOf = world.zone; T = world.things; pictures = paint(world); parlor = lounge(); map = world.map; T.marks = T.marks.concat(TABLES);
       pictures.hedge.g.clearRect(EDGE + FRONT.x - 68, EDGE + FRONT.y - 114, 136, 120);
-      T.marks.forEach(function (m) { solid[m.y * MW + m.x] = m; if (m.z === 5 || m.id === 'exit') solid[m.y * MW + m.x - 1] = solid[m.y * MW + m.x + 1] = m; });
-      T.folks.forEach(function (n) { solid[n.y * MW + n.x] = 1; }); CROWD.forEach(function (n) { if (n.block) solid[n.y * MW + n.x] = 1; }); [[1, 1], [13, 1], [1, 7], [13, 7]].forEach(function (p) { solid[p[1] * MW + p[0]] = 1; });
+      T.marks.forEach(function (m) { solid[m.y * MW + m.x] = m; if (m.z === 5 && m.id !== 'guard' || m.id === 'exit') solid[m.y * MW + m.x - 1] = solid[m.y * MW + m.x + 1] = m; });
+      T.folks.forEach(function (n) { solid[n.y * MW + n.x] = 1; }); CROWD.forEach(function (n) { if (n.block) solid[n.y * MW + n.x] = 1; }); [[1, 1], [13, 1], [1, 7], [13, 7]].forEach(function (p) { solid[(IY + p[1]) * MW + p[0]] = 1; });
     }
     function begin(n, old) {
       load();
@@ -697,7 +733,7 @@
       skins = frames(ink());
       if (selecting) { selecting.remove(); selecting = null; }
       mode = 'play'; zone = -1; P.safe = 0; P.dir = 'down'; bits = []; notes = []; T.gates.forEach(function (q) { q.lift = passed(q) ? 1 : 0; });
-      var p = S.at || HOME; P.x = p[0] * TILE + 12; P.y = p[1] * TILE + 17; P.path = null; indoor = zoneOf[p[1] * MW + p[0]] === 5 ? 1 : 0; way.at = -1; cam.x = P.x; cam.y = P.y;
+      var p = S.at && map[S.at[1] * MW + S.at[0]] === 0 && !solid[S.at[1] * MW + S.at[0]] ? S.at : HOME; P.x = p[0] * TILE + 12; P.y = p[1] * TILE + 17; P.path = null; indoor = zoneOf[p[1] * MW + p[0]] === 5 ? 1 : 0; way.at = -1; cam.x = P.x; cam.y = P.y;
       controls(); hud(); wrap.classList.remove('hush');
       if (!old) help(); else wrap.focus({ preventScroll: true });
     }
@@ -737,8 +773,9 @@
     /* the nearest job still to do, and which way to walk */
     function target() {
       var tx = P.x / TILE | 0, ty = P.y / TILE | 0, at = ty * MW + tx; if (way.at === at) return way;
-      var z = [0, 1, 2].find(function (n) { return left(n); }), gm = map.slice(), best = null; T.gates.forEach(function (d) { if (passed(d)) gm[d.y * MW + d.x] = 0; });
-      T.marks.forEach(function (m) { if (z === undefined ? m.id !== 'exit' : m.z !== z || !m.job || S.jobs[m.id]) return; var r = route(gm, solid, tx, ty, m.x, m.y + 1); if (!best || r.length < best.r.length) best = { m: m, r: r }; });
+      var z = [0, 1, 2].find(function (n) { return left(n); }), gm = map.slice(), best = null, inn = zone === 5; T.gates.forEach(function (d) { if (passed(d)) gm[d.y * MW + d.x] = 0; });
+      T.marks.forEach(function (m) { if (z === undefined ? m.id !== 'exit' : m.z !== z || !m.job || S.jobs[m.id]) return; var r = route(gm, solid, inn ? DOOR[0] : tx, inn ? DOOR[1] : ty, m.x, m.y + 1); if (!best || r.length < best.r.length) best = { m: m, r: r }; });
+      if (inn) best.r = route(gm, solid, tx, ty, 7, IY + 8);
       way = { at: at, m: best.m, to: best.r[Math.min(2, best.r.length - 1)] || [tx, ty - 1] }; return way;
     }
     function hud() {
@@ -747,8 +784,8 @@
       q.clearRect(0, 0, HW, 34); q.fillStyle = 'rgba(27,20,48,.86)'; q.fillRect(0, 0, HW, 34); K.px(q, 0, 0, HW, 1, GOLD); K.px(q, 0, 33, HW, 1, '#9a5a12');
       say(q, z === 5 ? 'CASINO' : ZONES[z].tag, 5, 4, '#ffffff'); say(q, right, HW - 5 - wide(right), 4, jobs.length && done === 3 ? '#8fe3b0' : GOLD);
       for (i = 0; i < 3; i++) if (jobs.length) { K.px(q, 5 + i * 35, 14, 32, 3, '#4a3f6e'); if (i < done) { K.px(q, 5 + i * 35, 14, 32, 3, '#4dc98a'); K.px(q, 5 + i * 35, 14, 32, 1, '#b6ecc4'); } } if (!jobs.length) K.px(q, 5, 15, HW - 10, 1, '#4a3f6e');
-      var dx = o.to[0] * TILE + 12 - P.x, dy = o.to[1] * TILE + 12 - P.y, d = Math.abs(dx) > Math.abs(dy) ? dx > 0 ? '>' : '<' : dy > 0 ? '_' : '^', name = zone === 5 && !S.chips ? 'CASHIER FIRST' : o.m.name;
-      if (zone === 5 && !S.chips) d = '^'; K.px(q, 4, 20, 11, 10, '#d8453b'); K.px(q, 4, 20, 11, 1, '#f79a86'); say(q, d, 4 + (11 - wide(d)) / 2, 21, '#ffffff'); say(q, name, 19, 21, '#ffffff'); hudInfo.c.setAttribute('aria-hidden', 'true');
+      var dx = o.to[0] * TILE + 12 - P.x, dy = o.to[1] * TILE + 12 - P.y, d = Math.abs(dx) > Math.abs(dy) ? dx > 0 ? '>' : '<' : dy > 0 ? '_' : '^', name = zone === 5 && !S.seen.guard ? 'TALK TO SECURITY' : zone === 5 && !S.chips ? 'CASHIER FIRST' : o.m.name;
+      if (zone === 5 && !S.seen.guard) d = P.y > (IY + 5) * TILE ? '^' : P.y < (IY + 4) * TILE ? '_' : P.x < 7 * TILE + 12 ? '>' : '<'; else if (zone === 5 && !S.chips) d = '^'; K.px(q, 4, 20, 11, 10, '#d8453b'); K.px(q, 4, 20, 11, 1, '#f79a86'); say(q, d, 4 + (11 - wide(d)) / 2, 21, '#ffffff'); say(q, name, 19, 21, '#ffffff'); hudInfo.c.setAttribute('aria-hidden', 'true');
     }
 
     /* ---- pausing, with the map and the score ---- */
@@ -828,6 +865,7 @@
 
       var tx = P.x / TILE | 0, ty = P.y / TILE | 0, i = ty * MW + tx;
       for (var a = -2; a <= 2; a++) for (var b = -2; b <= 2; b++) S.been[(ty + b) * MW + tx + a] = 1;
+      if (tx === DOOR[0] && ty === DOOR[1]) { through(7, IY + 7, 'up'); return; } if (tx === 7 && ty === IY + 8) { through(DOOR[0], DOOR[1] + 1, 'down'); return; }
       if (way.at !== i) { hud(); if (!map[i] && !solid[i]) S.at = [tx, ty]; }
       if (map[i] === 0 && zoneOf[i] !== zone) enter(zoneOf[i]);
       indoor = clamp(indoor + (zone === 5 ? 1 : -1) * dt * (calm() ? 99 : 4), 0, 1);
@@ -836,6 +874,11 @@
       T.gates.forEach(function (d) { if (passed(d)) { if (!d.lift && Math.abs(d.x - tx) + Math.abs(d.y - ty) < 6) { d.lift = 0.01; Sound.play('open'); } if (d.lift) d.lift = Math.min(1, d.lift + dt * 1.6); } });
       nearMark = near();
       cam.shake = Math.max(0, cam.shake - dt); Sound.music(dt);
+    }
+    /* the casino door, from either side */
+    function through(x, y, dir) {
+      P.path = null; P.goal = null; Sound.play('open');
+      wipe(function () { P.x = x * TILE + 12; P.y = y * TILE + 15; P.dir = dir; P.safe = 1; cam.x = -9999; indoor = y > MH ? 1 : 0; S.at = [x, y]; enter(y > MH ? 5 : 3); });
     }
     function enter(z) {
       zone = z; Sound.root = z % 5; way.at = -1; hud(); save(); live.textContent = ZONES[z].tag + ': ' + ZONES[z].name; if (S.seen['z' + z]) return;
@@ -860,7 +903,7 @@
     }
     function visit(m) {
       P.dir = 'up'; notes = [];
-      if (m.z === 5 && m.id !== 'cage' && S.chips < 5) { Sound.play('bad'); note('CASHIER FIRST', S.chips ? 'You are out of chips. More are waiting at the window.' : 'Pick up your free chips at the window.'); return; }
+      if (m.z === 5 && m.id !== 'cage' && m.id !== 'guard' && S.chips < 5) { Sound.play('bad'); note('CASHIER FIRST', S.chips ? 'You are out of chips. More are waiting at the window.' : 'Pick up your free chips at the window.'); return; }
       S.seen[m.id] = 1; Sound.play('open'); save();
       if (m.story) story(m); else if (m.job) work(m); else if (m.z === 5) HOUSE[m.id](); else PLAY[m.id](m);
     }
@@ -869,12 +912,13 @@
       if (mode !== 'play' || panel || wiping || e.button) return;
       Sound.wake(); wrap.focus({ preventScroll: true });
       if (e.pointerType !== 'mouse') wrap.classList.add('touch');
-      var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / unit + view.x, y = (e.clientY - r.top) / unit + view.y, tx = clamp(x / TILE | 0, 0, MW - 1), ty = clamp(y / TILE | 0, 0, MH - 1), m = null;
-      T.marks.forEach(function (n) { if ((n.z === 5) === (zone === 5) && Math.abs(n.x * TILE + 12 - x) < (n.z === 5 ? 38 : 20) && y > n.y * TILE - 26 && y < n.y * TILE + 24) m = n; });
+      var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / unit + view.x, y = (e.clientY - r.top) / unit + view.y, tx = clamp(x / TILE | 0, 0, MW - 1), ty = clamp(y / TILE | 0, 0, ROWS - 1), m = null;
+      T.marks.forEach(function (n) { if ((n.z === 5) === (zone === 5) && Math.abs(n.x * TILE + 12 - x) < (n.z === 5 && n.id !== 'guard' ? 38 : 20) && y > n.y * TILE - 26 && y < n.y * TILE + 24) m = n; });
       var sx = P.x / TILE | 0, sy = P.y / TILE | 0, gm = map.slice();
       T.gates.forEach(function (d) { if (passed(d)) gm[d.y * MW + d.x] = 0; });
       /* a tap on the casino is a tap on its door */
-      if (zone !== 5 && !m && tx < 14 && ty < 9 && Math.abs(x - FRONT.x) < 64 && y > FRONT.y - 112) { tx = DOOR[0]; ty = DOOR[1] - 1; }
+      if (zone !== 5 && !m && Math.abs(x - FRONT.x) < 64 && y > FRONT.y - 112 && y < FRONT.y + 2) { tx = DOOR[0]; ty = DOOR[1]; }
+      if (zone === 5 && !m && tx === 7 && ty > IY + 6) ty = IY + 8;
       P.goal = m; if (m) { ty = m.y + 1; tx = m.x; }
       P.path = route(gm, solid, sx, sy, tx, ty);
       if (!P.path.length) { P.path = null; if (P.goal) arrive(); }
@@ -885,9 +929,9 @@
        ===================================================== */
     var view = { x: 0, y: 0 }, cloud = null;
     function draw() {
-      var i, k, x, y, lodge = zone === 5, box0 = lodge ? [0, W > 240 ? -64 : -30, 15 * TILE, 9 * TILE] : [-EDGE, -EDGE, MW * TILE + EDGE, MH * TILE + EDGE];
+      var i, k, x, y, lodge = zone === 5, top = IY * TILE, box0 = lodge ? [0, top - (W > 240 ? 64 : 30), 15 * TILE, top + 9 * TILE] : [-60, -EDGE, MW * TILE + 60, MH * TILE + 60];
       function hold(v, a, b, size) { return b - a <= size ? (a + b) / 2 : clamp(v, a + size / 2, b - size / 2); }
-      x = hold(P.x, box0[0], box0[2], W); y = hold(P.y - 10 - (zone === 0 ? clamp(1 - Math.max(Math.abs(P.x - FRONT.x) - 50, P.y - FRONT.y - 30) / 50, 0, 1) * Math.max(0, 110 - H / 4) : lodge ? 26 : 0), box0[1], box0[3], H); if (Math.abs(x - cam.x) > W || calm()) { cam.x = x; cam.y = y; } cam.x += (x - cam.x) * 0.16; cam.y += (y - cam.y) * 0.16;
+      x = hold(P.x, box0[0], box0[2], W); y = hold(P.y - 10 - (zone === 3 ? clamp(1 - Math.max(Math.abs(P.x - FRONT.x) - 50, P.y - FRONT.y - 30) / 50, 0, 1) * Math.max(0, 110 - H / 4) : lodge ? 26 : 0), box0[1], box0[3], H); if (Math.abs(x - cam.x) > W || calm()) { cam.x = x; cam.y = y; } cam.x += (x - cam.x) * 0.16; cam.y += (y - cam.y) * 0.16;
       view.x = Math.round(cam.x - W / 2); view.y = Math.round(cam.y - H / 2);
       if (cam.shake > 0) { view.x += Math.round(Math.sin(t * 70) * 2.4); view.y += Math.round(Math.cos(t * 60) * 1.6); }
       K.px(g, 0, 0, W, H, lodge ? '#120812' : '#1f5130');
@@ -904,13 +948,13 @@
         });
         T.skills.forEach(function (p, n) { x = p[0] * TILE + 12; y = p[1] * TILE + 12; if (S.skills[n] || !seen(x, y)) return; k = Math.round(Math.sin(t * 3 + n) * 2); g.globalAlpha = 0.3; K.px(g, x - 6, y + 8, 12, 2, INK); g.globalAlpha = 1; badge(g, x - 8, y - 9 + k, n); if ((t * 1.3 + n) % 3 < 0.2) K.px(g, x + 5, y - 10 + k, 2, 2, '#ffffff'); });
       }
-      if (indoor > 0) { g.globalAlpha = indoor; K.px(g, view.x, view.y, W, H, '#120812'); g.drawImage(parlor.c, 0, -30); g.globalAlpha = 1; }
+      if (indoor > 0) { g.globalAlpha = indoor; K.px(g, view.x, view.y, W, H, '#120812'); g.drawImage(parlor.c, 0, top - 30); g.globalAlpha = 1; }
       /* where a tap is taking you */
       if (P.path && P.path.length) { k = P.path[P.path.length - 1]; x = k[0] * TILE + 12; y = k[1] * TILE + 14; i = 4 + Math.round(Math.sin(t * 9)); [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (d) { K.px(g, x + d[0] * i - 1, y + d[1] * i * 0.7 - 1, 2, 2, '#ffffff'); }); }
 
       /* everything with a height, back to front */
       var stand = [];
-      T.marks.forEach(function (m) { if ((m.z === 5) !== lodge) return; x = m.x * TILE + 12; y = m.y * TILE + 21; if (seen(x, y)) stand.push({ y: y, d: function () { shadow(m.x * TILE + 12, m.y * TILE + 21, m.z === 5 ? 34 : 18); ART[m.art || m.id](g, m.x * TILE + 12, m.y * TILE + 21, t, m.id === 'birds' ? S.awards.birds : 0); if (m.z !== 5 || m.id === 'cage' && S.chips < 5) mark(m); } }); });
+      T.marks.forEach(function (m) { if ((m.z === 5) !== lodge) return; x = m.x * TILE + 12; y = m.y * TILE + 21; if (seen(x, y)) stand.push({ y: y, d: function () { shadow(m.x * TILE + 12, m.y * TILE + (m.id === 'guard' ? 14 : 21), m.id === 'guard' ? 8 : m.z === 5 ? 34 : 18); ART[m.art || m.id](g, m.x * TILE + 12, m.y * TILE + 21, t, m.id === 'birds' ? S.awards.birds : 0); if (m.z !== 5 || m.id === 'cage' && S.chips < 5) mark(m); } }); });
       if (lodge) CROWD.forEach(function (n) { y = n.y * TILE + 21 + (n.dy || 0); stand.push({ y: y, d: function () { if (n.block) shadow(n.x * TILE + 12, y0(n), 7); person(g, GUESTS[n.who], n.view, n.x * TILE + 12, y0(n), n.flip, n.who); } }); });
       else {
         T.folks.forEach(function (n) { if (seen(n.x * TILE, n.y * TILE)) stand.push({ y: n.y * TILE + 20, d: function () { shadow(n.x * TILE + 10, n.y * TILE + 21, 7); person(g, FOLKS[n.who], 'front', n.x * TILE + 10, n.y * TILE + 21, 0, n.who); } }); });
@@ -923,7 +967,9 @@
       bits = bits.filter(function (b) { return b.t < b.life; });
       bits.forEach(function (b) { K.px(g, b.x + b.vx * b.t, b.y + b.vy * b.t + 90 * b.t * b.t, b.t < b.life / 2 ? 2 : 1, b.t < b.life / 2 ? 2 : 1, b.ink); });
       if (!lodge) life();
-      if (nearMark && !panel) { k = Math.sin(t * 6) > 0 ? 1 : 0; y = P.y - 46 - k; var word0 = wrap.classList.contains('touch') ? 'A' : 'SPACE', w0 = wide(word0) + 7; x = P.x; box(g, x - (w0 >> 1), y, w0, 11, '#ffffff', 0, '#c9d3e4'); say(g, word0, x + 1, y + 2, INK, 0, 1); K.px(g, x - 1, y + 12, 3, 1, INK); }
+      var post = lodge && !panel && T.marks.find(function (m) { return m.id === 'guard'; }), key0 = wrap.classList.contains('touch') ? 'A' : 'SPACE';
+      if (post && (!S.seen.guard || nearMark && nearMark.mark === post)) { x = post.x * TILE + 12; y = post.y * TILE - 26 - (Math.sin(t * 6) > 0 ? 1 : 0); k = 'PRESS ' + key0 + ' TO TALK'; i = wide(k) + 8; box(g, x - (i >> 1), y, i, 12, '#ffffff', 0, '#c9d3e4'); say(g, k, x + 1, y + 2, INK, 0, 1); K.px(g, x - 2, y + 13, 5, 1, INK); K.px(g, x - 1, y + 14, 3, 1, INK); }
+      if (nearMark && !panel && (!post || nearMark.mark !== post)) { k = Math.sin(t * 6) > 0 ? 1 : 0; y = P.y - 46 - k; var word0 = key0, w0 = wide(word0) + 7; x = P.x; box(g, x - (w0 >> 1), y, w0, 11, '#ffffff', 0, '#c9d3e4'); say(g, word0, x + 1, y + 2, INK, 0, 1); K.px(g, x - 1, y + 12, 3, 1, INK); }
       g.restore();
       over();
     }
@@ -946,7 +992,7 @@
     }
     function shadow(x, y, r) { g.globalAlpha = 0.3; K.px(g, x - r, y - 1, r * 2, 3, INK); K.px(g, x - r + 2, y + 2, r * 2 - 4, 1, INK); g.globalAlpha = 1; }
     function mark(m) {
-      var x = m.x * TILE + 12, y = m.y * TILE - 34 - ({ crane: 10, exit: 26, flip: 2, arcade: 6, bba: 4, macc: 8, cage: 18 }[m.id] || 0) - Math.abs(Math.sin(t * 3 + m.x)) * 3;
+      var x = m.x * TILE + 12, y = m.y * TILE - 34 - ({ crane: 10, exit: 26, flip: 2, arcade: 6, desk: 0, shop: 4, about: 2, bba: 4, macc: 8, cage: 18 }[m.id] || 0) - Math.abs(Math.sin(t * 3 + m.x)) * 3;
       if (m.id !== 'exit' && m.id !== 'cage' && (m.job ? S.jobs[m.id] : S.seen[m.id])) return;
       K.px(g, x - 3, y - 1, 7, 13, INK); K.px(g, x - 2, y, 5, 11, m.job ? '#ffc93c' : '#ffffff'); K.px(g, x - 1, y + 2, 3, 4, m.job ? '#9c2a2e' : '#3f73c4'); K.px(g, x - 1, y + 8, 3, 1, m.job ? '#9c2a2e' : '#3f73c4');
     }
@@ -1181,37 +1227,60 @@
           focus($('.gm-line', all));
         })();
       },
-      /* ---- real projects, on cartridges ---- */
+      /* ---- real projects, on shelves of three kinds ---- */
       arcade: function () {
-        var list = [
-          ['MOSAIC', 'An open-source research terminal. Prices, options, news and more for one ticker on one screen.', 'https://luclo5.github.io/mosaic/', '#6fd0ff'],
-          ['YIELD', 'Scans prediction markets for near-certain outcomes and shows what a stake would really earn.', 'https://luclo5.github.io/yield/', '#4dffa6'],
-          ['QUANTTRAINER', 'Quant interview games that score your decisions, not your luck.', 'https://luclo5.github.io/QuantTrainer/', '#ffd257'],
-          ['FLIPBOARD', 'A split-flap display you control from Telegram.', 'https://github.com/LUCLO5/telegram-flipboard', '#ff8a80']
-        ], n = 0;
-        function cartridge() {
-          var c = list[n]; board({ name: 'Project arcade', title: 'PROJECT ARCADE' }); panel.box.classList.add('slim');
-          var l = screen(Math.min(panel.w, 150), 56), u = 0; add(l.c);
-          panel.tick = function (dt) {
-            var q = l.g, w = l.w, i; u += dt; K.px(q, 0, 0, w, 56, '#0c0e16'); for (i = 0; i < 56; i += 2) K.px(q, 0, i, w, 1, '#11152a');
-            if (n === 0) for (i = 0; i < 28; i++) { var h = 12 + Math.sin(i * 0.5 + u) * 8 + K.hash(i + Math.floor(u * 2)) * 10; K.px(q, i * w / 28, 40 - h, 3, h, i % 3 ? '#2f9e6a' : '#c94c47'); K.px(q, i * w / 28 + 1, 36 - h, 1, h + 8, '#9cc4f5'); }
-            if (n === 1) for (i = 0; i < 7; i++) { var v = Math.min(1, 0.55 + i * 0.07 + Math.sin(u + i) * 0.02); K.px(q, 12, 6 + i * 6, (w - 24), 3, '#1d2b2a'); K.px(q, 12, 6 + i * 6, (w - 24) * v, 3, i === 6 ? '#fff3a8' : '#4dffa6'); }
-            if (n === 2) for (i = 0; i < 5; i++) { var r = Math.floor(K.hash(i + Math.floor(u * 1.2) * 5) * 6), x = w / 2 - 50 + i * 22, y = 18 + Math.round(Math.sin(u * 4 + i) * 3); box(q, x, y, 15, 15, '#fffaf0', 0, '#cdbccb'); [[[7, 7]], [[3, 3], [11, 11]], [[3, 3], [7, 7], [11, 11]], [[3, 3], [11, 3], [3, 11], [11, 11]], [[3, 3], [11, 3], [7, 7], [3, 11], [11, 11]], [[3, 3], [11, 3], [3, 7], [11, 7], [3, 11], [11, 11]]][r].forEach(function (p) { K.px(q, x + p[0] - 1, y + p[1] - 1, 3, 3, '#c94c47'); }); }
-            if (n === 3) flaps(q, w / 2, 14, ['HELLO WORLD', 'FROM TELEGRAM'][Math.floor(u / 2.5) % 2], u % 2.5);
-            say(q, (n + 1) + '/4', 3, 47, '#5b6a96');
-          };
-          add(big(c[0], c[3], '#241b4a')); add(text(c[1], { w: panel.w }));
-          var a = make('a', 'gb red'), t0 = K.layer(wide('VISIT PROJECT') + 1, 8); say(t0.g, 'VISIT PROJECT', 0, 0, '#ffffff', 'rgba(20,10,30,.6)'); a.href = c[2]; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(show(t0)); a.appendChild(heard('Visit ' + c[0]));
-          a.style.position = 'relative'; a.style.right = a.style.bottom = 'auto';
-          add(row([button('<', function () { n = (n + 3) % 4; Sound.play('move'); cartridge(); }, 'sm dim'), a, button('>', function () { n = (n + 1) % 4; Sound.play('move'); cartridge(); }, 'sm dim')])); focus($('.gb.sm.dim:last-child', panel.box));
-        }
-        cartridge();
+        shelf('THE ARCADE', [
+          { n: 'QUANTTRAINER', ink: '#ffd257', say: 'Quant interview games that score your decisions, not your luck.', url: 'https://luclo5.github.io/QuantTrainer/', play: dice, art: function (q, w, u) { for (var i = 0; i < 5; i++) pips(q, w / 2 - 50 + i * 22, 18 + Math.round(Math.sin(u * 4 + i) * 3), Math.floor(K.hash(i + Math.floor(u * 1.2) * 5) * 6) + 1); } },
+          { n: 'LINKEDIN GP', ink: '#6fd0ff', say: 'A 3D racing game that turns a career into a race track. Promotions are launch ramps.', url: 'https://linkedin-gp.luclonsdale5.workers.dev', art: function (q, w, u) {
+            var i, x, c = w >> 1; for (i = 0; i < 20; i++) K.px(q, 0, i, w, 1, i < 7 ? '#3a2a63' : i < 14 ? '#8c4f9c' : '#ee8d7c'); K.px(q, c - 8, 10, 16, 10, '#ffd79a'); K.px(q, 0, 20, w, 36, '#2f7d3c');
+            for (i = 0; i < 36; i++) { x = Math.sin(u * 0.8) * (36 - i) * (36 - i) / 44; var z = 4 + i * 1.5, s = (260 / (i + 5) + u * 22) % 12 < 6; K.px(q, c + x - z - 3, 20 + i, z * 2 + 6, 1, s ? '#ffffff' : '#c94c47'); K.px(q, c + x - z, 20 + i, z * 2, 1, '#3a3f55'); if (s) K.px(q, c + x - 1, 20 + i, 2, 1, '#ffffff'); }
+            x = c - 9 + Math.round(Math.sin(u * 0.8) * 5); K.px(q, x, 42, 18, 8, INK); K.px(q, x + 1, 43, 16, 4, '#3f7fd6'); K.px(q, x + 4, 39, 10, 4, INK); K.px(q, x + 5, 40, 8, 3, '#9cc4f5'); K.px(q, x + 1, 47, 3, 2, '#ff4d45'); K.px(q, x + 14, 47, 3, 2, '#ff4d45'); } },
+          { n: 'LEVERAGED LARRY', ink: '#ff8a80', say: 'A cartoon finance channel starring the worst trader alive. Code draws and voices every episode.', url: 'https://github.com/LUCLO5/leveraged-larry', art: function (q, w, u) {
+            for (var i = 0; i < 14; i++) { var y = i < 8 ? 34 - i * 3 : 10 + (i - 7) * 6, up = i < 8; if (i > (u * 5) % 20) break; K.px(q, 14 + i * 7, y - 3, 1, 14, up ? '#2f9e6a' : '#c94c47'); K.px(q, 13 + i * 7, y, 3, 8, up ? '#4dffa6' : '#ff5a4d'); }
+            var shock = (u * 5) % 20 > 8; K.man(q, w - 22, 54, ink(), { view: 'front', head: shock ? 'shock' : 'front', over: shock, hands: shock ? [[-10, -26], [10, -26 + Math.round(Math.sin(u * 20))]] : [[-8, -9], [8, -9]], bend: [-2, 2] }); } }
+        ]);
+      },
+      desk: function () {
+        shelf('RESEARCH DESK', [
+          { n: 'MOSAIC', ink: '#6fd0ff', say: 'An open-source research terminal. Prices, options, news and more for one ticker on one screen.', url: 'https://luclo5.github.io/mosaic/', art: function (q, w, u) { for (var i = 0; i < 28; i++) { var h = 12 + Math.sin(i * 0.5 + u) * 8 + K.hash(i + Math.floor(u * 2)) * 10; K.px(q, i * w / 28, 40 - h, 3, h, i % 3 ? '#2f9e6a' : '#c94c47'); K.px(q, i * w / 28 + 1, 36 - h, 1, h + 8, '#9cc4f5'); } } },
+          { n: 'YIELD', ink: '#4dffa6', say: 'Scans prediction markets for near-certain outcomes and shows what a stake would really earn.', url: 'https://luclo5.github.io/yield/', art: function (q, w, u) { for (var i = 0; i < 7; i++) { var v = Math.min(1, 0.55 + i * 0.07 + Math.sin(u + i) * 0.02); K.px(q, 12, 6 + i * 6, w - 24, 3, '#1d2b2a'); K.px(q, 12, 6 + i * 6, (w - 24) * v, 3, i === 6 ? '#fff3a8' : '#4dffa6'); } } },
+          { n: 'ATOM8N', ink: '#c9a2ff', say: 'Tests futures strategies and throws out the ones that only look good. So far: 23 tested, none passed.', url: 'https://github.com/LUCLO5/atom8n', art: function (q, w, u) { var n = Math.floor(u * 3) % 30; for (var i = 0; i < 23; i++) { var x = (w >> 1) - 58 + i % 12 * 10, y = 9 + (i / 12 | 0) * 18, on = i < n; K.px(q, x, y, 8, 12, on ? '#4a1f2c' : '#26304e'); if (on) { for (var k = 0; k < 6; k++) { K.px(q, x + 1 + k, y + 3 + k, 1, 1, '#ff5a4d'); K.px(q, x + 6 - k, y + 3 + k, 1, 1, '#ff5a4d'); } } else K.px(q, x + 2, y + 5, 4, 2, '#c9a2ff'); } } }
+        ]);
+      },
+      shop: function () {
+        shelf('THE WORKSHOP', [
+          { n: 'OPTIMIZE', ink: '#4dffa6', say: 'One daily score out of 100, inside Claude, from sleep and training data, food, work hours and family time.', url: 'https://github.com/LUCLO5/Optimize', art: function (q, w, u) { var c = w >> 1, s = Math.min(87, Math.floor(u % 5 * 50)), i, a; for (i = 0; i < 90; i++) { a = Math.PI * (1 + i / 89); K.px(q, c + Math.cos(a) * 32 - 1, 42 + Math.sin(a) * 32 - 1, 4, 4, i / 90 * 100 < s ? i < 30 ? '#ff8a80' : i < 60 ? '#ffd257' : '#4dffa6' : '#26304e'); } var n = twice(word(String(s), '#ffffff')); q.drawImage(n.c, Math.round(c - n.w / 2), 26); } },
+          { n: 'NEXUS', ink: '#ff9ad0', say: 'Maps your professional network. Drop in a connections file and explore the people and companies in it.', url: 'https://luclo5.github.io/NEXUS/', art: function (q, w, u) { var p = [], i, k; for (i = 0; i < 13; i++) { var a = i * 2.4 + u * 0.12, r = 5 + i * 1.7; p.push([w / 2 + Math.cos(a) * r * 2, 27 + Math.sin(a) * r * 0.9]); } p.forEach(function (o, i) { [Math.floor(i / 2), Math.floor(i / 3)].forEach(function (j) { for (k = 0; k < 24; k++) K.px(q, o[0] + (p[j][0] - o[0]) * k / 24, o[1] + (p[j][1] - o[1]) * k / 24, 1, 1, '#4a4a80'); }); }); p.forEach(function (o, i) { var s = i ? 4 : 7; K.px(q, o[0] - s / 2 - 1, o[1] - s / 2 - 1, s + 2, s + 2, INK); K.px(q, o[0] - s / 2, o[1] - s / 2, s, s, ['#ff9ad0', '#9cc4f5', '#ffd257'][i % 3]); }); } },
+          { n: 'AUTOLEARN', ink: '#9cc4f5', say: 'A template that has an AI log its mistakes, then read them before it answers again.', url: 'https://github.com/LUCLO5/Autolearn', art: function (q, w, u) { var n = Math.floor(u * 1.5) % 6, i; box(q, (w >> 1) - 38, 5, 76, 40, '#fffaf0', 0, '#d8cdb6'); for (i = 0; i < 6; i++) { var y = 9 + i * 6; K.px(q, (w >> 1) - 24, y + 1, 34 + i * 7 % 17, 2, i <= n ? '#6d7689' : '#e0d8c8'); if (i < n) { K.px(q, (w >> 1) - 33, y + 2, 2, 2, '#2f9e6a'); K.px(q, (w >> 1) - 31, y, 2, 3, '#2f9e6a'); } else if (i === n) K.px(q, (w >> 1) - 33, y, 4, 4, '#c94c47'); } } },
+          { n: 'SHOP INVENTORY', ink: '#ffb877', say: 'Scans tools and materials in and out for a custom home builder, and shows which job they are on.', art: function (q, w, u) { var i, x; [14, 32, 48].forEach(function (y) { K.px(q, 10, y, w - 20, 2, '#8f541c'); }); for (i = 0; i < 18; i++) { x = 14 + i % 6 * ((w - 32) / 6); var y = [14, 32, 48][i / 6 | 0]; if (K.hash(i + 3) > 0.75) continue; box(q, Math.round(x), y - 10, 12, 9, ['#d6a566', '#c94c47', '#3f7fd6', '#f7bf3f'][i * 7 % 4]); K.px(q, Math.round(x) + 3, y - 6, 6, 2, '#ffffff'); } K.px(q, 12 + (Math.sin(u * 1.4) + 1) / 2 * (w - 26), 2, 1, 47, '#ff4d45'); } },
+          { n: 'POOL WEBSITE', ink: '#6fd0ff', say: 'A website for a commercial pool builder in Arizona.', url: 'https://luclo5.github.io/HydroCon/', art: function (q, w, u) { K.px(q, 0, 0, w, 20, '#ffcf8f'); K.px(q, w - 34, 4, 12, 12, '#fff3a8'); K.px(q, 0, 16, w, 40, '#e8dec8'); K.px(q, 11, 21, w - 22, 28, '#ffffff'); K.px(q, 13, 23, w - 26, 24, '#3a9ad6'); for (var y = 0; y < 24; y += 3) for (var x = 0; x < w - 30; x += 11) K.px(q, 14 + x + (Math.sin(u * 2 + y + x * 0.3) + 1) * 3, 24 + y, 5, 1, '#8fd6ff'); [20, 28, 36].forEach(function (y) { if (y > 22) for (var i = 14; i < w - 16; i += 6) K.px(q, i, y + 2, 3, 2, i % 12 < 6 ? '#ff5a4d' : '#ffffff'); }); [6, 10].forEach(function (d) { K.px(q, 18 + d, 14, 1, 14, '#aab4c8'); }); } },
+          { n: 'PEPTIDE CALCULATOR', ink: '#c9a2ff', say: 'Works out reconstitution math on a live syringe diagram. Not medical advice.', url: 'https://luclo5.github.io/peptidecalculator/', art: function (q, w, u) { var x = (w >> 1) - 46, f = Math.round((Math.sin(u) + 1) * 28) + 6, i; K.px(q, x - 1, 17, 72, 18, '#9cc4f5'); K.px(q, x, 18, 70, 16, '#17203a'); K.px(q, x, 18, f, 16, '#6fd0ff'); K.px(q, x, 18, f, 2, '#c8ecff'); for (i = 0; i < 14; i++) K.px(q, x + i * 5, 18, 1, i % 2 ? 4 : 7, '#ffffff'); K.px(q, x + f, 18, 3, 16, '#ffffff'); K.px(q, x + f, 25, 84 - f, 2, '#aab4c8'); K.px(q, x + 84, 18, 3, 16, '#aab4c8'); K.px(q, x - 6, 23, 6, 6, '#aab4c8'); K.px(q, x - 22, 25, 16, 1, '#dfe5ee'); } }
+        ]);
+      },
+      about: function () {
+        shelf('CLAUDE CASINO', [{ n: '', say: 'The casino behind this door is adapted from Claude Casino, a free-to-play casino that runs inside Claude. Blackjack, poker, roulette, craps and more against other players.', url: 'https://github.com/LUCLO5/ClaudeCasino', art: function (q, w, u) {
+          room(q, w, 56, u); baize(q, w, 34, 22, '#1f7a4a'); sitter(q, (w >> 1) - 40, 46, 4, u, 0); sitter(q, w >> 1, 44, 1, u, 0); sitter(q, (w >> 1) + 40, 46, 5, u, 0); baize(q, w, 34, 22, '#1f7a4a'); [[1, 3], [13, 0], [12, 2], [11, 1], [10, 3]].forEach(function (c, i) { cardAt(q, (w >> 1) - 38 + i * 15, 36 - (Math.floor(u * 3) % 8 === i ? 2 : 0), { r: c[0], s: c[1] }); }); } }]);
       },
       flip: function () {
-        var said = ['MEASURE TWICE', 'CUT ONCE', 'TRUST BUT VERIFY', 'SHOW YOUR WORK', 'KEEP BUILDING', 'WATCH FOR BIRDS'], n = 0, u = 0, l;
-        board({ name: 'The flipboard', title: 'FLIPBOARD' }); l = screen(panel.w, 50); add(l.c);
-        panel.tick = function (dt) { u += dt; K.px(l.g, 0, 0, l.w, 50, '#1b1e2c'); flaps(l.g, l.w / 2, 13, said[n], u); };
-        add(text('Every flap is a letter with somewhere to be.', { w: panel.w })); add(row([button('FLIP IT', function () { n = (n + 1) % said.length; u = 0; for (var i = 0; i < 8; i++) Sound.note(300 + i * 20, i * 0.06, 0.02, 'square', 0.03); }, 'red'), button('DONE', function () { shut(); }, 'dim')])); focus();
+        var said = ['MEASURE TWICE', 'CUT ONCE', 'TRUST BUT VERIFY', 'SHOW YOUR WORK', 'KEEP BUILDING'], jolly = ['HAPPY HOLIDAYS', 'LET IT SNOW', 'WARM WISHES', 'PEACE ON EARTH'];
+        var set = S.flip = S.flip || { c: 0, h: 0 }, n = 0, u = 0, l, snow = [], pile = [], plow = -1, tint, xmas, i;
+        board({ name: 'The flipboard', title: 'FLIPBOARD' }); panel.box.classList.add('slim'); l = screen(panel.w, 58); add(l.c); for (i = 0; i < l.w; i++) pile[i] = 0; for (i = 0; i < 26; i++) snow.push([Math.random() * l.w, Math.random() * 58, 9 + Math.random() * 12]);
+        function words() { return set.h ? jolly : said; }
+        panel.tick = function (dt) {
+          u += dt; var q = l.g, w = l.w, k = set.h ? XMAS : FLAPS[set.c]; K.px(q, 0, 0, w, 58, k.wall); K.px(q, 0, 0, w, 2, k.trim); K.px(q, 0, 56, w, 2, k.trim);
+          if (set.h) for (i = 0; i < w; i += 9) K.px(q, i + 2, 3 + (i / 9 & 1), 3, 3, (i / 9 + Math.floor(u * 2)) % 4 < 1 ? '#ff5a4d' : (i / 9 + Math.floor(u * 2)) % 4 < 2 ? '#ffd257' : (i / 9) % 2 ? '#4dffa6' : '#6fd0ff');
+          flaps(q, w / 2, 17, words()[n % words().length], u, k); if (!set.h) return;
+          /* snow settles until a snowmobile comes through, as it does on the real board */
+          snow.forEach(function (f) { if (!calm()) { f[1] += f[2] * dt; f[0] += Math.sin(u + f[2]) * 4 * dt; } var x = Math.floor((f[0] % w + w) % w); if (f[1] > 55 - pile[x]) { if (plow < 0) for (i = -3; i < 4; i++) if (pile[x + i] !== undefined) pile[x + i] = Math.min(9, pile[x + i] + (i > -2 && i < 2 ? 0.8 : 0.4)); f[0] = Math.random() * w; f[1] = 0; } K.px(q, x, f[1], f[2] > 15 ? 2 : 1, f[2] > 15 ? 2 : 1, '#ffffff'); });
+          for (i = 0; i < w; i++) if (pile[i] >= 1) { K.px(q, i, 56 - pile[i], 1, pile[i], '#eaf4ff'); K.px(q, i, 56 - pile[i], 1, 1, '#ffffff'); }
+          if (plow < 0 && pile.reduce(function (a, b) { return a + b; }, 0) > w * 4.5) plow = 0;
+          if (plow >= 0) { plow += dt * 46; for (i = 0; i < Math.min(w, plow); i++) pile[i] = Math.min(pile[i], 0.5); var x = Math.round(plow) - 22; K.px(q, x, 52, 22, 3, INK); K.px(q, x + 1, 46, 17, 6, INK); K.px(q, x + 2, 47, 15, 4, '#c94c47'); K.px(q, x + 12, 43, 3, 4, '#9cc4f5'); K.px(q, x + 5, 39, 5, 8, '#2f7d3c'); K.px(q, x + 5, 36, 5, 4, '#f0c49a'); K.px(q, x + 4, 34, 7, 2, '#ffffff'); K.px(q, x + 20, 47, 2, 6, '#ffffff'); if (plow > w + 26) plow = -1; }
+        };
+        function clack() { u = 0; for (var i = 0; i < 8; i++) Sound.note(300 + i * 20, i * 0.06, 0.02, 'square', 0.03); }
+        add(text('A split-flap display you control from Telegram.', { w: panel.w }));
+        tint = button('', function () { set.h = 0; set.c = (set.c + 1) % FLAPS.length; named(); clack(); save(); }, 'sm dim'); xmas = button('', function () { set.h = set.h ? 0 : 1; n = 0; named(); clack(); save(); }, 'sm dim');
+        function named() { tint.label('COLOR: ' + FLAPS[set.c].name); xmas.label('HOLIDAY MODE: ' + (set.h ? 'ON' : 'OFF')); xmas.setAttribute('aria-pressed', !!set.h); }
+        named(); add(row([tint, xmas])); var go = button('FLIP IT', function () { n++; clack(); }, 'red'); add(row([go, link('VISIT PROJECT', 'https://github.com/LUCLO5/telegram-flipboard', 'dim', 'Flipboard')])); focus(go);
       },
       birds: function () { shut(); Sound.play('birds'); burst(P.x, P.y - 40, ['#aeb8c9', '#ffffff', '#7f8aa6'], 26); flock = 0; award('birds'); },
       exit: function () {
@@ -1220,9 +1289,56 @@
       }
     };
     var flock = -1;
-    function flaps(q, x, y, str, u) {
+    /* the flipboard's own colors */
+    var FLAPS = [{ name: 'AMBER', wall: '#1b1e2c', trim: '#3d4358', flap: '#2c3148', ink: '#fff3c2' }, { name: 'BLUE', wall: '#0d2a52', trim: '#3f73c4', flap: '#1b4a8c', ink: '#ffffff' }, { name: 'WHITE', wall: '#d8d2c6', trim: '#ffffff', flap: '#fffaf0', ink: '#231a26' }, { name: 'FROST', wall: '#5b86ab', trim: '#cfe9ff', flap: '#a9d0ea', ink: '#16324a' }];
+    var XMAS = { wall: '#123a25', trim: '#c22c3c', flap: '#a11f33', ink: '#ffffff' };
+    function flaps(q, x, y, str, u, k) {
       var rows = lines(str, 70), abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      rows.forEach(function (r, j) { var w = r.length * 9; r.split('').forEach(function (ch, i) { var X = Math.round(x - w / 2 + i * 9), Y = y + j * 13, left = 0.15 + i * 0.06 + j * 0.2 - u; K.px(q, X, Y, 8, 11, '#2c3148'); if (ch !== ' ') say(q, left > 0 ? abc.charAt(Math.floor(u * 24 + i * 7) % 26) : ch, X + 2, Y + 2, '#fff3c2'); K.px(q, X, Y + 5, 8, 1, '#1b1e2c'); }); });
+      rows.forEach(function (r, j) { var w = r.length * 9; r.split('').forEach(function (ch, i) { var X = Math.round(x - w / 2 + i * 9), Y = y + j * 13, left = 0.15 + i * 0.06 + j * 0.2 - u; K.px(q, X, Y, 8, 11, k.flap); if (ch !== ' ') say(q, left > 0 ? abc.charAt(Math.floor(u * 24 + i * 7) % 26) : ch, X + 2, Y + 2, k.ink); K.px(q, X, Y + 5, 8, 1, k.wall); }); });
+    }
+    function link(label, url, cls, name) {
+      var a = make('a', 'gb ' + cls), l = K.layer(wide(label) + 1, 8); say(l.g, label, 0, 0, '#ffffff', 'rgba(20,10,30,.6)'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.appendChild(show(l)); a.appendChild(heard(label + ': ' + name));
+      a.style.position = 'relative'; a.style.right = a.style.bottom = 'auto'; return a;
+    }
+    /* one project at a time: a moving picture, what it is, and a way to see it */
+    function shelf(name, all) {
+      var n = 0;
+      (function card() {
+        var c = all[n], u = 0, many = all.length > 1, l; board({ name: name, title: name }); panel.box.classList.add('slim'); l = screen(Math.min(panel.w, 150), 56); add(l.c);
+        panel.tick = function (dt) { u += dt; var q = l.g, w = l.w; K.px(q, 0, 0, w, 56, '#0c0e16'); for (var i = 0; i < 56; i += 2) K.px(q, 0, i, w, 1, '#11152a'); c.art(q, w, u); if (many) { K.px(q, 0, 47, wide(n + 1 + '/' + all.length) + 6, 9, '#0c0e16'); say(q, n + 1 + '/' + all.length, 3, 48, '#8f9cc8'); } };
+        if (c.n) add(text(c.n, { ink: c.ink })); add(text(c.say, { w: panel.w })); if (!c.url) add(text('Private tool, so there is no link.', { w: panel.w, ink: '#b8aede' }));
+        function turn(d) { return function () { n = (n + d + all.length) % all.length; Sound.play('move'); card(); }; }
+        var back = many && button('<', turn(-1), 'sm dim'), on = many && button('>', turn(1), 'sm dim'), play = c.play && button('PLAY', c.play, 'red'), go = c.url && link(c.play ? 'VISIT' : 'VISIT PROJECT', c.url, c.play ? 'dim' : 'red', c.n || name);
+        if (many) { back.setAttribute('aria-label', 'Previous project'); on.setAttribute('aria-label', 'Next project'); }
+        add(row([back, play, go, on].filter(Boolean))); live.textContent = (c.n || name) + '. ' + c.say; focus(play || on || go);
+      })();
+    }
+    function pips(q, x, y, n) { box(q, x, y, 15, 15, '#fffaf0', 0, '#cdbccb'); [[[7, 7]], [[3, 3], [11, 11]], [[3, 3], [7, 7], [11, 11]], [[3, 3], [11, 3], [3, 11], [11, 11]], [[3, 3], [11, 3], [7, 7], [3, 11], [11, 11]], [[3, 3], [11, 3], [3, 7], [11, 7], [3, 11], [11, 11]]][n - 1].forEach(function (p) { K.px(q, x + p[0] - 1, y + p[1] - 1, 3, 3, '#c94c47'); }); }
+    /* QuantTrainer in small: up to three rolls, keep any one, and the score is for the choice */
+    function dice() {
+      var WORTH = [0, 3.5, 4.25], round = 0, score = 0, rolls, now, lost, spin = 0, u = 0, l, msg, acts, big0 = K.layer(17, 17), kept = false;
+      board({ name: 'QuantTrainer: three rolls', title: 'THREE ROLLS' }); panel.box.classList.add('slim'); l = screen(Math.min(panel.w, 166), 64); add(l.c);
+      msg = add(text('You are paid what you keep. Keep a roll, or give it up and roll again. Three rolls at most.', { w: panel.w })); acts = actions(); acts([button('ROLL', first, 'red'), button('BACK', function () { PLAY.arcade(); }, 'dim')]);
+      panel.tick = function (dt) {
+        u += dt; spin = Math.max(0, spin - dt); var q = l.g, w = l.w, c = w >> 1, y = Math.round(spin * 40 * Math.abs(Math.sin(spin * 12))), f = spin ? Math.floor(u * 18) % 6 + 1 : now || 6; K.px(q, 0, 0, w, 64, '#1f5f46'); for (var i = 0; i < w; i += 5) K.px(q, i + i % 3, 5 + i * 7 % 56, 1, 1, '#2f7a5c'); K.px(q, 0, 0, w, 2, '#c98a35'); K.px(q, 0, 62, w, 2, '#c98a35');
+        K.px(big0.g, 0, 0, 17, 17, INK); pips(big0.g, 1, 1, f); g0(q, c, 48, 16); q.drawImage(big0.c, c - 17, 15 - y, 34, 34);
+        say(q, 'ROUND', 7, 7, '#a9dcc0'); say(q, Math.min(3, round + 1) + ' OF 3', 7, 17, '#ffffff'); var s = 'ROLL'; say(q, s, w - 7 - wide(s), 7, '#a9dcc0'); for (i = 0; i < 3; i++) { K.px(q, w - 28 + i * 8, 17, 6, 6, INK); K.px(q, w - 27 + i * 8, 18, 4, 4, i < (rolls || 0) ? '#ffd257' : '#2f7a5c'); }
+        if (kept) { s = 'PAID ' + now; K.px(q, c - 22, 51, 44, 11, '#120c2c'); say(q, s, c + 1, 53, GOLD, 0, 1); }
+      };
+      function g0(q, x, y, r) { q.globalAlpha = 0.3; K.px(q, x - r, y, r * 2 + 3, 3, INK); q.globalAlpha = 1; }
+      function first() { rolls = 0; lost = 0; again(); }
+      function again() { kept = false; rolls++; now = chance(6) + 1; spin = calm() ? 0 : 0.55; Sound.play('reel'); msg.set('Rolling...', '#ffffff'); acts([button('ROLLING', function () {}, 'dim')]); soon(function () { Sound.play('stop'); if (rolls === 3) { msg.set('Last roll: ' + now + '. That is your pay.', '#ffffff'); live.textContent = 'Last roll. ' + now; soon(end, calm() ? 0 : 700); return; } msg.set('A ' + now + ', with ' + (3 - rolls) + (rolls === 2 ? ' roll' : ' rolls') + ' left. Keep it?', '#ffffff'); live.textContent = 'You rolled ' + now + '.'; acts([button('KEEP ' + now, function () { judge(true); }, 'red'), button('ROLL AGAIN', function () { judge(false); }, 'dim')]); }, calm() ? 0 : 600); }
+      /* what the choice gave away, against what the next roll is worth */
+      function judge(keep) { var w = WORTH[3 - rolls], miss = keep ? Math.max(0, w - now) : Math.max(0, now - w); if (miss > lost) { lost = miss; } if (keep) end(); else again(); }
+      function end() {
+        var mark0 = lost ? Math.max(0, Math.round(100 - lost * 40)) : 100; kept = true; score += mark0; round++;
+        msg.set(lost ? 'Score ' + mark0 + '. Another roll is worth 4.25 with two left and 3.5 with one, so keep a 5 first and a 4 second.' : 'Score 100. Every choice was right, whatever the dice did.', lost ? GOLD : '#8fe3b0'); live.textContent = 'Paid ' + now + '. Score ' + mark0; Sound.play(lost ? 'move' : 'win');
+        if (round < 3) { acts([button('NEXT ROUND', function () { first(); }, 'red')]); return; }
+        var all0 = Math.round(score / 3); acts([button('SCORE: ' + all0, function () {
+          msg.set(all0 >= 85 ? 'Final score ' + all0 + '. Interview ready.' : 'Final score ' + all0 + '. The full version has 19 games to practice on.', all0 >= 85 ? '#8fe3b0' : GOLD); if (all0 >= 85) burst(P.x, P.y - 14, ['#ffd257', '#ffffff'], 10); Sound.play(all0 >= 85 ? 'big' : 'ok');
+          acts([button('AGAIN', dice, 'red'), link('VISIT PROJECT', 'https://luclo5.github.io/QuantTrainer/', 'dim', 'QuantTrainer')]);
+        }, 'red')]);
+      }
     }
     /* the house on the punch list, with one wall taken off */
     function home0(q, w, u, fixed) {
@@ -1252,12 +1368,10 @@
        The casino. Free chips, for play only, and nothing in
        here takes or pays money
        ===================================================== */
-    var SUITS = [['.#.#.', '#####', '#####', '.###.', '..#..'], ['..#..', '.###.', '#####', '.###.', '..#..'], ['..#..', '.###.', '#####', '#.#.#', '..#..'], ['..#..', '.###.', '#####', '..#..', '.###.']];
     var NAMES = { 1: 'A', 11: 'J', 12: 'Q', 13: 'K' }, LONG = { 1: 'Ace', 11: 'Jack', 12: 'Queen', 13: 'King' }, SUITED = ['hearts', 'diamonds', 'clubs', 'spades'];
     function chance(n) { if (window.crypto && crypto.getRandomValues) { var r = new Uint32Array(1); crypto.getRandomValues(r); return Math.floor(r[0] / 4294967296 * n); } return Math.floor(Math.random() * n); }
     function deck() { var d = [], i, j, c; for (i = 0; i < 52; i++) d.push({ r: i % 13 + 1, s: i / 13 | 0 }); for (i = 51; i > 0; i--) { j = chance(i + 1); c = d[i]; d[i] = d[j]; d[j] = c; } return d; }
     function saidCard(c) { return (LONG[c.r] || c.r) + ' of ' + SUITED[c.s]; }
-    function suit(q, x, y, s, z) { SUITS[s].forEach(function (r, j) { for (var i = 0; i < 5; i++) if (r.charAt(i) === '#') K.px(q, x + i * z, y + j * z, z, z, s < 2 ? '#d02c3a' : INK); }); }
     function cardAt(q, x, y, c, shut0) {
       K.px(q, x - 1, y - 1, 16, 21, INK); K.px(q, x, y, 14, 19, '#fffdf6'); if (shut0) { K.px(q, x + 1, y + 1, 12, 17, '#b0263a'); for (var i = 0; i < 17; i++) for (var j = i % 2; j < 12; j += 2) K.px(q, x + 1 + j, y + 1 + i, 1, 1, '#7a1626'); return; }
       var ink = c.s < 2 ? '#d02c3a' : INK; if (c.r === 10) { K.px(q, x + 1, y + 2, 1, 7, ink); K.px(q, x + 4, y + 2, 2, 7, ink); K.px(q, x + 3, y + 3, 4, 5, ink); K.px(q, x + 4, y + 3, 2, 5, '#fffdf6'); } else say(q, String(NAMES[c.r] || c.r), x + 2, y + 2, ink); suit(q, x + 7, y + 12, c.s, 1);
@@ -1291,6 +1405,13 @@
     var REDS = {}, ORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26]; [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36].forEach(function (n) { REDS[n] = 1; });
 
     var HOUSE = {
+      /* ---- the man at the door ---- */
+      guard: function () {
+        board({ name: 'Security', title: 'SECURITY' }); var l = screen(Math.min(panel.w, 160), 54), u = 0; panel.box.classList.add('slim'); add(l.c); hud();
+        panel.tick = function (dt) { u += dt; var q = l.g, w = l.w, c = w >> 1, i; room(q, w, 54, u); K.px(q, 0, 46, w, 8, '#7c1a30'); K.px(q, 0, 46, w, 1, '#c98a35'); [-44, 44].forEach(function (d) { K.px(q, c + d - 2, 26, 5, 24, INK); K.px(q, c + d - 1, 27, 3, 22, '#ffd257'); K.px(q, c + d - 3, 48, 7, 2, '#c47a17'); for (i = 0; i < 34; i++) K.px(q, c + d + (d < 0 ? -i : i), 30 + Math.sin(i / 34 * Math.PI) * 7, 1, 3, '#c22c3c'); }); K.man(q, c, 51, GUARD, { view: 'front', head: u % 4 > 3.85 ? 'blink' : 'front', bob: Math.sin(u * 2.4) > 0 ? -1 : 0, hands: [[-8, -9], [u < 2.4 ? 12 : 8, u < 2.4 ? -20 + Math.round(Math.sin(u * 8) * 2) : -9]], bend: [-2, 2] }); };
+        add(text('Here is a visual example of Lucian\'s project: Claude Casino.', { w: panel.w, ink: GOLD })); add(text('You can play blackjack, roulette, poker and slots. Just visit the cashier. Good luck!', { w: panel.w, ink: '#ffffff' }));
+        var on = button('LET\'S PLAY', function () { Sound.play('ok'); shut(); }, 'red'); add(row([on, link('SEE THE PROJECT', 'https://github.com/LUCLO5/ClaudeCasino', 'dim', 'Claude Casino')])); focus(on);
+      },
       cage: function () {
         board({ name: 'Cashier', title: 'CASHIER' }); var l = screen(Math.min(panel.w, 160), 66), u = 0, glad = 0; add(l.c);
         panel.tick = function (dt) {
