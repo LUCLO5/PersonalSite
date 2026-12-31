@@ -700,12 +700,15 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   --h: clamp(250px, 100dvh - 258px, 615px);
   --dy: clamp(10px, (100dvh - 48px - var(--h)) / 7, 40px);
   position: fixed; z-index: 500; inset: 0; overflow: hidden;
+  /* iPhone Safari fills the areas behind its own bars with the colour of the front full-screen layer;
+     without one it would show the desktop, a black band above and below the windows */
+  background: var(--win-solid);
   /* where the middle stack starts; the copies set their own */
   --x: calc(50vw - (var(--w) + 7 * var(--dx)) / 2);
   --y: calc(50dvh - (var(--h) + 7 * var(--dy)) / 2);
 }
 .iw-hi:focus-visible { outline: none; }
-#intro.closing { pointer-events: none; }
+#intro.closing { pointer-events: none; background: none; }
 .iw {
   position: absolute; isolation: isolate; left: calc(var(--x) + var(--i) * var(--dx)); top: calc(var(--y) + var(--i) * var(--dy));
   width: var(--w); height: var(--h);
@@ -1586,8 +1589,13 @@ var Theme = {
   apply: function () {
     var dark = this.pref === 'auto' ? mqDark.matches : this.pref === 'dark';
     root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    /* the browser's own bars follow the choice, not only the system */
-    $$('meta[name="theme-color"]').forEach(function (m) { m.content = dark ? '#000000' : '#ffffff'; });
+    this.bars();
+  },
+  /* the browser's own bars follow the choice, not only the system, and the windows while they fill the screen */
+  bars: function (full) {
+    if (full !== undefined) this.full = full;
+    var c = getComputedStyle(root).getPropertyValue(this.full ? '--win-solid' : '--desk').trim();
+    $$('meta[name="theme-color"]').forEach(function (m) { m.content = c; });
   }
 };
 Theme.init();
@@ -2732,12 +2740,14 @@ var Intro = {
     Stage.set(false);
     $('#desktop').inert = true;
     document.body.appendChild(el);
+    Theme.bars(true);
     body.focus({ preventScroll: true });
     this.more = function () { body.classList.toggle('more', body.scrollHeight - body.scrollTop - body.clientHeight > 8); };
     body.addEventListener('scroll', this.more, { passive: true });
     window.addEventListener('resize', this.more);
     this.more();
     var step = phone ? 16 : 13, copies = stacks.length * (SECTIONS.length - from);
+    if (motionOK()) el.animate([{ backgroundColor: 'transparent' }, {}], { duration: 500, easing: 'ease-in' });
     if (motionOK()) $$('.iw', el).forEach(function (w, i) {
       w.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: i < copies ? i * step : copies * step + (i - copies) * 50, easing: 'cubic-bezier(.34,1.3,.64,1)', fill: 'backwards' });
     });
@@ -2751,6 +2761,7 @@ var Intro = {
     window.removeEventListener('resize', this.more);
     try { sessionStorage.setItem('ll.intro', '1'); } catch (e) {}
     $('#desktop').inert = false;
+    Theme.bars(false);
     openSection(route || '');
     if (!motionOK()) { el.remove(); return; }
     el.classList.add('closing');
