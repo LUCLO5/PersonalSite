@@ -1244,7 +1244,7 @@
         shelf('RESEARCH DESK', [
           { n: 'MOSAIC', ink: '#6fd0ff', say: 'An open-source research terminal. Prices, options, news and more for one ticker on one screen.', url: 'https://luclo5.github.io/mosaic/', art: function (q, w, u) { for (var i = 0; i < 28; i++) { var h = 12 + Math.sin(i * 0.5 + u) * 8 + K.hash(i + Math.floor(u * 2)) * 10; K.px(q, i * w / 28, 40 - h, 3, h, i % 3 ? '#2f9e6a' : '#c94c47'); K.px(q, i * w / 28 + 1, 36 - h, 1, h + 8, '#9cc4f5'); } } },
           { n: 'YIELD', ink: '#4dffa6', say: 'Scans prediction markets for near-certain outcomes and shows what a stake would really earn.', url: 'https://luclo5.github.io/yield/', art: function (q, w, u) { for (var i = 0; i < 7; i++) { var v = Math.min(1, 0.55 + i * 0.07 + Math.sin(u + i) * 0.02); K.px(q, 12, 6 + i * 6, w - 24, 3, '#1d2b2a'); K.px(q, 12, 6 + i * 6, (w - 24) * v, 3, i === 6 ? '#fff3a8' : '#4dffa6'); } } },
-          { n: 'ATOM8N', ink: '#c9a2ff', say: 'Tests futures strategies and throws out the ones that only look good. So far: 23 tested, none passed.', url: 'https://github.com/LUCLO5/atom8n', art: function (q, w, u) { var n = Math.floor(u * 3) % 30; for (var i = 0; i < 23; i++) { var x = (w >> 1) - 58 + i % 12 * 10, y = 9 + (i / 12 | 0) * 18, on = i < n; K.px(q, x, y, 8, 12, on ? '#4a1f2c' : '#26304e'); if (on) { for (var k = 0; k < 6; k++) { K.px(q, x + 1 + k, y + 3 + k, 1, 1, '#ff5a4d'); K.px(q, x + 6 - k, y + 3 + k, 1, 1, '#ff5a4d'); } } else K.px(q, x + 2, y + 5, 4, 2, '#c9a2ff'); } } }
+          { n: 'ATOM8N', ink: '#c9a2ff', say: 'Tests futures strategies and throws out the ones that only look good. So far: 23 tested, none passed.', url: 'https://github.com/LUCLO5/atom8n', art: crash, top: 1 }
         ]);
       },
       shop: function () {
@@ -1305,13 +1305,28 @@
       var n = 0;
       (function card() {
         var c = all[n], u = 0, many = all.length > 1, l; board({ name: name, title: name }); panel.box.classList.add('slim'); l = screen(Math.min(panel.w, 150), 56); add(l.c);
-        panel.tick = function (dt) { u += dt; var q = l.g, w = l.w; K.px(q, 0, 0, w, 56, '#0c0e16'); for (var i = 0; i < 56; i += 2) K.px(q, 0, i, w, 1, '#11152a'); c.art(q, w, u); if (many) { K.px(q, 0, 47, wide(n + 1 + '/' + all.length) + 6, 9, '#0c0e16'); say(q, n + 1 + '/' + all.length, 3, 48, '#8f9cc8'); } };
+        panel.tick = function (dt) { u += dt; var q = l.g, w = l.w; K.px(q, 0, 0, w, 56, '#0c0e16'); for (var i = 0; i < 56; i += 2) K.px(q, 0, i, w, 1, '#11152a'); c.art(q, w, u); if (many) { K.px(q, 0, c.top ? 0 : 47, wide(n + 1 + '/' + all.length) + 6, 9, '#0c0e16'); say(q, n + 1 + '/' + all.length, 3, c.top ? 1 : 48, '#8f9cc8'); } };
         if (c.n) add(text(c.n, { ink: c.ink })); add(text(c.say, { w: panel.w })); if (!c.url) add(text('Private tool, so there is no link.', { w: panel.w, ink: '#b8aede' }));
         function turn(d) { return function () { n = (n + d + all.length) % all.length; Sound.play('move'); card(); }; }
         var back = many && button('<', turn(-1), 'sm dim'), on = many && button('>', turn(1), 'sm dim'), play = c.play && button('PLAY', c.play, 'red'), go = c.url && link(c.play ? 'VISIT' : 'VISIT PROJECT', c.url, c.play ? 'dim' : 'red', c.n || name);
         if (many) { back.setAttribute('aria-label', 'Previous project'); on.setAttribute('aria-label', 'Next project'); }
         add(row([back, play, go, on].filter(Boolean))); live.textContent = (c.n || name) + '. ' + c.say; focus(play || on || go);
       })();
+    }
+    /* every strategy that looked good: two green candles towards the target, then straight through the stop */
+    function crash(q, w, u) {
+      var c = calm() ? 3.6 : u % 5.6, x = (w >> 1) - 2, TP = 9, SL = 36, IN = 27, i, hit = c > 2.75;
+      for (i = 10; i < 56; i += 9) K.px(q, 0, i, w, 1, '#171d36'); for (i = 6; i < w; i += 18) K.px(q, i, 0, 1, 56, '#171d36');
+      /* a quiet morning first */
+      [[31, 29], [29, 32], [32, 30], [30, 28], [28, 30], [30, 27]].forEach(function (b, n) { bar(x - 58 + n * 8, b[0], b[1], 1, b[1] < b[0] ? '#3f6a5c' : '#6e4450', 5); });
+      function dash(y, ink) { for (var d = 2; d < w - 19; d += 6) K.px(q, d, y, 4, 1, ink); }
+      function chip(y, str, ink, lit) { K.px(q, w - 18, y - 5, 17, 11, INK); K.px(q, w - 17, y - 4, 15, 9, lit ? '#ffffff' : ink); say(q, str, w - 9, y - 3, INK, 0, 1); }
+      function bar(X, from, to, k, ink, fat) { k = clamp(k, 0, 1); if (!k) return; var y = from + (to - from) * k, top = Math.round(Math.min(from, y)), h = Math.max(1, Math.round(Math.abs(y - from))); K.px(q, X + (fat >> 1), top - 2, 1, h + 4, ink); K.px(q, X, top, fat, h, ink); K.px(q, X, top, 1, h, K.mix(ink, '#ffffff', 0.4)); }
+      dash(TP, '#4dffa6'); dash(IN, '#5b6a96'); dash(SL, '#ff5a4d');
+      bar(x - 6, 27, 20, (c - 0.4) / 0.7, '#2fd08a', 9); bar(x + 7, 20, 12, (c - 1.3) / 0.7, '#2fd08a', 9);
+      bar(x + 20, 12, 53, Math.pow(clamp((c - 2.55) / 0.3, 0, 1), 2), '#ff3b30', 11);
+      chip(TP, 'TP', '#4dffa6'); chip(SL, 'SL', '#ff5a4d', hit && c < 3.5 && Math.floor(c * 10) % 2);
+      if (c > 3) { i = wide('STOPPED OUT') + 8; K.px(q, x - 62, 41, i, 11, INK); K.px(q, x - 61, 42, i - 2, 9, '#5a1420'); say(q, 'STOPPED OUT', x - 57, 43, '#ffffff'); }
     }
     function pips(q, x, y, n) { box(q, x, y, 15, 15, '#fffaf0', 0, '#cdbccb'); [[[7, 7]], [[3, 3], [11, 11]], [[3, 3], [7, 7], [11, 11]], [[3, 3], [11, 3], [3, 11], [11, 11]], [[3, 3], [11, 3], [7, 7], [3, 11], [11, 11]], [[3, 3], [11, 3], [3, 7], [11, 7], [3, 11], [11, 11]]][n - 1].forEach(function (p) { K.px(q, x + p[0] - 1, y + p[1] - 1, 3, 3, '#c94c47'); }); }
     /* QuantTrainer in small: up to three rolls, keep any one, and the score is for the choice */
