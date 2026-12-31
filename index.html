@@ -691,28 +691,31 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
 
 /* =========================================================
    Intro: a cascade of windows, one per folder, with the
-   greeting in front. --i is a window's place in the stack.
+   greeting in front, and copies of it filling the screen
+   behind. --i is a window's place in its stack.
    ========================================================= */
 #intro {
   --dx: clamp(8px, (100vw - 688px) / 7, 48px);
   --w: min(640px, 100vw - 24px - 7 * var(--dx));
   --h: clamp(250px, 100dvh - 258px, 615px);
   --dy: clamp(10px, (100dvh - 48px - var(--h)) / 7, 40px);
-  position: fixed; z-index: 500;
-  left: 50%; top: 50%;
-  width: calc(var(--w) + 7 * var(--dx)); height: calc(var(--h) + 7 * var(--dy));
-  transform: translate(-50%, -50%);
+  position: fixed; z-index: 500; inset: 0; overflow: hidden;
+  /* where the middle stack starts; the copies set their own */
+  --x: calc(50vw - (var(--w) + 7 * var(--dx)) / 2);
+  --y: calc(50dvh - (var(--h) + 7 * var(--dy)) / 2);
 }
 .iw-hi:focus-visible { outline: none; }
 #intro.closing { pointer-events: none; }
 .iw {
-  position: absolute; left: calc(var(--i) * var(--dx)); top: calc(var(--i) * var(--dy));
+  position: absolute; isolation: isolate; left: calc(var(--x) + var(--i) * var(--dx)); top: calc(var(--y) + var(--i) * var(--dy));
   width: var(--w); height: var(--h);
   display: flex; flex-direction: column; overflow: hidden;
   border-radius: 18px;
   background: var(--win-solid);
   box-shadow: 0 0 0 .5px var(--glass-edge), var(--shadow-inactive);
 }
+/* big enough that the copies meet on any screen */
+.iw-copy { width: max(var(--w), 44vw); height: max(var(--h), 84dvh); }
 .iw:last-child { box-shadow: 0 0 0 .5px var(--glass-edge), var(--shadow-active); }
 .iw .lights { top: 14px; left: 14px; }
 .iw .l-min, .iw .l-zoom { pointer-events: none; }
@@ -762,7 +765,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   .window .l-close::after { inset: -14px; }
   .iw-hi { padding: 24px 20px 14px; }
   .iw-hi h1 { font-size: 30px; margin-bottom: 10px; }
-  #intro { --h: clamp(250px, 100dvh - 216px, 560px); }
+  #intro { --w: min(640px, 100vw - 100px); --h: clamp(230px, 100dvh - 300px, 520px); }
   .iw-hi p { font-size: 15px; line-height: 1.45; }
   .f-side { display: none; }
   .f-toolbar { padding-left: 46px; gap: 8px; }
@@ -2662,10 +2665,12 @@ window.addEventListener('resize', function () {
 window.addEventListener('blur', function () { Menu.close(); });
 
 /* =========================================================
-   Intro: sending "Everything..." piles up windows, the last
-   one says hello, and one click on any X clears them all to
-   the main window. Shown once per tab.
+   Intro: sending "Everything..." fills the screen with
+   windows, the last one says hello, and one click on any X
+   clears them all to the main window. Shown once per tab.
    ========================================================= */
+/* where each copy's front window starts, in % of the screen; the ones marked 1 are enough on a phone */
+var STACKS = [[-4, -34, 1], [34, -38], [64, 5, 1], [92, 24], [3, 22, 1], [86, 62, 1], [3, 56, 1], [36, 90, 1], [3, 91]];
 var Intro = {
   el: null,
   seen: false,
@@ -2678,6 +2683,22 @@ var Intro = {
     var lights = '<div class="lights"><button class="light l-close" type="button" aria-label="Close all windows">' + LIGHT_X + '</button>' +
       '<span class="light l-min"></span><span class="light l-zoom"></span></div>';
     var el = this.el = h('<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introHi"></div>');
+    /* copies of the same stack first, so the screen is covered before the middle one lands.
+       Phones get fewer and shorter ones: most would be hidden, and they are slow to draw. */
+    var phone = innerWidth <= 720, stacks = phone ? STACKS.filter(function (at) { return at[2]; }) : STACKS, from = phone ? 3 : 0;
+    stacks.forEach(function (at, g) {
+      for (var i = from; i < SECTIONS.length; i++) {
+        var s = SECTIONS[(g * 3 + i) % SECTIONS.length];
+        var w = h('<div class="iw iw-copy" aria-hidden="true" style="--i:' + i + ';--x:calc(' + at[0] + 'vw - 6 * var(--dx));--y:calc(' + at[1] + 'dvh - 6 * var(--dy))"><div class="iw-bar">' + s.name + '</div><div class="iw-body" inert></div>' + lights + '</div>');
+        $('.l-close', w).tabIndex = -1;
+        /* only the front window of a copy shows enough to need its page */
+        if (i === SECTIONS.length - 1) {
+          $('.iw-body', w).appendChild(page(s.id));
+          if (s.id === 'projects') $('.gha', w).remove();
+        }
+        el.appendChild(w);
+      }
+    });
     SECTIONS.slice().reverse().forEach(function (s, i) {
       var w = h('<div class="iw" aria-hidden="true" style="--i:' + i + '"><div class="iw-bar">' + s.name + '</div><div class="iw-body" inert></div>' + lights + '</div>');
       $('.l-close', w).tabIndex = -1;
@@ -2705,8 +2726,9 @@ var Intro = {
     body.addEventListener('scroll', this.more, { passive: true });
     window.addEventListener('resize', this.more);
     this.more();
+    var step = phone ? 16 : 13, copies = stacks.length * (SECTIONS.length - from);
     if (motionOK()) $$('.iw', el).forEach(function (w, i) {
-      w.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: i * 60, easing: 'cubic-bezier(.34,1.3,.64,1)', fill: 'backwards' });
+      w.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 240, delay: i < copies ? i * step : copies * step + (i - copies) * 50, easing: 'cubic-bezier(.34,1.3,.64,1)', fill: 'backwards' });
     });
   },
   close: function (route) {
@@ -2721,8 +2743,8 @@ var Intro = {
     openSection(route || '');
     if (!motionOK()) { el.remove(); return; }
     el.classList.add('closing');
-    Promise.all($$('.iw', el).reverse().map(function (w, i) {
-      return done(w.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.9)' }], { duration: 200, delay: i * 32, easing: 'ease-in', fill: 'forwards' }));
+    Promise.all($$('.iw', el).reverse().map(function (w, i, all) {
+      return done(w.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.9)' }], { duration: 200, delay: i * 420 / all.length, easing: 'ease-in', fill: 'forwards' }));
     })).then(function () { el.remove(); });
   }
 };
