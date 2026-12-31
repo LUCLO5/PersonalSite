@@ -765,7 +765,7 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   .window .l-close::after { inset: -14px; }
   .iw-hi { padding: 24px 20px 14px; }
   .iw-hi h1 { font-size: 30px; margin-bottom: 10px; }
-  #intro { --w: min(640px, 100vw - 100px); --h: clamp(230px, 100dvh - 300px, 520px); }
+  #intro { --w: min(640px, 100vw - 100px); --h: clamp(230px, 100dvh - 246px, 560px); }
   .iw-hi p { font-size: 15px; line-height: 1.45; }
   .f-side { display: none; }
   .f-toolbar { padding-left: 46px; gap: 8px; }
@@ -777,6 +777,10 @@ a.entry .t::after { content: "\00a0\2197"; color: var(--label-3); font-weight: 4
   .f-item .nm { font-size: 12px; }
   .doc { padding: 8px 22px 56px; }
   .doc h1 { font-size: 27px; }
+}
+/* a phone on its side: the greeting sits at the bottom and the stack runs off the top */
+@media (max-height: 480px) {
+  #intro { --h: calc(100dvh - 72px); --dy: 30px; --y: calc(100dvh - 14px - var(--h) - 7 * var(--dy)); }
 }
 @media (max-width: 720px) {
   .f-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2368,10 +2372,12 @@ var ALIAS = {
   support: ['donate', 'tip', 'sponsor'],
   contact: ['email', 'mail', 'linkedin', 'reach', 'hire', 'socials', 'links', 'contact me']
 };
-var HOME = /^(everything|all|anything|lucian|lucian lonsdale|him|home|about|about lucian|everything about lucian|who is lucian|tell me everything)$/;
+var HOME = /^(everything|all|anything|home|everything about lucian|tell me everything)$/;
+var ABOUT = /^(lucian|lucian lonsdale|him|about|about lucian|about him|about you|who is lucian|who is lucian lonsdale|who is he|who are you|intro|introduction|hello|hi)$/;
 function resolve(q) {
   var t = q.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   if (!t || HOME.test(t)) return { route: '' };
+  if (ABOUT.test(t)) return { route: '', intro: true };
   for (var i = 0; i < SECTIONS.length; i++) {
     var id = SECTIONS[i].id;
     if (t === id || (t.length >= 3 && id.indexOf(t) === 0)) return { route: id };
@@ -2499,8 +2505,9 @@ var Prompt = {
     }, 420 + ws.length * stagger);
   },
   launch: function (t) {
-    /* asking for everything gets the introduction first; asking for a folder goes straight there */
-    if (!t.route && !t.query && Intro.wanted()) { Intro.open(); return; }
+    /* asking for everything gets the introduction first, once; asking about Lucian always does;
+       asking for a folder goes straight there */
+    if (t.intro || (!t.route && !t.query && Intro.wanted())) { Intro.open(); return; }
     openSection(t.route, { from: Stage.box(), query: t.query });
   },
   resume: function () {
@@ -2685,11 +2692,11 @@ var Intro = {
     var el = this.el = h('<div id="intro" role="dialog" aria-modal="true" aria-labelledby="introHi"></div>');
     /* copies of the same stack first, so the screen is covered before the middle one lands.
        Phones get fewer and shorter ones: most would be hidden, and they are slow to draw. */
-    var phone = innerWidth <= 720, stacks = phone ? STACKS.filter(function (at) { return at[2]; }) : STACKS, from = phone ? 3 : 0;
+    var phone = small(), stacks = phone ? STACKS.filter(function (at) { return at[2]; }) : STACKS, from = phone ? 3 : 0;
     stacks.forEach(function (at, g) {
       for (var i = from; i < SECTIONS.length; i++) {
         var s = SECTIONS[(g * 3 + i) % SECTIONS.length];
-        var w = h('<div class="iw iw-copy" aria-hidden="true" style="--i:' + i + ';--x:calc(' + at[0] + 'vw - 6 * var(--dx));--y:calc(' + at[1] + 'dvh - 6 * var(--dy))"><div class="iw-bar">' + s.name + '</div><div class="iw-body" inert></div>' + lights + '</div>');
+        var w = h('<div class="iw iw-copy" data-go="' + s.id + '" aria-hidden="true" style="--i:' + i + ';--x:calc(' + at[0] + 'vw - 6 * var(--dx));--y:calc(' + at[1] + 'dvh - 6 * var(--dy))"><div class="iw-bar">' + s.name + '</div><div class="iw-body" inert></div>' + lights + '</div>');
         $('.l-close', w).tabIndex = -1;
         /* only the front window of a copy shows enough to need its page */
         if (i === SECTIONS.length - 1) {
@@ -2700,7 +2707,7 @@ var Intro = {
       }
     });
     SECTIONS.slice().reverse().forEach(function (s, i) {
-      var w = h('<div class="iw" aria-hidden="true" style="--i:' + i + '"><div class="iw-bar">' + s.name + '</div><div class="iw-body" inert></div>' + lights + '</div>');
+      var w = h('<div class="iw" data-go="' + s.id + '" aria-hidden="true" style="--i:' + i + '"><div class="iw-bar">' + s.name + '</div><div class="iw-body" inert></div>' + lights + '</div>');
       $('.l-close', w).tabIndex = -1;
       $('.iw-body', w).appendChild(page(s.id));
       el.appendChild(w);
@@ -2711,7 +2718,11 @@ var Intro = {
     body.appendChild(page('intro'));
     $('h1', body).id = 'introHi';
     el.addEventListener('click', function (e) {
-      if (e.target.closest('.lights')) { Haptic(); self.close(); }
+      if (e.target.closest('.lights')) { Haptic(); self.close(); return; }
+      /* a window behind the greeting clears them all too, and opens its own folder; not while they
+         are still landing, when a click was meant for something else */
+      var w = e.target.closest('[data-go]');
+      if (w && !el.lastChild.getAnimations().length) { Haptic(); self.close(w.dataset.go); }
     });
     this.onKey = function (e) { if (e.key === 'Escape') { e.preventDefault(); self.close(); } };
     this.onPop = function () { self.close(Router.route()); };
@@ -2758,7 +2769,12 @@ Stage.init();
 Prompt.init();
 Desk.init();
 Cursor.init();
-if (Router.route()) { Stage.set(false, true); openSection(Router.route()); }
+if (Router.route()) {
+  /* they came for one page, so closing it leaves the question waiting instead of sending itself */
+  Prompt.autoSent = true;
+  Stage.set(false, true);
+  openSection(Router.route());
+}
 else Prompt.resume();
 })();
 
